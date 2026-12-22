@@ -1,37 +1,36 @@
 // Keycap carousel: a short arc of keycaps that rotates like a dial and snaps to the
 // centre slot. The centred key is the selected filter. Nothing moves on its own:
 // it only animates after a drag, a scroll, a click or a key press, then stops.
-// Usage: KeyCarousel(el, {items:[{d,name,n,glyph}], value, mat, onChange})
+// Usage: KeyCarousel(el, {items:[{d,name,n,glyph}], value, onChange})
 (function(){
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
+const ARROW=d=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+d+'"/></svg>';
 function KeyCarousel(root,opt){
  const items=opt.items,n=items.length,snd=()=>window.KeySound;
- root.classList.add('kr');root.dataset.mat=opt.mat||'smoke';
+ root.classList.add('kr');
  root.innerHTML='';
- const chassis=document.createElement('div');chassis.className='kr-chassis';chassis.setAttribute('aria-hidden','true');chassis.innerHTML=CHASSIS;
  const stage=document.createElement('div');stage.className='kr-stage';
  stage.setAttribute('role','radiogroup');stage.setAttribute('aria-label',opt.label||'Filter projects by discipline');
  const keys=items.map((it,i)=>{const b=document.createElement('button');b.type='button';b.className='kc';b.dataset.d=it.d;
   b.setAttribute('role','radio');b.setAttribute('aria-checked','false');b.tabIndex=-1;
   b.setAttribute('aria-label',it.name+', '+it.n+' projects');
-  b.innerHTML='<span class="kc-stem" aria-hidden="true"></span><span class="kc-wall" aria-hidden="true"></span><span class="kc-top" aria-hidden="true"><span class="kc-sw"></span><span class="kc-name">'+it.name+'</span><span class="kc-meta">'+(it.glyph||'')+'<span class="kc-n">'+it.n+'</span></span></span>';
+  b.innerHTML='<span class="jk" aria-hidden="true"><span class="cap"><span class="kc-name">'+it.name+'</span><span class="kc-meta">'+(it.glyph||'')+'<span>'+it.n+'</span></span></span></span>';
   stage.appendChild(b);return b;});
- const prev=mkArrow('prev','‹'),next=mkArrow('next','›');
- root.append(chassis,stage,prev,next);
- function mkArrow(c,t){const a=document.createElement('button');a.type='button';a.className='kr-arrow kr-'+c;a.tabIndex=-1;a.setAttribute('aria-hidden','true');a.textContent=t;return a;}
+ const prev=mkArrow('prev',ARROW('M14.5 6l-6 6 6 6')),next=mkArrow('next',ARROW('M9.5 6l6 6-6 6'));
+ root.append(stage,prev,next);
+ function mkArrow(c,t){const a=document.createElement('button');a.type='button';a.className='ib kr-arrow kr-'+c;a.tabIndex=-1;a.setAttribute('aria-hidden','true');a.innerHTML=t;return a;}
 
  let pos=Math.max(0,items.findIndex(i=>i.d===opt.value)),vel=0,target=pos,raf=0,sel=-1,lastTick=Math.round(pos);
  const geo=()=>{const w=root.clientWidth,kw=keys[0].offsetWidth;return{kw,step:w<560?.42:.34,R:(kw*1.02)/(w<560?.42:.34)};};
  let G=geo();
  const wrap=o=>{o=((o%n)+n)%n;return o>n/2?o-n:o;};
- function render(){const flat=reduce.matches;root.classList.toggle('flat',flat);if(flat){keys.forEach(k=>{k.style.transform='';k.style.opacity='';k.style.zIndex='';k.style.pointerEvents='';k.style.setProperty('--lit',k.classList.contains('on')?1:.6);});return;}if(!G.kw)G=geo();
+ function render(){const flat=reduce.matches;root.classList.toggle('flat',flat);if(flat){keys.forEach(k=>{k.style.transform='';k.style.opacity='';k.style.zIndex='';k.style.pointerEvents='';});return;}if(!G.kw)G=geo();
   keys.forEach((k,i)=>{const o=wrap(i-pos),a=Math.abs(o);
    let x,z,ry;
    {const t=Math.max(-1.45,Math.min(1.45,o*G.step));x=G.R*Math.sin(t);z=G.R*(Math.cos(t)-1);ry=t*180/Math.PI*.82;}
    const fade=a<1.6?1:Math.max(0,1-(a-1.6)/1.6);
    k.style.transform='translate(-50%,-50%) translate3d('+x.toFixed(1)+'px,0,'+z.toFixed(1)+'px) rotateY('+ry.toFixed(2)+'deg)';
    k.style.opacity=fade.toFixed(3);k.style.zIndex=100-Math.round(a*10);
-   k.style.setProperty('--lit',Math.max(0,1-a).toFixed(3));
    k.style.pointerEvents=fade<.25?'none':'';});
   const r=Math.round(pos);if(r!==lastTick){lastTick=r;if(snd())snd().play('pressUp',.1,0,0,true);}}
  function loop(){const k=170,c=2*Math.sqrt(k)*.74,dt=1/60;
@@ -84,16 +83,8 @@ function KeyCarousel(root,opt){
  if('ResizeObserver'in window)new ResizeObserver(()=>{const g=geo();if(g.kw!==G.kw||g.R!==G.R){G=g;render();}}).observe(root);
  reduce.addEventListener?.('change',()=>render());
  render();select(Math.round(pos)%n,false);
- return{set(d){const i=items.findIndex(x=>x.d===d);if(i>=0)go(Math.round(target)+wrap(i-sel),false);},setMat(m){root.dataset.mat=m;}};
+ return{set(d){const i=items.findIndex(x=>x.d===d);if(i>=0)go(Math.round(target)+wrap(i-sel),false);}};
 }
-// An organic skeletal chassis, after the open-frame look of skeletal keyboards:
-// a rounded spine with long rounded windows cut through it.
-const CHASSIS='<svg viewBox="0 0 1200 160" preserveAspectRatio="none"><defs>'+
- '<linearGradient id="krA" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#2a4257"/><stop offset=".45" stop-color="#172A3A"/><stop offset="1" stop-color="#0c1620"/></linearGradient>'+
- '<linearGradient id="krE" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#fff" stop-opacity="0"/><stop offset=".5" stop-color="#fff" stop-opacity=".22"/><stop offset="1" stop-color="#fff" stop-opacity="0"/></linearGradient></defs>'+
- '<path fill="url(#krA)" fill-rule="evenodd" d="M80 18H1120a62 62 0 0 1 0 124H80a62 62 0 0 1 0-124Z'+
- [0,1,2,3,4,5,6,7].map(i=>{const x=128+i*122;return 'M'+(x+22)+' 52h58a22 22 0 0 1 0 44h-58a22 22 0 0 1 0-44Z';}).join('')+'"/>'+
- '<path d="M90 19.5H1110" stroke="url(#krE)" stroke-width="1.5"/></svg>';
 window.KeyCarousel=KeyCarousel;
 })();
 
@@ -117,7 +108,7 @@ size();addEventListener('resize',size);
 // Gasket mount with soft poron foam: a deep, muted "thock" rather than a bright click.
 // Hover travels to the actuation point (2/4 of the visual travel); a click bottoms out.
 const PRE=2/4;
-let ac=null,bus=null,soundOn=false,bank=null,recent=[],voices=0;const last={};
+let ac=null,bus=null,tone=null,soundOn=false,bank=null,recent=[],voices=0;const last={};
 function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
 function synth(kind,seed){const sr=ac.sampleRate,r=rng(seed),up=kind.endsWith('Up'),stab=kind.startsWith('stab');
  const n=Math.floor(sr*(stab?.17:.12)),buf=ac.createBuffer(1,n,sr),d=buf.getChannelData(0);
@@ -134,11 +125,22 @@ function synth(kind,seed){const sr=ac.sampleRate,r=rng(seed),up=kind.endsWith('U
  if(stab&&!up){const off=Math.floor(sr*(.006+r()*.004));for(let i=off;i<n;i++){const t=(i-off)/sr;d[i]+=.24*(r()*2-1)*Math.exp(-t/.0016)+.16*Math.sin(6.2832*fPlate*1.32*t)*Math.exp(-t/.009);}}
  let pk=0;for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(d[i]));const fade=Math.floor(sr*.004);for(let i=0;i<n;i++){d[i]/=pk||1;if(i>n-fade)d[i]*=(n-i)/fade;}
  return buf;}
+// ----- the name, as a tune: thirteen keys, thirteen notes -----
+// F minor, up through A flat, across C, down G diminished and home to F. Each note belongs to
+// one key and sounds only when that key goes down, folded into the same soft bottom-out.
+const TUNE=[349.23,415.30,523.25,622.25,523.25,415.30,466.16, 392.00,523.25,659.25,554.37,466.16,349.23];
+const nameKeys=$$('.k-n');nameKeys.forEach((k,i)=>{k.note=TUNE[i];});
+function hum(f,gain,pan,delay){if(!soundOn||!ac||!tone)return;const t=ac.currentTime+(delay||0),out=ac.createGain(),lp=ac.createBiquadFilter();
+ lp.type='lowpass';lp.Q.value=.3;lp.frequency.setValueAtTime(f*5,t);lp.frequency.exponentialRampToValueAtTime(f*1.7,t+.22);
+ out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(gain,t+.007);out.gain.exponentialRampToValueAtTime(gain*.42,t+.16);out.gain.exponentialRampToValueAtTime(.0001,t+.85);
+ [[1,'triangle',.62,0],[1,'sine',.5,3],[.5,'sine',.34,0]].forEach(([m,type,g,cents])=>{const o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.value=f*m;o.detune.value=cents;a.gain.value=g;o.connect(a).connect(lp);o.start(t);o.stop(t+.9);});
+ let n=lp.connect(out);if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan||0;n=n.connect(p);}n.connect(tone);}
 function initAudio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
   if(!bank){let s=7;const mk=(k,c)=>Array.from({length:c},()=>synth(k,s+=101));bank={press:mk('press',8),pressUp:mk('pressUp',6),stab:mk('stab',4),stabUp:mk('stabUp',3)};
    const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4400;lp.Q.value=.5;
    const comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=8;comp.ratio.value=6;comp.attack.value=.002;comp.release.value=.09;
-   bus=ac.createGain();bus.gain.value=.5;bus.connect(lp).connect(comp).connect(ac.destination);}
+   bus=ac.createGain();bus.gain.value=.5;bus.connect(lp).connect(comp).connect(ac.destination);
+   tone=ac.createGain();tone.gain.value=.3;tone.connect(ac.destination);}
   if(ac.state==='suspended')ac.resume();return true;}catch(e){return false;}}
 function play(kind,gain,pan,delay,soft){if(!soundOn||!ac||!bank)return;const now=ac.currentTime;
  recent=recent.filter(x=>now-x<.12);
@@ -152,9 +154,9 @@ function play(kind,gain,pan,delay,soft){if(!soundOn||!ac||!bank)return;const now
 const big=k=>k.classList.contains('k-sp')||k.classList.contains('k-enter');
 const panOf=k=>{const x=parseFloat(k.style.getPropertyValue('--x'))||8,w=parseFloat(k.style.getPropertyValue('--w'))||1;return Math.max(-.4,Math.min(.4,((x+w/2)/16-.5)*.7));};
 // timed to the animation: hover reaches actuation in ~70 ms, a click bottoms out in ~50 ms, the spring tops out at ~70 ms
-const sHover=k=>play(big(k)?'stab':'press',.34,panOf(k),.065,true);
+const sHover=k=>{play(big(k)?'stab':'press',.34,panOf(k),.065,true);if(k.note)hum(k.note,.3,panOf(k),.05);};
 const sHoverUp=k=>play(big(k)?'stabUp':'pressUp',.18,panOf(k),.06,true);
-const sDown=(k,g)=>play(big(k)?'stab':'press',g||.85,panOf(k),.045,false);
+const sDown=(k,g)=>{play(big(k)?'stab':'press',g||.85,panOf(k),.045,false);if(k.note)hum(k.note,.62,panOf(k),.03);};
 const sUp=(k,g)=>play(big(k)?'stabUp':'pressUp',g||.38,panOf(k),.07,false);
 function setSound(on){soundOn=on&&initAudio();const b=$('#snd');b.setAttribute('aria-pressed',soundOn);b.querySelector('.t').textContent=soundOn?'Sound on':'Sound off';
  b.setAttribute('aria-label',soundOn?'Sound on. Turn key sound off':'Sound off. Turn key sound on');if(soundOn){play('press',.6,0,.02,false);play('pressUp',.3,0,.11,false);}}
@@ -193,6 +195,17 @@ let st={filter:'all',workY:0};
 try{const s=JSON.parse(sessionStorage.getItem('jd-site')||'{}');if(s.filter)st.filter=s.filter;if(s.workY)st.workY=s.workY;}catch(_){}
 const save=()=>{try{sessionStorage.setItem('jd-site',JSON.stringify(st));}catch(_){}};
 let cur=null;
+// Every history entry remembers where it was scrolled, so Back returns to the same place.
+if('scrollRestoration'in history)history.scrollRestoration='manual';
+let spots={},entry='';try{spots=JSON.parse(sessionStorage.getItem('jd-spots')||'{}');}catch(_){}
+const keep=()=>{try{const k=Object.keys(spots);if(k.length>60)k.slice(0,k.length-60).forEach(x=>delete spots[x]);sessionStorage.setItem('jd-spots',JSON.stringify(spots));}catch(_){}};
+const visit=()=>{const s=history.state;if(s&&s.jd){entry=s.jd;return spots[entry]||0;}entry='e'+Date.now().toString(36)+Math.random().toString(36).slice(2,5);try{history.replaceState({jd:entry},'');}catch(_){}return null;};
+let here=location.hash;addEventListener('scroll',()=>{if(entry&&location.hash===here)spots[entry]=Math.round(scrollY);},{passive:true});
+addEventListener('pagehide',keep);
+// Covers are fetched as soon as a link is likely to be used, then handed to the transition decoded.
+const cover=id=>{const a=document.getElementById(id);return a&&a.classList.contains('proj')?a.querySelector('.hero img'):null;};
+const warm=id=>{const im=cover(id);if(im&&im.loading==='lazy'){im.loading='eager';im.fetchPriority='high';}return im;};
+['pointerover','focusin','touchstart'].forEach(t=>document.addEventListener(t,e=>{const a=e.target.closest&&e.target.closest('a[href^="#"]');if(a)warm(a.getAttribute('href').slice(1));},{passive:true}));
 const bar=$('#bar');
 const HOME_T=document.title,descEl=$('meta[name="description"]'),HOME_D=descEl.content;
 const hh=()=>bar.offsetHeight;
@@ -212,28 +225,33 @@ function show(r){
  $$('[data-nav]').forEach(a=>{const on=a.dataset.nav===r.v||(r.v==='project'&&a.dataset.nav==='work');if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  document.title=home?HOME_T:r.v==='project'?P.find(p=>p.id===r.id).name+' · Jazelle Dayeck':r.v[0].toUpperCase()+r.v.slice(1)+' · Jazelle Dayeck';
  const ld=r.v==='project'&&$('#'+r.id+' .lead');descEl.content=ld?ld.textContent:HOME_D;
- closeMenu();setHH();}
+ closeMenu();setHH();root.classList.remove('deep');}
 function headingFor(r){if(r.v==='project')return document.getElementById(r.id+'-h');if(r.v==='home')return enter;const v=document.getElementById(r.v);return v&&v.querySelector('h1');}
-function render(first){const r=parse();const from=cur;
- if(from==='work'&&r.v!=='work'){st.workY=scrollY;save();}
- const apply=()=>{show(r);
-  if(r.v==='work'){applyFilter(st.filter,false);if(from&&from!=='home'&&from!=='work')scrollTo(0,st.workY||0);else if(!first||!st.workY)scrollTo(0,0);else scrollTo(0,st.workY);}
-  else scrollTo(0,0);
-  if(r.v==='project')spyNow();};
+function render(first){const r=parse(),from=cur,saved=visit();here=location.hash;
+ if(from==='work'&&r.v!=='work')save();
+ const y=saved!==null?saved:r.v==='work'&&from==='project'?st.workY||0:0;
+ const apply=async()=>{show(r);if(r.v==='work')applyFilter(st.filter,false);
+  const im=r.v==='project'?warm(r.id):null;
+  scrollTo({top:y,behavior:'instant'});if(r.v==='project')spyNow();
+  if(im&&!first&&!im.complete)await Promise.race([im.decode().catch(()=>{}),sleep(260)]);};
  const vt=!first&&!reduce&&from!=='home'&&r.v!=='home'&&document.startViewTransition;
  if(vt){try{document.startViewTransition(apply);}catch(_){apply();}}else apply();
  if(!first){const h=headingFor(r);if(h)setTimeout(()=>h.focus({preventScroll:true}),vt?60:0);}
  cur=r.v;}
+addEventListener('scroll',()=>{if(cur==='work'&&location.hash==='#work')st.workY=Math.round(scrollY);},{passive:true});
 addEventListener('hashchange',()=>render(false));
 
 // ----- Press Start: name lights up, board recedes, the work comes forward -----
 async function start(){if(busy||mode!=='arrival')return;busy=true;
  $$('.k.hov').forEach(k=>k.classList.remove('hov'));
  body.classList.add('lit');
- if(!reduce){const names=$$('.k-n');names.forEach((k,i)=>setTimeout(()=>{k.classList.add('down');play('press',.3,panOf(k),.045,true);setTimeout(()=>{k.classList.remove('down');play('pressUp',.14,panOf(k),.07,true);},110);},i*55));await sleep(600);}
+ // with sound on the name is played at the pace of a phrase; without it, it only ripples
+ if(!reduce){const step=soundOn?98:46,hold=soundOn?150:110;
+  nameKeys.forEach((k,i)=>setTimeout(()=>{k.classList.add('down','played');play('press',.34,panOf(k),.045,false);if(k.note)hum(k.note,.62,panOf(k),.03);setTimeout(()=>{k.classList.remove('down');play('pressUp',.12,panOf(k),.07,true);},hold);},i*step));
+  await sleep(nameKeys.length*step+(soundOn?260:60));}
  if(!reduce){body.classList.add('entering');setTimeout(()=>body.classList.remove('entering'),1800);}
  st.workY=0;save();location.hash='work';
- setTimeout(()=>body.classList.remove('lit'),1200);busy=false;}
+ setTimeout(()=>{body.classList.remove('lit');nameKeys.forEach(k=>k.classList.remove('played'));},1200);busy=false;}
 function goHome(){location.hash='';}
 $('#home').addEventListener('click',e=>{e.preventDefault();if(location.hash&&location.hash!=='#')location.hash='';});
 
@@ -248,7 +266,7 @@ function applyFilter(d,animate){st.filter=d;save();if(car)car.set(d);if(applied=
  secs.forEach(sc=>{sc.hidden=!sc.querySelector('li:not([hidden])');});const n=items.filter(x=>!x.hidden).length;$('#wk-n').textContent=n;
  $('#lens').textContent=(d==='all'?'':n+' project'+(n===1?'':'s')+'. ')+CAT_LINE[d];
  if(animate&&!reduce)items.filter(x=>!x.hidden&&!before.has(x)).forEach((x,i)=>x.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i,10)*30,easing:'cubic-bezier(.2,.8,.16,1)',fill:'backwards'}));}
-car=KeyCarousel($('#wkf'),{items:CATS,value:st.filter||'all',mat:'smoke',label:'Filter projects by discipline',onChange:(d,initial)=>{if(!initial)applyFilter(d,true);}});
+car=KeyCarousel($('#wkf'),{items:CATS,value:st.filter||'all',label:'Filter projects by discipline',onChange:(d,initial)=>{if(!initial)applyFilter(d,true);}});
 // ----- project pages: section index follows what is being read -----
 let spyArt=null;
 function spyNow(){const art=$('.proj:not([hidden])');spyArt=art;if(!art)return;if(!art.querySelector('.sm-c')){spyArt=null;return;}
@@ -300,6 +318,8 @@ if(dlg){
 
 // ----- go -----
 setHH();render(true);
+// the first covers on the Work page, once the keyboard has settled
+if(mode==='arrival')setTimeout(()=>{const f=()=>$$('.ws img').slice(0,2).forEach(i=>{i.loading='eager';});'requestIdleCallback'in window?requestIdleCallback(f):f();},2200);
 if(mode==='arrival'){setTimeout(()=>body.classList.remove('arrive'),1900);}else body.classList.remove('arrive');
 
 }
