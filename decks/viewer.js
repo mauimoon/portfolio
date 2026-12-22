@@ -18,7 +18,8 @@ const DECKS=/*DECKS*/{
  'pace-gbm-4':{n:22,tab:"Fall 4",t:"Pace Esports, fall meeting 4",p:"pace-esports",cap:"November 2024. The last general body meeting of fall 2024."},
  'pace-gbm-3':{n:25,tab:"Fall 3",t:"Pace Esports, fall meeting 3",p:"pace-esports",cap:"October 2024. A fall 2024 general body meeting."},
  'pace-gbm-2':{n:25,tab:"Fall 2: Pokémon",t:"Pace Esports, fall meeting 2: Pokémon Mental Health Initiative",p:"pace-esports",cap:"October 3, 2024. The meeting deck for the Pokémon edition of the Mental Health Initiative."},
- 'pace-gbm-1':{n:25,tab:"Fall 1",t:"Pace Esports, fall meeting 1",p:"pace-esports",cap:"September 2024. The first general body meeting of fall 2024."}}/*END*/;
+ 'pace-gbm-1':{n:25,tab:"Fall 1",t:"Pace Esports, fall meeting 1",p:"pace-esports",cap:"September 2024. The first general body meeting of fall 2024."},
+ 'dove':{n:20,t:"Analyzing Dove’s World Cup Sponsorship",p:"dove-world-cup",tab:"Presentation",cap:"By our team of four. Figures come from the published sources credited on each slide."}}/*END*/;
 const BASE=new URL('./',document.currentScript.src);
 const reduce=matchMedia('(prefers-reduced-motion: reduce)');
 const I=(d)=>'<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">'+d+'</svg>';
