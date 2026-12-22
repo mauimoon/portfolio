@@ -235,7 +235,7 @@ function render(first){const r=parse(),from=cur,saved=visit();here=location.hash
   scrollTo({top:y,behavior:'instant'});if(r.v==='project')spyNow();
   if(im&&!first&&!im.complete)await Promise.race([im.decode().catch(()=>{}),sleep(260)]);};
  const vt=!first&&!reduce&&from!=='home'&&r.v!=='home'&&document.startViewTransition;
- if(vt){try{document.startViewTransition(apply);}catch(_){apply();}}else apply();
+ if(vt){try{const t=document.startViewTransition(apply);t.ready.catch(()=>{});t.finished.catch(()=>{});}catch(_){apply();}}else apply();
  if(!first){const h=headingFor(r);if(h)setTimeout(()=>h.focus({preventScroll:true}),vt?60:0);}
  cur=r.v;}
 addEventListener('scroll',()=>{if(cur==='work'&&location.hash==='#work')st.workY=Math.round(scrollY);},{passive:true});
@@ -394,10 +394,16 @@ addEventListener('hashchange',()=>{if(dlg.open)dlg.close();});
     if(still())done();else timers.push(setTimeout(done,600));}});
   setMode('frag');}
 
- // campaign index: scroll within the page, never hand the hash to the router
- qa('.mw-jump').forEach(a=>a.addEventListener('click',e=>{e.preventDefault();const t=document.getElementById(a.getAttribute('href').slice(1));if(!t)return;
-  const bar=document.getElementById('bar'),y=t.getBoundingClientRect().top+scrollY-(bar?bar.offsetHeight:72)-(innerWidth<=1000?76:20);
-  scrollTo({top:y,behavior:still()?'auto':'smooth'});const h=t.querySelector('h3');if(h){h.tabIndex=-1;setTimeout(()=>h.focus({preventScroll:true}),still()?0:450);}}));
+ // campaigns: four tabs that change one space in place (without this script they stay as links to each one)
+ const camps=qa('.mw-jump'),list=q('.mw-camps');
+ if(list){list.setAttribute('role','tablist');list.setAttribute('aria-label','Campaigns');
+  const panel=a=>document.getElementById(a.getAttribute('href').slice(1));
+  const pick=(a,focus)=>{camps.forEach(x=>{const on=x===a;x.setAttribute('aria-selected',on);x.tabIndex=on?0:-1;panel(x).hidden=!on;});if(focus)a.focus({preventScroll:true});
+   if(!still()&&focus!==null)panel(a).animate([{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:260,easing:'cubic-bezier(.2,.8,.16,1)'});};
+  camps.forEach((a,i)=>{a.parentElement.setAttribute('role','presentation');a.setAttribute('role','tab');a.id='mw-tab-'+(i+1);const p=panel(a);a.setAttribute('aria-controls',p.id);p.setAttribute('role','tabpanel');p.setAttribute('aria-labelledby',a.id);
+   a.addEventListener('click',e=>{e.preventDefault();pick(a,true);});
+   a.addEventListener('keydown',e=>{const n={ArrowRight:i+1,ArrowDown:i+1,ArrowLeft:i-1,ArrowUp:i-1,Home:0,End:camps.length-1,' ':i}[e.key];if(n===undefined)return;e.preventDefault();pick(camps[(n+camps.length)%camps.length],true);});});
+  pick(camps[0],null);}
 
  // anatomy of competition: systems light up their part of the diagram
  const c2=q('.mw-c2');
