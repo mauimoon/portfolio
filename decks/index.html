@@ -1,0 +1,25 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Presentation | Jazelle Dayeck</title>
+<meta name="robots" content="noindex">
+<link rel="stylesheet" href="viewer.css">
+<style>
+:root{--ink:#F3F5F4;--soft:#b6c1c0;--mut:#8a9796;--hi:#8cc0c6;--text:Inter,system-ui,-apple-system,"Segoe UI",sans-serif;--hh:0px;color-scheme:dark}
+body{margin:0;min-height:100svh;display:flex;flex-direction:column;background:#121212;color:var(--ink);font:400 16px/1.5 var(--text);-webkit-font-smoothing:antialiased}
+header{display:flex;flex-wrap:wrap;align-items:baseline;justify-content:space-between;gap:4px 24px;padding:18px clamp(16px,3vw,40px) 0}
+h1{margin:0;font-size:1.0625rem;font-weight:600;line-height:1.35}
+header a{display:inline-flex;align-items:center;min-height:44px;color:var(--hi);text-underline-offset:3px}
+main{flex:1;display:grid;grid-template-columns:minmax(0,1fr);place-items:start center;padding:8px clamp(16px,3vw,40px) 20px}
+main .dv{--dv-w:min(100%,calc((100svh - 260px)*16/9));width:100%;margin:0;display:flex;flex-direction:column;align-items:center}
+main .dv.max{--dv-w:100%;align-items:stretch}
+main .dv-cap{width:var(--dv-w);max-width:none}
+</style></head>
+<body><header><h1 id="t">Presentation</h1><a id="b" href="../index.html#work">Back to the portfolio</a></header>
+<main><div class="dv" data-solo></div></main>
+<script src="viewer.js"></script>
+<script>
+{const p=new URLSearchParams(location.search),D=DeckViewer.DECKS,id=D[p.get('d')]?p.get('d'):Object.keys(D)[0],v=document.querySelector('.dv');
+document.getElementById('t').textContent=D[id].t;document.title=D[id].t+' | Jazelle Dayeck';document.getElementById('b').href='../index.html#'+D[id].p;
+v.dataset.decks=id;DeckViewer.mount(v);
+const s=+p.get('s');if(s>1)v.querySelectorAll('.dv-t')[s-1]?.click();}
+</script></body></html>
