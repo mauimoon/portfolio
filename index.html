@@ -314,28 +314,7 @@ h1:focus,h2:focus{outline:none}
 
 /* ---------- experience ---------- */
 .exp{padding:120px 0 120px}
-.exp-grid{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,5vw,80px);align-items:start}
-.exp-intro{position:sticky;top:calc(var(--hh,72px) + 28px)}
-.exp-intro h1,.two h1{font-size:clamp(2.8rem,2rem + 3.4vw,5.4rem);line-height:.95}
-.exp-intro p{margin:24px 0 0;color:var(--soft);font-size:18px;max-width:40ch}
-.tl{list-style:none;margin:0;padding:0 0 0 28px;position:relative}
-.tl::before{content:"";position:absolute;left:5px;top:16px;bottom:16px;width:2px;background:rgba(80,137,145,.45)}
-.tl li{position:relative}
-.tl li::before{content:"";position:absolute;left:-28px;top:22px;width:12px;height:12px;border-radius:3px;background:var(--bg);box-shadow:inset 0 0 0 2px var(--teal);transition:background-color .2s}
-.tl li.open::before{background:var(--teal)}
-.tl button{display:grid;grid-template-columns:10.5em minmax(0,1fr) 24px;gap:4px 20px;width:100%;text-align:left;background:none;border:0;color:var(--ink);padding:14px 0;cursor:pointer;font:inherit;align-items:baseline}
-.tl .when{font-size:14px;color:var(--mut)}
-.tl .who{font:700 clamp(1.25rem,1.05rem + .6vw,1.6rem)/1.15 var(--disp);letter-spacing:-.03em}
-.tl .org{grid-column:2;color:var(--soft);font-size:15px}
-.tl .pm{grid-column:3;grid-row:1;width:14px;height:14px;position:relative;align-self:center}
-.tl .pm::before,.tl .pm::after{content:"";position:absolute;left:0;right:0;top:6px;height:2px;background:var(--hi);transition:transform .25s var(--ease)}
-.tl .pm::after{transform:rotate(90deg)}
-.tl li.open .pm::after{transform:rotate(0)}
-.tl button:hover .who{color:var(--hi)}
-.tl .pan{padding:0 0 18px calc(10.5em + 20px)}
-.tl .pan p{margin:0 0 8px;max-width:50ch}
-.tl .pan a{color:var(--hi);font-weight:500}
-.tl .pan:not([hidden]){animation:liftIn .35s var(--ease)}
+.two h1{font-size:clamp(2.8rem,2rem + 3.4vw,5.4rem);line-height:.95}
 
 
 /* ---------- club graphics gallery ---------- */
@@ -420,8 +399,8 @@ h1:focus,h2:focus{outline:none}
  .secmenu ol{list-style:none;margin:8px 0 0;padding:6px;border-radius:12px;background:#1b2128;display:grid;gap:2px}
  .secmenu ol button{display:block;width:100%;text-align:left;min-height:44px;padding:0 12px;border:0;border-radius:8px;background:none;color:var(--soft);font:500 15px/1 var(--text);cursor:pointer}
  .secmenu ol button[aria-current=true]{background:rgba(80,137,145,.2);color:var(--ink)}
- .exp-grid,.two,.ph-grid{grid-template-columns:1fr}
- .exp-intro,.about-left{position:static;top:auto}
+ .two,.ph-grid{grid-template-columns:1fr}
+ .about-left{position:static;top:auto}
  .ph-grid .hero{order:-1}
 }
 @media (max-width:760px){
@@ -434,7 +413,6 @@ h1:focus,h2:focus{outline:none}
  .pad .pk{flex:0 0 168px;width:168px;max-width:none;scroll-snap-align:start}
  .grid.feat,.grid.more{grid-template-columns:1fr}
  .next{grid-template-columns:1fr}
- .tl{padding-left:24px}.tl button{grid-template-columns:minmax(0,1fr) 20px}.tl .when,.tl .who,.tl .org{grid-column:1}.tl .pm{grid-column:2;grid-row:1/4}.tl .pan{padding-left:0}.tl li::before{left:-24px;top:18px}
  .work,.proj,.exp,.about,.contact{padding-top:84px}
 }
 
@@ -1470,26 +1448,50 @@ h1:focus,h2:focus{outline:none}
  .cb .b9 .cb-g{column-gap:12px}.cb .b9 .w1{grid-column:1/7}.cb .b9 .w2{grid-column:7/13;margin-top:0}.cb .cb-half{font-size:1.5rem}.b9 figcaption{font-size:14px;padding-right:0}
 }
 
-/* ---------- experience: organization names, pictures and the interests behind each role ---------- */
-#experience .tl .who{display:block}#experience .tl .when{font-weight:400}
-#experience .orgs{margin-top:26px;max-width:21em;font:700 clamp(20px,1.7vw,25px)/1.32 var(--disp);letter-spacing:-.03em;color:var(--soft)}
-.orgs button{display:inline;border:0;background:none;padding:2px 0;font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;transition:color .15s;white-space:nowrap}
-.orgs button:hover,.orgs button.look{color:var(--hi)}
-.pv{margin-top:20px;max-width:400px;display:grid}
-.pv figure{margin:0;grid-area:1/1;opacity:0;transform:translateY(8px);transition:opacity .25s,transform .4s var(--ease);visibility:hidden}
-.pv figure.on{opacity:1;transform:none;visibility:visible}
-.pv .im{display:block;height:200px}.pv .im img{display:block;height:100%;width:auto;max-width:100%;object-fit:contain;object-position:0 50%}
-.pv figure.t .im{display:none}
-.pv figcaption{font-size:15px;line-height:1.45;margin-top:10px;color:var(--soft)}.pv figcaption b{color:var(--ink);font-weight:600}
-.tl li.look .who{color:var(--hi)}.tl li.look::before{background:var(--teal)}
-.tl .pi{display:grid;grid-template-columns:minmax(0,1fr) 200px;gap:22px;align-items:start}.tl .pi img{display:block;width:200px;height:auto}
-#experience .pi>div{min-width:0}.tl .pan .ties{display:flex;align-items:center;gap:14px;margin:12px 0 8px;font-size:15px;color:var(--mut)}.tl .ties a{color:var(--tc);text-decoration:none}.tl .ties a:hover{text-decoration:underline;text-underline-offset:4px}
-@media (min-width:1001px) and (max-height:800px){.pv .im{height:120px}#experience .orgs{margin-top:16px}}
-@media (min-width:1001px) and (max-height:690px){.pv{display:none}}
-@media (max-width:1000px){.pv{display:none}}
-@media (min-width:700px) and (max-width:1000px){.pv{display:grid;max-width:none}.pv figure{display:grid;grid-template-columns:auto minmax(0,1fr);gap:18px;align-items:center}.pv figure.t{grid-template-columns:1fr}.pv .im{height:130px}}
-@media (max-width:760px){#experience .orgs{font-size:18.5px;line-height:1.75}.tl .pi{grid-template-columns:minmax(0,1fr);gap:12px}.tl .pi img{width:100%;max-width:300px;order:-1}}
 @media (min-width:761px){.b2 .x,.b3 .x{padding-right:26px}}
+
+/* ---------- experience: the same five strings, over time and beside every role ---------- */
+#experience{padding:0}
+.cx-top{padding-top:clamp(24px,4.4vh,44px)}
+.cx-top .x{grid-column:1/8;height:100%;display:flex;flex-direction:column}
+.cx h1{font-size:clamp(2.8rem,2rem + 3.4vw,5.4rem);line-height:.98}
+.cb .cx-lede{margin-top:16px;font-size:clamp(1.25rem,1.05rem + .9vw,1.75rem);line-height:1.35;color:var(--ink);max-width:26ch}
+.cb .cx-in{color:var(--soft);max-width:44ch}
+.cx-top .cb-ph{grid-column:8/11}.cx-top .cb-im::after{display:none}.cx-top figcaption{text-wrap:balance}
+.cx-score{margin-top:clamp(28px,3vw,44px)}
+.cx-line{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px 40px}
+.cx-now{min-height:7.2em}.cx-now h2{font-size:clamp(1.6rem,1.2rem + 1.7vw,2.7rem);line-height:1.06}.cx-now p{margin-top:8px!important;color:var(--soft)}
+.cx a{color:var(--hi);font-weight:500;text-underline-offset:4px}.cx-now a{display:inline-block;padding:6px 0}
+.cx .cx-key{color:var(--soft);font-size:16px;max-width:34ch;justify-self:end}
+.cx-staff{position:relative;height:326px;touch-action:pan-y;cursor:pointer}
+.cx-staff svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.cx-staff path{fill:none;stroke:var(--ink);stroke-width:2.5}.cx-staff text{fill:var(--ink);font:500 15px var(--text)}
+.cx-k{position:absolute;appearance:none;border:0;background:none;padding:0;width:22px;margin-left:-11px;cursor:pointer;transition:opacity .3s}
+.cx-k::before{content:"";position:absolute;left:9px;width:4px;top:6px;bottom:6px;background:var(--ink);transition:left .15s,width .15s}
+.cx-k i{position:absolute;left:4px;width:14px;height:14px;border-radius:50%;background:var(--bg);box-shadow:inset 0 0 0 4px var(--ink);transition:transform .2s var(--spring),box-shadow .15s}
+.cx-k.on{z-index:1}.cx-k.on::before{left:7px;width:8px}.cx-k.on i{transform:scale(1.35);box-shadow:inset 0 0 0 7px var(--ink)}
+.cb[data-on] .cx-k>i{opacity:1}.cb[data-on] .cx-k:not(.lit){opacity:.35}
+.cx-yr span{position:absolute;bottom:0;font-size:15px;color:var(--soft);transform:translateX(-2px)}
+.cx .cb-pick .wrap{min-height:64px}.cx .cb-out{display:flex;align-items:center;gap:12px}.cx .cb-out img{width:auto;height:44px}
+.cx-rows{--g:32px;--o:14px;margin-top:clamp(28px,3vw,44px);padding-bottom:36px}
+.cx-r{display:grid;grid-template-columns:172px minmax(0,7fr) minmax(0,3fr);column-gap:clamp(20px,3vw,48px);padding-bottom:clamp(36px,3.4vw,50px);position:relative}
+.cx-kn{position:relative;height:18px;margin-top:5px}
+.cx-kn::before{content:"";position:absolute;top:7px;height:4px;left:calc(var(--a)*var(--g) + var(--o));width:calc(var(--n)*var(--g));background:var(--ink)}
+.cx-kn i{position:absolute;top:0;left:calc(var(--i)*var(--g) + var(--o));width:18px;height:18px;margin-left:-9px;border-radius:50%;background:var(--tc)}
+.cx .cx-when{color:var(--soft);font-size:16px}
+.cx-r h2,.cx-r h3{font-size:clamp(1.5rem,1.2rem + 1.1vw,2.2rem);line-height:1.08;margin:4px 0 0}.cx-r h3{font-size:clamp(1.4rem,1.2rem + .8vw,1.9rem)}.cx-who:focus{outline:none}
+.cx .cx-org{font-weight:500;margin-top:6px}.cx .cx-tx{margin-top:8px;max-width:60ch}
+.cx-ft{margin-top:6px;display:flex;flex-wrap:wrap;align-items:center;gap:2px 28px;font-size:16px}
+.cx-r figure img{width:auto;max-width:100%;max-height:210px}
+.cx-r.cx-head{padding-bottom:24px}.cx-r.cx-head h2{font-size:clamp(2.2rem,1.4rem + 2.4vw,3.8rem);margin:0}.cb .cx-r.cx-head p{margin-top:8px}
+@media (min-width:761px) and (max-width:1040px){.cx-top .cb-ph{grid-column:8/13}}
+@media (max-width:760px){
+ .cx .cb-out{white-space:normal;align-items:center}.cx .cb-out a{white-space:nowrap}.cx .cb-out img{height:40px}
+ .cb .cx-top .x{height:auto;grid-column:1/13}.cb .cx-top .cb-ph{grid-column:1/13;width:46%;justify-self:end;margin-top:18px}
+ .cx-line{grid-template-columns:1fr}.cx .cx-key{justify-self:start;grid-row:1}.cx-now{min-height:9.4em}
+ .cx-staff{height:256px}.cx-k{width:12px;margin-left:-6px}.cx-k i{left:1px;width:10px;height:10px;box-shadow:inset 0 0 0 3px var(--ink)}.cx-k::before{left:5px;width:2px}.cx-k.on::before{left:4px;width:4px}
+ .cx-rows{--g:11px;--o:6px}.cx-r{grid-template-columns:56px minmax(0,1fr);column-gap:16px}.cx-r figure{grid-column:2;margin-top:12px!important}.cx-r figure img{max-height:150px}
+ .cx-kn i{width:12px;height:12px;margin-left:-6px;top:3px}
+}
 </style></head>
 <body class="arrival arrive">
 <div class="room" aria-hidden="true"></div>
@@ -2323,29 +2325,58 @@ h1:focus,h2:focus{outline:none}
     <a class="allw" href="#work">Back to all work</a></div></div>
  </div></article>
 <section class="view exp" id="experience" aria-labelledby="exp-h" hidden>
- <div class="wrap exp-grid">
-  <div class="exp-intro"><h1 id="exp-h" tabindex="-1">Experience</h1><p>Roles across esports organizations, a university club, consulting, an internship and live events. Open any role for what I did, and follow the link where there is more to show.</p>
-   <div class="orgs" role="group" aria-label="Go to an organization"><button type="button" data-o="grad president content">Pace Esports,</button> <button type="button" data-o="thravos">Thravos,</button> <button type="button" data-o="marrow">Marrow,</button> <button type="button" data-o="nextgen">NextGEN,</button> <button type="button" data-o="coinbase">Coinbase × Mundo,</button> <button type="button" data-o="uniqlearn">UniqLearn,</button> <button type="button" data-o="lux">Lux Esports,</button> <button type="button" data-o="ra">Residential Life,</button> <button type="button" data-o="jam">G:AME,</button> <button type="button" data-o="rhc">15 Beekman Hall,</button> <button type="button" data-o="mtsu">MTSU Esports,</button> <button type="button" data-o="firefly">FireFly Esports,</button> <button type="button" data-o="stream">xmauimoon</button></div>
-   <div class="pv" aria-hidden="true"><figure data-r="grad"><span class="im"><img src="media/archive/es-eboard.webp" width="447" height="447" alt="" loading="lazy" decoding="async"></span><figcaption><b>Graduate Supervisor</b><br>Pace Esports, 2026 – now</figcaption></figure><figure data-r="thravos"><span class="im"><img src="media/covers/thravos-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span><figcaption><b>MBA project manager and Team 1 lead</b><br>Thravos growth consulting, Sep 2026 – now</figcaption></figure><figure data-r="marrow"><span class="im"><img src="media/covers/marrow-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span><figcaption><b>Marketing: brand strategy and go-to-market</b><br>Marrow, Aug 2026 – now</figcaption></figure><figure data-r="nextgen"><span class="im"><img src="media/covers/nextgen-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span><figcaption><b>Captain and main contact</b><br>Gen.G × FC Mother NextGEN, Season 1, Nov 2026 – May 2027</figcaption></figure><figure data-r="coinbase"><span class="im"><img src="media/about/floor.webp" width="1166" height="729" alt="" loading="lazy" decoding="async"></span><figcaption><b>On-site activation, creator games</b><br>Coinbase × Mundo Dodgeball at Worlds 2026, via Excetera, Nov 2026</figcaption></figure><figure data-r="uniqlearn"><span class="im"><img src="media/covers/uniqlearn-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span><figcaption><b>Marketing intern</b><br>UniqLearn, May – Aug 2026</figcaption></figure><figure data-r="lux"><span class="im"><img src="media/covers/lux-esports-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span><figcaption><b>Co-founder and Chief Creative Officer</b><br>Lux Esports, from Feb 2025</figcaption></figure><figure data-r="president"><span class="im"><img src="media/covers/pace-esports-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span><figcaption><b>President</b><br>Pace Esports, until 2026</figcaption></figure><figure data-r="content"><span class="im"><img src="media/archive/es-welcome-gbm.webp" width="447" height="447" alt="" loading="lazy" decoding="async"></span><figcaption><b>Creative Director and Digital Content Head</b><br>Pace Esports, earlier</figcaption></figure><figure data-r="ra"><span class="im"><img src="media/covers/resident-assistant-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span><figcaption><b>Resident Assistant</b><br>Pace University Residential Life, 2024 – now</figcaption></figure><figure data-r="jam"><span class="im"><img src="media/game-jam/poster-2024-700.webp" width="700" height="980" alt="" loading="lazy" decoding="async"></span><figcaption><b>Creative director and production manager</b><br>G:AME game jam, Jan 2024 – spring 2025</figcaption></figure><figure data-r="rhc"><figcaption><b>Residence Hall Council representative</b><br>15 Beekman Hall, Pace University, Oct 2023 – Jun 2024</figcaption></figure><figure data-r="mtsu"><figcaption><b>Esports coach</b><br>MTSU Esports, Sep 2023 – Jun 2024</figcaption></figure><figure data-r="firefly"><figcaption><b>Team captain and coach, later Chief Creative Officer</b><br>FireFly Esports, from Apr 2023</figcaption></figure><figure data-r="stream"><span class="im"><img src="media/covers/content-twitch-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></span><figcaption><b>Video editor and streamer</b><br>Twitch and personal channels, since 2012</figcaption></figure></div></div>
-  <div class="exp-main">
-   <ol class="tl"><li id="r-grad" data-r="grad" data-short="Pace Esports" data-th="lead"><button type="button" aria-expanded="false" aria-controls="tl-0"><span class="when">2026 – now</span><span class="who">Graduate Supervisor</span><span class="org">Pace Esports</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-0" hidden><div class="pi"><div><p>Mentoring the new executive board and supporting the club’s long-term growth after my term as President. The first general body meeting of 2026–27 drew 50+ people.</p><p class="ties"><span><a href="#about" data-i="lead" style="--tc:#7da2cc">Lead</a></span></p><a href="#pace-esports">See Pace Esports</a></div><img src="media/archive/es-eboard.webp" width="447" height="447" alt="Pace Esports 2026–2027 executive board graphic" loading="lazy" decoding="async"></div></div></li><li id="r-thravos" data-r="thravos" data-short="Thravos" data-th="lead measure"><button type="button" aria-expanded="false" aria-controls="tl-1"><span class="when">Sep 2026 – now</span><span class="who">MBA project manager and Team 1 lead</span><span class="org">Thravos growth consulting</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-1" hidden><div class="pi"><div><p>Coordinating undergraduate contributors across LinkedIn, SEO, digital PR, editorial content and referral marketing, with full-funnel measurement.</p><p class="ties"><span><a href="#about" data-i="lead" style="--tc:#7da2cc">Lead</a>, <a href="#about" data-i="measure" style="--tc:#aab7b5">Measure</a></span></p><a href="#thravos">See Thravos growth consulting</a></div><img src="media/covers/thravos-800.webp" width="800" height="450" alt="Thravos logo" loading="lazy" decoding="async"></div></div></li><li id="r-marrow" data-r="marrow" data-short="Marrow" data-th="play make measure"><button type="button" aria-expanded="false" aria-controls="tl-mw"><span class="when">Aug 2026 – now</span><span class="who">Marketing: brand strategy and go-to-market</span><span class="org">Marrow</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-mw" hidden><div class="pi"><div><p>Responsible for the brand, positioning, go-to-market plan, campaign system and KPI framework for an esports tournament management and broadcast production platform in development, built with lead developer Nigel.</p><p class="ties"><span><a href="#about" data-i="play" style="--tc:#8cc0c6">Play</a>, <a href="#about" data-i="make" style="--tc:#4f9fa9">Make</a>, <a href="#about" data-i="measure" style="--tc:#aab7b5">Measure</a></span></p><a href="#marrow">See Marrow</a></div><img src="media/covers/marrow-800.webp" width="800" height="450" alt="Marrow brand cover: esports for everyone" loading="lazy" decoding="async"></div></div></li><li id="r-nextgen" data-r="nextgen" data-short="NextGEN" data-th="play lead"><button type="button" aria-expanded="false" aria-controls="tl-2"><span class="when">Nov 2026 – May 2027</span><span class="who">Captain and main contact</span><span class="org">Gen.G × FC Mother NextGEN, Season 1</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-2" hidden><div class="pi"><div><p>Led Pace’s application, interview and negotiation. Pace is one of five New York clubs in the first season.</p><p class="ties"><span><a href="#about" data-i="play" style="--tc:#8cc0c6">Play</a>, <a href="#about" data-i="lead" style="--tc:#7da2cc">Lead</a></span></p><a href="#nextgen">See NextGEN, Season 1</a></div><img src="media/covers/nextgen-800.webp" width="800" height="450" alt="NextGEN Club Program Season 1 orientation cover" loading="lazy" decoding="async"></div></div></li><li id="r-coinbase" data-r="coinbase" data-short="Coinbase × Mundo" data-th="perform play lead"><button type="button" aria-expanded="false" aria-controls="tl-3"><span class="when">Nov 2026</span><span class="who">On-site activation, creator games</span><span class="org">Coinbase × Mundo Dodgeball at Worlds 2026, via Excetera</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-3" hidden><div class="pi"><div><p>Managed the games for creators Tyler1 and AloisNL, onboarded floor staff, handled scheduling and refereed Coinbase’s brand activation at the Worlds 2026 Fan Fest. The grand prize was one Bitcoin.</p><p class="ties"><span><a href="#about" data-i="perform" style="--tc:#F3F5F4">Perform</a>, <a href="#about" data-i="play" style="--tc:#8cc0c6">Play</a>, <a href="#about" data-i="lead" style="--tc:#7da2cc">Lead</a></span></p><a href="#fan-fest">See Coinbase × Mundo Dodgeball at Worlds 2026</a></div><img src="media/about/floor.webp" width="1166" height="729" alt="The Corporate Mundo office staff on set at the Worlds 2026 Fan Fest" loading="lazy" decoding="async"></div></div></li><li id="r-uniqlearn" data-r="uniqlearn" data-short="UniqLearn" data-th="make"><button type="button" aria-expanded="false" aria-controls="tl-4"><span class="when">May – Aug 2026</span><span class="who">Marketing intern</span><span class="org">UniqLearn</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-4" hidden><div class="pi"><div><p>Multi-platform content strategy and daily brand marketing for an AI learning platform for K–12 schools.</p><p class="ties"><span><a href="#about" data-i="make" style="--tc:#4f9fa9">Make</a></span></p><a href="#uniqlearn">See UniqLearn</a></div><img src="media/covers/uniqlearn-800.webp" width="800" height="450" alt="UniqLearn logo" loading="lazy" decoding="async"></div></div></li><li id="r-lux" data-r="lux" data-short="Lux Esports" data-th="play make lead"><button type="button" aria-expanded="false" aria-controls="tl-5"><span class="when">From Feb 2025</span><span class="who">Co-founder and Chief Creative Officer</span><span class="org">Lux Esports</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-5" hidden><div class="pi"><div><p>Co-founded Lux and led its brand identity and creative direction, built around a player-first idea and a set of core values.</p><p class="ties"><span><a href="#about" data-i="play" style="--tc:#8cc0c6">Play</a>, <a href="#about" data-i="make" style="--tc:#4f9fa9">Make</a>, <a href="#about" data-i="lead" style="--tc:#7da2cc">Lead</a></span></p><a href="#lux-esports">See Lux Esports</a></div><img src="media/covers/lux-esports-800.webp" width="800" height="450" alt="Lux Esports mark and brand cover" loading="lazy" decoding="async"></div></div></li><li id="r-president" data-r="president" data-short="Pace Esports" data-th="play make lead"><button type="button" aria-expanded="false" aria-controls="tl-6"><span class="when">Until 2026</span><span class="who">President</span><span class="org">Pace Esports</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-6" hidden><div class="pi"><div><p>Grew the calendar from 2 events a year to 56 and average attendance from 2 to 30. Activations with Red Bull, Monster Energy and Good Molecules.</p><p class="ties"><span><a href="#about" data-i="play" style="--tc:#8cc0c6">Play</a>, <a href="#about" data-i="make" style="--tc:#4f9fa9">Make</a>, <a href="#about" data-i="lead" style="--tc:#7da2cc">Lead</a></span></p><a href="#pace-esports">See Pace Esports</a></div><img src="media/covers/pace-esports-800.webp" width="800" height="450" alt="Pace Esports pixel-art dog and letter P mark" loading="lazy" decoding="async"></div></div></li><li id="r-content" data-r="content" data-short="Pace Esports" data-th="play make"><button type="button" aria-expanded="false" aria-controls="tl-7"><span class="when">Earlier</span><span class="who">Creative Director and Digital Content Head</span><span class="org">Pace Esports</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-7" hidden><div class="pi"><div><p>My first roles in the club, leading its creative work and digital content.</p><p class="ties"><span><a href="#about" data-i="play" style="--tc:#8cc0c6">Play</a>, <a href="#about" data-i="make" style="--tc:#4f9fa9">Make</a></span></p><a href="#pace-esports">See Pace Esports</a></div><img src="media/archive/es-welcome-gbm.webp" width="447" height="447" alt="Pace Esports Club general meeting poster" loading="lazy" decoding="async"></div></div></li><li id="r-ra" data-r="ra" data-short="Residential Life" data-th="lead"><button type="button" aria-expanded="false" aria-controls="tl-8"><span class="when">2024 – now</span><span class="who">Resident Assistant</span><span class="org">Pace University Residential Life</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-8" hidden><div class="pi"><div><p>Programming, resident support and conflict resolution for first-year students. Resident Assistant of the Year, 2024–25.</p><p class="ties"><span><a href="#about" data-i="lead" style="--tc:#7da2cc">Lead</a></span></p><a href="#resident-assistant">See Resident Assistant</a></div><img src="media/covers/resident-assistant-800.webp" width="800" height="450" alt="My Resident Assistant door, covered in handmade name tags and flags" loading="lazy" decoding="async"></div></div></li><li id="r-jam" data-r="jam" data-short="G:AME" data-th="play make"><button type="button" aria-expanded="false" aria-controls="tl-9"><span class="when">Jan 2024 – spring 2025</span><span class="who">Creative director and production manager</span><span class="org">G:AME game jam</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-9" hidden><div class="pi"><div><p>Redesigned a nine-hour game jam with challenge wheels and got finished games onto a campus arcade machine.</p><p class="ties"><span><a href="#about" data-i="play" style="--tc:#8cc0c6">Play</a>, <a href="#about" data-i="make" style="--tc:#4f9fa9">Make</a></span></p><a href="#game-jam">See G:AME game jam</a></div><img src="media/game-jam/poster-2024-700.webp" width="700" height="980" alt="G:AME game jam poster, September 2024" loading="lazy" decoding="async"></div></div></li><li id="r-rhc" data-r="rhc" data-short="15 Beekman Hall" data-th="lead"><button type="button" aria-expanded="false" aria-controls="tl-10"><span class="when">Oct 2023 – Jun 2024</span><span class="who">Residence Hall Council representative</span><span class="org">15 Beekman Hall, Pace University</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-10" hidden><p>Represented 460+ first-year residents, programmed events and worked with Residential Life staff.</p><p class="ties"><span><a href="#about" data-i="lead" style="--tc:#7da2cc">Lead</a></span></p></div></li><li id="r-mtsu" data-r="mtsu" data-short="MTSU Esports" data-th="play lead"><button type="button" aria-expanded="false" aria-controls="tl-11"><span class="when">Sep 2023 – Jun 2024</span><span class="who">Esports coach</span><span class="org">MTSU Esports</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-11" hidden><p>Coached and managed 15+ college players: team needs, strategy, conflict and morale.</p><p class="ties"><span><a href="#about" data-i="play" style="--tc:#8cc0c6">Play</a>, <a href="#about" data-i="lead" style="--tc:#7da2cc">Lead</a></span></p></div></li><li id="r-firefly" data-r="firefly" data-short="FireFly Esports" data-th="play make lead"><button type="button" aria-expanded="false" aria-controls="tl-12"><span class="when">From Apr 2023</span><span class="who">Team captain and coach, later Chief Creative Officer</span><span class="org">FireFly Esports</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-12" hidden><p>Coached teams of about 20 players, then led creative for the organization — a separate experience from Lux Esports, co-founded later.</p><p class="ties"><span><a href="#about" data-i="play" style="--tc:#8cc0c6">Play</a>, <a href="#about" data-i="make" style="--tc:#4f9fa9">Make</a>, <a href="#about" data-i="lead" style="--tc:#7da2cc">Lead</a></span></p></div></li><li id="r-stream" data-r="stream" data-short="xmauimoon" data-th="perform play make"><button type="button" aria-expanded="false" aria-controls="tl-13"><span class="when">Since 2012</span><span class="who">Video editor and streamer</span><span class="org">Twitch and personal channels</span><span class="pm" aria-hidden="true"></span></button>
-    <div class="pan" id="tl-13" hidden><div class="pi"><div><p>Editing my own videos and helping other creators with theirs, and streaming gaming content.</p><p class="ties"><span><a href="#about" data-i="perform" style="--tc:#F3F5F4">Perform</a>, <a href="#about" data-i="play" style="--tc:#8cc0c6">Play</a>, <a href="#about" data-i="make" style="--tc:#4f9fa9">Make</a></span></p><a href="#content-twitch">See xmauimoon: Twitch and TikTok</a></div><img src="media/covers/content-twitch-800.webp" width="800" height="450" alt="xmauimoon channel cover with an illustrated character" loading="lazy" decoding="async"></div></div></li></ol>
-  </div>
- </div>
+<article class="cb cx"><canvas class="cb-cv" aria-hidden="true"></canvas>
+<section class="cx-top wrap"><div class="cb-g"><div class="x"><h1 id="exp-h" tabindex="-1">Experience</h1><p class="cx-lede">From experiencing the game to shaping the experience.</p><p class="cx-in op">Roles across esports organizations, a university club, consulting, an internship and live events.</p></div><figure class="cb-ph " data-c="mundo" data-tie="perform play make lead measure" data-path><div class="cb-in"><button type="button" class="cb-im" aria-label="Play the five lines behind this photograph"><img src="media/about/mundo.webp" srcset="media/about/mundo-s.webp 640w, media/about/mundo.webp 1152w" sizes="(max-width:760px) 60vw, 28vw" width="1152" height="1536" alt="In a suit and tie inside the Corporate Mundo office set, holding a World’s Best Mundo mug" decoding="async" draggable="false" ></button></div><figcaption>Coinbase × Mundo Dodgeball, Worlds 2026</figcaption></figure></div></section>
+<section class="cx-score"><div class="cx-line wrap"><div class="cx-now" aria-live="polite"></div><p class="cx-key">Each line is one interest. It gets thicker when more roles use it at once.</p></div>
+<div class="cx-staff" role="group" aria-label="Roles over time, 2023 to 2027"><svg aria-hidden="true"></svg><button type="button" class="cx-k" data-r="stream" data-org="Twitch and personal channels" data-m="-12 48" data-tie="perform play make" aria-label="Video editor and streamer, Twitch and personal channels, Since 2012"><i data-i="0"></i><i data-i="1"></i><i data-i="2"></i></button><button type="button" class="cx-k" data-r="firefly" data-org="FireFly Esports" data-m="3 48" data-tie="play make lead" aria-label="Team captain and coach, later Chief Creative Officer, FireFly Esports, From Apr 2023"><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i></button><button type="button" class="cx-k" data-r="mtsu" data-org="MTSU Esports" data-m="8 18" data-tie="play lead" aria-label="Esports coach, MTSU Esports, Sep 2023 – Jun 2024"><i data-i="1"></i><i data-i="3"></i></button><button type="button" class="cx-k" data-r="rhc" data-org="15 Beekman Hall, Pace University" data-m="9 18" data-tie="lead" aria-label="Residence Hall Council representative, 15 Beekman Hall, Pace University, Oct 2023 – Jun 2024"><i data-i="3"></i></button><button type="button" class="cx-k" data-r="content" data-org="Pace Esports" data-m="10 20" data-tie="play make" aria-label="Creative Director and Digital Content Head, Pace Esports, Earlier"><i data-i="1"></i><i data-i="2"></i></button><button type="button" class="cx-k" data-r="jam" data-org="G:AME game jam" data-m="12 29" data-tie="play make" aria-label="Creative director and production manager, G:AME game jam, Jan 2024 – spring 2025"><i data-i="1"></i><i data-i="2"></i></button><button type="button" class="cx-k" data-r="president" data-org="Pace Esports" data-m="20 44" data-tie="play make lead" aria-label="President, Pace Esports, Until 2026"><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i></button><button type="button" class="cx-k" data-r="ra" data-org="Pace University Residential Life" data-m="20 48" data-tie="lead" aria-label="Resident Assistant, Pace University Residential Life, 2024 – now"><i data-i="3"></i></button><button type="button" class="cx-k" data-r="lux" data-org="Lux Esports" data-m="25 48" data-tie="play make lead" aria-label="Co-founder and Chief Creative Officer, Lux Esports, From Feb 2025"><i data-i="1"></i><i data-i="2"></i><i data-i="3"></i></button><button type="button" class="cx-k" data-r="uniqlearn" data-org="UniqLearn" data-m="40 44" data-tie="make" aria-label="Marketing intern, UniqLearn, May – Aug 2026"><i data-i="2"></i></button><button type="button" class="cx-k" data-r="marrow" data-org="Marrow" data-m="43 48" data-tie="play make measure" aria-label="Marketing: brand strategy and go-to-market, Marrow, Aug 2026 – now"><i data-i="1"></i><i data-i="2"></i><i data-i="4"></i></button><button type="button" class="cx-k" data-r="grad" data-org="Pace Esports" data-m="44 48" data-tie="lead" aria-label="Graduate Supervisor, Pace Esports, 2026 – now"><i data-i="3"></i></button><button type="button" class="cx-k" data-r="thravos" data-org="Thravos growth consulting" data-m="44 48" data-tie="lead measure" aria-label="MBA project manager and Team 1 lead, Thravos growth consulting, Sep 2026 – now"><i data-i="3"></i><i data-i="4"></i></button><button type="button" class="cx-k" data-r="nextgen" data-org="Gen.G × FC Mother NextGEN, Season 1" data-m="46 53" data-tie="play lead" aria-label="Captain and main contact, Gen.G × FC Mother NextGEN, Season 1, Nov 2026 – May 2027"><i data-i="1"></i><i data-i="3"></i></button><button type="button" class="cx-k" data-r="coinbase" data-org="Coinbase × Mundo Dodgeball at Worlds 2026, via Excetera" data-m="46 47" data-tie="perform play lead" aria-label="On-site activation, creator games, Coinbase × Mundo Dodgeball at Worlds 2026, via Excetera, Nov 2026"><i data-i="0"></i><i data-i="1"></i><i data-i="3"></i></button><div class="cx-yr" aria-hidden="true"><span data-y="0">2023</span><span data-y="12">2024</span><span data-y="24">2025</span><span data-y="36">2026</span><span data-y="48">2027</span></div></div></section>
+<div class="cb-pick"><div class="wrap"><div class="cb-sel" role="group" aria-label="Follow one interest"><button type="button" data-t="perform" aria-pressed="false" style="--tc:#F3F5F4"><i></i>Perform</button><button type="button" data-t="play" aria-pressed="false" style="--tc:#8cc0c6"><i></i>Play</button><button type="button" data-t="make" aria-pressed="false" style="--tc:#4f9fa9"><i></i>Make</button><button type="button" data-t="lead" aria-pressed="false" style="--tc:#7da2cc"><i></i>Lead</button><button type="button" data-t="measure" aria-pressed="false" style="--tc:#aab7b5"><i></i>Measure</button></div><p class="cb-out" aria-live="polite"></p></div></div>
+<section class="cx-rows wrap"><div class="cx-r cx-head"><div></div><div><h2>Pace Esports</h2><p>November 2023 to now</p></div></div>
+<div class="cx-r cx-pc" id="r-content" data-r="content" data-short="Pace Esports" data-tie="play make"><div class="cx-kn" aria-hidden="true" style="--a:1;--n:1"><i style="--i:1;--tc:#8cc0c6"></i><i style="--i:2;--tc:#4f9fa9"></i></div>
+<div><p class="cx-when">Earlier</p><h3 class="cx-who" tabindex="-1">Creative Director and Digital Content Head</h3><p class="cx-tx">My first roles in the club, leading its creative work and digital content.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="play" style="--tc:#8cc0c6">Play</button><button type="button" class="cb-tie" data-t="make" style="--tc:#4f9fa9">Make</button></span><a href="#pace-esports">See Pace Esports</a></div></div>
+<figure><img src="media/archive/es-welcome-gbm.webp" width="447" height="447" alt="Pace Esports Club general meeting poster" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r cx-pc" id="r-president" data-r="president" data-short="Pace Esports" data-tie="play make lead"><div class="cx-kn" aria-hidden="true" style="--a:1;--n:2"><i style="--i:1;--tc:#8cc0c6"></i><i style="--i:2;--tc:#4f9fa9"></i><i style="--i:3;--tc:#7da2cc"></i></div>
+<div><p class="cx-when">Until 2026</p><h3 class="cx-who" tabindex="-1">President</h3><p class="cx-tx">Grew the calendar from 2 events a year to 56 and average attendance from 2 to 30. Activations with Red Bull, Monster Energy and Good Molecules.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="play" style="--tc:#8cc0c6">Play</button><button type="button" class="cb-tie" data-t="make" style="--tc:#4f9fa9">Make</button><button type="button" class="cb-tie" data-t="lead" style="--tc:#7da2cc">Lead</button></span><a href="#pace-esports">See Pace Esports</a></div></div>
+<figure><img src="media/covers/pace-esports-800.webp" width="800" height="450" alt="Pace Esports pixel-art dog and letter P mark" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r cx-pc" id="r-grad" data-r="grad" data-short="Pace Esports" data-tie="lead"><div class="cx-kn" aria-hidden="true" style="--a:3;--n:0"><i style="--i:3;--tc:#7da2cc"></i></div>
+<div><p class="cx-when">2026 – now</p><h3 class="cx-who" tabindex="-1">Graduate Supervisor</h3><p class="cx-tx">Mentoring the new executive board and supporting the club’s long-term growth after my term as President. The first general body meeting of 2026–27 drew 50+ people.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="lead" style="--tc:#7da2cc">Lead</button></span><a href="#pace-esports">See Pace Esports</a></div></div>
+<figure><img src="media/archive/es-eboard.webp" width="447" height="447" alt="Pace Esports 2026–2027 executive board graphic" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r" id="r-coinbase" data-r="coinbase" data-short="Coinbase × Mundo" data-tie="perform play lead"><div class="cx-kn" aria-hidden="true" style="--a:0;--n:3"><i style="--i:0;--tc:#F3F5F4"></i><i style="--i:1;--tc:#8cc0c6"></i><i style="--i:3;--tc:#7da2cc"></i></div>
+<div><p class="cx-when">Nov 2026</p><h2 class="cx-who" tabindex="-1">On-site activation, creator games</h2><p class="cx-org">Coinbase × Mundo Dodgeball at Worlds 2026, via Excetera</p><p class="cx-tx">Managed the games for creators Tyler1 and AloisNL, onboarded floor staff, handled scheduling and refereed Coinbase’s brand activation at the Worlds 2026 Fan Fest. The grand prize was one Bitcoin.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="perform" style="--tc:#F3F5F4">Perform</button><button type="button" class="cb-tie" data-t="play" style="--tc:#8cc0c6">Play</button><button type="button" class="cb-tie" data-t="lead" style="--tc:#7da2cc">Lead</button></span><a href="#fan-fest">See Coinbase × Mundo Dodgeball at Worlds 2026</a></div></div>
+<figure><img src="media/about/floor.webp" width="1166" height="729" alt="The Corporate Mundo office staff on set at the Worlds 2026 Fan Fest" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r" id="r-thravos" data-r="thravos" data-short="Thravos" data-tie="lead measure"><div class="cx-kn" aria-hidden="true" style="--a:3;--n:1"><i style="--i:3;--tc:#7da2cc"></i><i style="--i:4;--tc:#aab7b5"></i></div>
+<div><p class="cx-when">Sep 2026 – now</p><h2 class="cx-who" tabindex="-1">MBA project manager and Team 1 lead</h2><p class="cx-org">Thravos growth consulting</p><p class="cx-tx">Coordinating undergraduate contributors across LinkedIn, SEO, digital PR, editorial content and referral marketing, with full-funnel measurement.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="lead" style="--tc:#7da2cc">Lead</button><button type="button" class="cb-tie" data-t="measure" style="--tc:#aab7b5">Measure</button></span><a href="#thravos">See Thravos growth consulting</a></div></div>
+<figure><img src="media/covers/thravos-800.webp" width="800" height="450" alt="Thravos logo" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r" id="r-marrow" data-r="marrow" data-short="Marrow" data-tie="play make measure"><div class="cx-kn" aria-hidden="true" style="--a:1;--n:3"><i style="--i:1;--tc:#8cc0c6"></i><i style="--i:2;--tc:#4f9fa9"></i><i style="--i:4;--tc:#aab7b5"></i></div>
+<div><p class="cx-when">Aug 2026 – now</p><h2 class="cx-who" tabindex="-1">Marketing: brand strategy and go-to-market</h2><p class="cx-org">Marrow</p><p class="cx-tx">Responsible for the brand, positioning, go-to-market plan, campaign system and KPI framework for an esports tournament management and broadcast production platform in development, built with lead developer Nigel.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="play" style="--tc:#8cc0c6">Play</button><button type="button" class="cb-tie" data-t="make" style="--tc:#4f9fa9">Make</button><button type="button" class="cb-tie" data-t="measure" style="--tc:#aab7b5">Measure</button></span><a href="#marrow">See Marrow</a></div></div>
+<figure><img src="media/covers/marrow-800.webp" width="800" height="450" alt="Marrow brand cover: esports for everyone" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r" id="r-nextgen" data-r="nextgen" data-short="NextGEN" data-tie="play lead"><div class="cx-kn" aria-hidden="true" style="--a:1;--n:2"><i style="--i:1;--tc:#8cc0c6"></i><i style="--i:3;--tc:#7da2cc"></i></div>
+<div><p class="cx-when">Nov 2026 – May 2027</p><h2 class="cx-who" tabindex="-1">Captain and main contact</h2><p class="cx-org">Gen.G × FC Mother NextGEN, Season 1</p><p class="cx-tx">Led Pace’s application, interview and negotiation. Pace is one of five New York clubs in the first season.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="play" style="--tc:#8cc0c6">Play</button><button type="button" class="cb-tie" data-t="lead" style="--tc:#7da2cc">Lead</button></span><a href="#nextgen">See NextGEN, Season 1</a></div></div>
+<figure><img src="media/covers/nextgen-800.webp" width="800" height="450" alt="NextGEN Club Program Season 1 orientation cover" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r" id="r-uniqlearn" data-r="uniqlearn" data-short="UniqLearn" data-tie="make"><div class="cx-kn" aria-hidden="true" style="--a:2;--n:0"><i style="--i:2;--tc:#4f9fa9"></i></div>
+<div><p class="cx-when">May – Aug 2026</p><h2 class="cx-who" tabindex="-1">Marketing intern</h2><p class="cx-org">UniqLearn</p><p class="cx-tx">Multi-platform content strategy and daily brand marketing for an AI learning platform for K–12 schools.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="make" style="--tc:#4f9fa9">Make</button></span><a href="#uniqlearn">See UniqLearn</a></div></div>
+<figure><img src="media/covers/uniqlearn-800.webp" width="800" height="450" alt="UniqLearn logo" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r" id="r-lux" data-r="lux" data-short="Lux Esports" data-tie="play make lead"><div class="cx-kn" aria-hidden="true" style="--a:1;--n:2"><i style="--i:1;--tc:#8cc0c6"></i><i style="--i:2;--tc:#4f9fa9"></i><i style="--i:3;--tc:#7da2cc"></i></div>
+<div><p class="cx-when">From Feb 2025</p><h2 class="cx-who" tabindex="-1">Co-founder and Chief Creative Officer</h2><p class="cx-org">Lux Esports</p><p class="cx-tx">Co-founded Lux and led its brand identity and creative direction, built around a player-first idea and a set of core values.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="play" style="--tc:#8cc0c6">Play</button><button type="button" class="cb-tie" data-t="make" style="--tc:#4f9fa9">Make</button><button type="button" class="cb-tie" data-t="lead" style="--tc:#7da2cc">Lead</button></span><a href="#lux-esports">See Lux Esports</a></div></div>
+<figure><img src="media/covers/lux-esports-800.webp" width="800" height="450" alt="Lux Esports mark and brand cover" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r" id="r-ra" data-r="ra" data-short="Residential Life" data-tie="lead"><div class="cx-kn" aria-hidden="true" style="--a:3;--n:0"><i style="--i:3;--tc:#7da2cc"></i></div>
+<div><p class="cx-when">2024 – now</p><h2 class="cx-who" tabindex="-1">Resident Assistant</h2><p class="cx-org">Pace University Residential Life</p><p class="cx-tx">Programming, resident support and conflict resolution for first-year students. Resident Assistant of the Year, 2024–25.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="lead" style="--tc:#7da2cc">Lead</button></span><a href="#resident-assistant">See Resident Assistant</a></div></div>
+<figure><img src="media/covers/resident-assistant-800.webp" width="800" height="450" alt="My Resident Assistant door, covered in handmade name tags and flags" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r" id="r-jam" data-r="jam" data-short="G:AME" data-tie="play make"><div class="cx-kn" aria-hidden="true" style="--a:1;--n:1"><i style="--i:1;--tc:#8cc0c6"></i><i style="--i:2;--tc:#4f9fa9"></i></div>
+<div><p class="cx-when">Jan 2024 – spring 2025</p><h2 class="cx-who" tabindex="-1">Creative director and production manager</h2><p class="cx-org">G:AME game jam</p><p class="cx-tx">Redesigned a nine-hour game jam with challenge wheels and got finished games onto a campus arcade machine.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="play" style="--tc:#8cc0c6">Play</button><button type="button" class="cb-tie" data-t="make" style="--tc:#4f9fa9">Make</button></span><a href="#game-jam">See G:AME game jam</a></div></div>
+<figure><img src="media/covers/game-jam-800.webp" width="800" height="450" alt="G:AME game jam cover" loading="lazy" decoding="async"></figure></div>
+<div class="cx-r" id="r-rhc" data-r="rhc" data-short="15 Beekman Hall" data-tie="lead"><div class="cx-kn" aria-hidden="true" style="--a:3;--n:0"><i style="--i:3;--tc:#7da2cc"></i></div>
+<div><p class="cx-when">Oct 2023 – Jun 2024</p><h2 class="cx-who" tabindex="-1">Residence Hall Council representative</h2><p class="cx-org">15 Beekman Hall, Pace University</p><p class="cx-tx">Represented 460+ first-year residents, programmed events and worked with Residential Life staff.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="lead" style="--tc:#7da2cc">Lead</button></span></div></div>
+</div>
+<div class="cx-r" id="r-mtsu" data-r="mtsu" data-short="MTSU Esports" data-tie="play lead"><div class="cx-kn" aria-hidden="true" style="--a:1;--n:2"><i style="--i:1;--tc:#8cc0c6"></i><i style="--i:3;--tc:#7da2cc"></i></div>
+<div><p class="cx-when">Sep 2023 – Jun 2024</p><h2 class="cx-who" tabindex="-1">Esports coach</h2><p class="cx-org">MTSU Esports</p><p class="cx-tx">Coached and managed 15+ college players: team needs, strategy, conflict and morale.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="play" style="--tc:#8cc0c6">Play</button><button type="button" class="cb-tie" data-t="lead" style="--tc:#7da2cc">Lead</button></span></div></div>
+</div>
+<div class="cx-r" id="r-firefly" data-r="firefly" data-short="FireFly Esports" data-tie="play make lead"><div class="cx-kn" aria-hidden="true" style="--a:1;--n:2"><i style="--i:1;--tc:#8cc0c6"></i><i style="--i:2;--tc:#4f9fa9"></i><i style="--i:3;--tc:#7da2cc"></i></div>
+<div><p class="cx-when">From Apr 2023</p><h2 class="cx-who" tabindex="-1">Team captain and coach, later Chief Creative Officer</h2><p class="cx-org">FireFly Esports</p><p class="cx-tx">Coached teams of about 20 players, then led creative for the organization — a separate experience from Lux Esports, co-founded later.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="play" style="--tc:#8cc0c6">Play</button><button type="button" class="cb-tie" data-t="make" style="--tc:#4f9fa9">Make</button><button type="button" class="cb-tie" data-t="lead" style="--tc:#7da2cc">Lead</button></span></div></div>
+</div>
+<div class="cx-r" id="r-stream" data-r="stream" data-short="xmauimoon" data-tie="perform play make"><div class="cx-kn" aria-hidden="true" style="--a:0;--n:2"><i style="--i:0;--tc:#F3F5F4"></i><i style="--i:1;--tc:#8cc0c6"></i><i style="--i:2;--tc:#4f9fa9"></i></div>
+<div><p class="cx-when">Since 2012</p><h2 class="cx-who" tabindex="-1">Video editor and streamer</h2><p class="cx-org">Twitch and personal channels</p><p class="cx-tx">Editing my own videos and helping other creators with theirs, and streaming gaming content.</p><div class="cx-ft"><span class="cb-tags"><button type="button" class="cb-tie" data-t="perform" style="--tc:#F3F5F4">Perform</button><button type="button" class="cb-tie" data-t="play" style="--tc:#8cc0c6">Play</button><button type="button" class="cb-tie" data-t="make" style="--tc:#4f9fa9">Make</button></span><a href="#content-twitch">See xmauimoon: Twitch and TikTok</a></div></div>
+<figure><img src="media/covers/content-twitch-800.webp" width="800" height="450" alt="xmauimoon channel cover with an illustrated character" loading="lazy" decoding="async"></figure></div></section>
+</article>
 </section>
 <section class="view about" id="about" aria-labelledby="about-h" hidden>
 <article class="cb"><canvas class="cb-cv" aria-hidden="true"></canvas>
@@ -2662,8 +2693,6 @@ $$('[data-go]').forEach(b=>b.addEventListener('click',()=>{const s=document.getE
  const m=b.closest('.secmenu');if(m){m.querySelector('ol').hidden=true;m.querySelector('.sm-btn').setAttribute('aria-expanded','false');}
  setTimeout(()=>s.querySelector('h2').focus({preventScroll:true}),reduce?0:450);}));
 $$('.sm-btn').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);b.nextElementSibling.hidden=!o;}));
-// ----- experience timeline -----
-$$('.tl button').forEach(b=>b.addEventListener('click',()=>{const o=b.getAttribute('aria-expanded')!=='true';b.setAttribute('aria-expanded',o);document.getElementById(b.getAttribute('aria-controls')).hidden=!o;b.parentElement.classList.toggle('open',o);}));
 
 // ----- menu (phones) -----
 const menu=$('.menu'),nav=$('#nav');
@@ -2949,12 +2978,12 @@ const vis=()=>{if(!art.hidden){pop0=-1;frame();}};new MutationObserver(vis).obse
 
 </script>
 <script>
-// ===== About: five interests are five strings. They start as straight lanes and run through everything after. Experience: small links back =====
+// ===== About: five interests are five strings. They start as straight lanes and run through everything after. Experience: the same five strings, over time and beside every role =====
 {
 const $=(s,r=document)=>r.querySelector(s),$$=(s,r=document)=>[...r.querySelectorAll(s)],clamp=(v,a,b)=>Math.max(a,Math.min(b,v));
 const rm=matchMedia('(prefers-reduced-motion: reduce)'),calm=()=>rm.matches;
 const KEYS=['perform','play','make','lead','measure'],COLOR=['#F3F5F4','#8cc0c6','#4f9fa9','#7da2cc','#aab7b5'];
-const view=$('#about'),ab=$('.cb'),exp=$('#experience');
+const view=$('#about'),ab=$('.cb',view),exp=$('#experience'),xb=$('.cb',exp);
 let chosen=null;
 
 // ----- sound: one short piece with five parts, on the site's own sound switch -----
@@ -2991,17 +3020,58 @@ const Music=(()=>{
   note(i){if(on&&buf.notes)one('notes',i*2.6+.03,2.4,timer?.4:.7);},
   bow(i,g,p){const now=performance.now();if(!on||!buf.bow||timer||bows>2||now-lastBow<130)return;lastBow=now;bows++;one('bow',i*3,2.75,g,p).onended=()=>{bows--;};}};
 })();
-const snd=$('#snd'),hear=()=>Music.set(snd.getAttribute('aria-pressed')==='true'&&!view.hidden);
+const snd=$('#snd'),hear=()=>Music.set(snd.getAttribute('aria-pressed')==='true'&&!(view.hidden&&exp.hidden));
 new MutationObserver(hear).observe(snd,{attributes:true,attributeFilter:['aria-pressed']});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Music.hush();});
 
 // ----- the strings, drawn behind the page -----
-const cv=$('.cb-cv'),cx=cv.getContext('2d'),M=240; // the canvas is taller than the screen, so it scrolls with the page between two drawings
+// one per page. paths() gives its lines: {i: which interest, id, pts}. A point with w is part of a band w thick, any other part of a plain line.
+const M=240; // the canvas is taller than the screen, so it scrolls with the page between two drawings
+function Strings(view,ab,paths,quiet){
+const cv=$('.cb-cv',ab),cx=cv.getContext('2d');
 let runs=[],raf=0,W=0,H=0,D=1,shown=false,last=0,pulse=null;
 const plucks=KEYS.map(()=>[]),look=KEYS.map(()=>({w:2.1,a:.85}));
 const box=el=>{const r=el.getBoundingClientRect(),t=ab.getBoundingClientRect().top;return{l:r.left,r:r.right,t:r.top-t,b:r.bottom-t,w:r.width,h:r.height};};
-const lanes=$$('.cb-lane'),gut=$('[data-gutter]'),worlds=$('.last .cb-in'),nodes=$$('[data-path]').filter(n=>!n.closest('.b9'));
-function paths(){const m=W<=760,B=nodes.filter(n=>!m||!n.closest('.b8')).map(n=>({n,b:n._f?still(n):box(n)})),G=box(gut),F=still(worlds.parentElement);
+function rebuild(){runs=paths(W).map(r=>{const P=[];
+  for(let i=0;i<r.pts.length-1;i++){const a=r.pts[i],b=r.pts[i+1];if(a.w){P.push({x:a.x,y:a.y,w:a.w});continue;}const dx=b.x-a.x,dy=b.y-a.y,k=Math.max(40,(Math.abs(dx)+Math.abs(dy))*.42),ax=a.h?k:0,ay=a.h?0:k,bx=b.h?k:0,by=b.h?0:k,n=clamp(Math.ceil(Math.hypot(dx,dy)/7),6,260);
+   for(let j=0;j<n;j++){const t=j/n,u=1-t,A=u*u*u,B=3*u*u*t,C=3*u*t*t,E=t*t*t;P.push({x:A*a.x+B*(a.x+ax)+C*(b.x-bx)+E*b.x,y:A*a.y+B*(a.y+ay)+C*(b.y-by)+E*b.y});}}
+  const e=r.pts[r.pts.length-1];P.push({x:e.x,y:e.y,w:e.w});let s=0;P.forEach((p,i)=>{if(i)s+=Math.hypot(p.x-P[i-1].x,p.y-P[i-1].y);p.s=s;});
+  P.forEach((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],l=Math.hypot(b.x-a.x,b.y-a.y)||1;p.nx=-(b.y-a.y)/l;p.ny=(b.x-a.x)/l;});return{i:r.i,id:r.id,P};});}
+function draw(now){raf=0;if(!shown)return;const dt=Math.min(50,now-last||16);last=now;let live=false;
+ const y0=scrollY-M,m=W<=760;cv.style.transform=`translateY(${y0}px)`;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H+2*M);cx.lineJoin=cx.lineCap='round';
+ const order=[...runs].sort((a,b)=>(KEYS[a.i]===chosen)-(KEYS[b.i]===chosen)); // the chosen string is drawn last, on top
+ order.forEach(r=>{const i=r.i,act=KEYS[i]===chosen,L=(plucks[i]=plucks[i].filter(p=>now-p.t<1700)).filter(p=>p.id===r.id),q=look[i],tw=act?(m?3.5:5):m?1.5:2.1,ta=chosen?(act?1:.4):.85;
+  // width and strength ease from one state to the other instead of switching
+  if(calm()){q.w=tw;q.a=ta;}else{const f=1-Math.exp(-dt/130);q.w+=(tw-q.w)*f;q.a+=(ta-q.a)*f;if(Math.abs(tw-q.w)>.02||Math.abs(ta-q.a)>.004)live=true;}
+  if(plucks[i].length)live=true;cx.strokeStyle=COLOR[i];cx.globalAlpha=q.a;cx.lineWidth=q.w;let open=false;const front=pulse&&pulse.id===r.id?pulse.s+(now-pulse.t)*2:-1e4,seg=[],band=[];
+  for(const p of r.P){if(p.y<y0-20||p.y>y0+H+2*M+20){if(open){cx.stroke();open=false;}continue;}
+   let d=0;for(const e of L){const u=(p.s-e.s)/300;if(Math.abs(u)<1){const a=(now-e.t)/1000;d+=e.a*Math.cos(u*1.5708)**2*Math.min(1,a*28)*Math.exp(-a*3.1)*Math.cos(a*(30+i*4));}}
+   const x=p.x+p.nx*d,y=p.y+p.ny*d-y0;if(p.w)band.push([x,y,p.w/2+(act?1.2:0)]);else if(!open){cx.beginPath();cx.moveTo(x,y);open=true;}else cx.lineTo(x,y);
+   const u=(front-p.s)/170;if(Math.abs(u)<1)seg.push([x,y,Math.cos(u*1.5708)**2]);}
+  if(open)cx.stroke();
+  if(band.length){cx.beginPath();band.forEach(b=>cx.lineTo(b[0],b[1]-b[2]));band.reverse().forEach(b=>cx.lineTo(b[0],b[1]+b[2]));cx.fillStyle=COLOR[i];cx.fill();}
+  for(let j=1;j<seg.length;j++){cx.lineWidth=q.w+seg[j][2]*(m?4:6);cx.beginPath();cx.moveTo(seg[j-1][0],seg[j-1][1]);cx.lineTo(seg[j][0],seg[j][1]);cx.stroke();}});
+ if(pulse){if(now-pulse.t>2200)pulse=null;else live=true;}
+ if(live)kick();}
+const kick=()=>{if(!raf&&shown)raf=requestAnimationFrame(draw);};
+function size(){W=ab.clientWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=(H+2*M)*D;cv.style.width=W+'px';cv.style.height=H+2*M+'px';}
+function pluck(i,a=14,x,y){if(calm())return;const my=scrollY+H*.5;let best=null,bd=1e9,id;runs.filter(r=>r.i===i).forEach(r=>r.P.forEach(p=>{const d=x===undefined?Math.abs(p.y-my):Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p;id=r.id;}}));
+ if(best){plucks[i].push({id,s:best.s,a,t:performance.now()});if(plucks[i].length>4)plucks[i].shift();kick();}}
+// the cursor sets any string it crosses ringing
+let lx,ly;const side=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x),cross=(a,b,c,d)=>side(a,b,c)*side(a,b,d)<0&&side(c,d,a)*side(c,d,b)<0;
+ab.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const x=e.clientX,y=e.clientY-ab.getBoundingClientRect().top;
+ if(lx!==undefined&&!e.target.closest(quiet)){const a={x:lx,y:ly},b={x,y},sp=Math.hypot(x-lx,y-ly);
+  if(sp>1&&sp<400)runs.forEach(r=>{for(let i=1;i<r.P.length;i++){const p=r.P[i-1],q=r.P[i];if(Math.min(p.y,q.y)>Math.max(y,ly)+2||Math.max(p.y,q.y)<Math.min(y,ly)-2)continue;if(cross(a,b,p,q)){pluck(r.i,Math.min(18,4+sp*.3),x,y);Music.bow(r.i,.34,(x/W-.5)*.6);break;}}});}
+ lx=x;ly=y;},{passive:true});ab.addEventListener('pointerleave',()=>{lx=undefined;});
+addEventListener('scroll',kick,{passive:true});
+
+const relay=()=>{if(!ab.clientWidth)return;size();rebuild();kick();};
+new ResizeObserver(relay).observe(ab);addEventListener('resize',relay);document.fonts.ready.then(relay);
+function visit(){const v=!view.hidden;if(v===shown)return false;shown=v;if(v)relay();else{cancelAnimationFrame(raf);raf=0;pulse=null;lx=undefined;}return true;}
+return{box,rebuild,kick,pluck,relay,visit,get W(){return W;},get shown(){return shown;},run:id=>runs.find(r=>r.id===id),swell(id,from){pulse=id?{id,s:from,t:performance.now()}:null;}};}
+const lanes=$$('.cb-lane'),gut=$('[data-gutter]'),worlds=$('.last .cb-in'),nodes=$$('[data-path]',ab).filter(n=>!n.closest('.b9'));
+const A=Strings(view,ab,paths,'.op,.cb-ph,.cb-pick'),box=A.box;
+function paths(W){const m=W<=760,box=A.box,B=nodes.filter(n=>!m||!n.closest('.b8')).map(n=>({n,b:n._f?still(n):box(n)})),G=box(gut),F=still(worlds.parentElement);
  return KEYS.map((k,i)=>{
   const ly=box(lanes[i]).b,gx=m?W-3-i*2.7:W-14-i*9,turn=m?gx-26-i*4:W*(.58+(i*3%5)*.06),R=m?26+i*4:70+(i*2%5)*26;
   const pts=[{x:-20,y:ly,h:1},{x:turn,y:ly,h:1},{x:m?gx:turn+R,y:ly+R}];if(m)pts.push({x:gx,y:box(lanes[4]).b+40});
@@ -3010,89 +3080,80 @@ function paths(){const m=W<=760,B=nodes.filter(n=>!m||!n.closest('.b8')).map(n=>
   let ey=ly+R;list.forEach(a=>{if(a.t<ey+30)return;if(a.t-ey>620&&a.x!==gx)pts.push({x:gx,y:ey+230},{x:gx,y:a.t-210});pts.push({x:a.x,y:a.t},{x:a.x,y:a.b});ey=a.b;});
   // the last photographs: the five strings go in at the top and come out as one staff that runs on to the next page
   const gap=F.h*.065,y=F.b-F.h*.07-(4-i)*gap;if(m)pts.push({x:gx,y:F.t-120});pts.push({x:F.l+F.w*(i+1)/6,y:F.t},{x:F.l+F.w*.72,y,h:1},{x:W+20,y,h:1});
-  return{i,pts};});}
+  return{i,id:'s'+i,pts};});}
 // where a photograph sits, with the pull of the hand but not its tilt or its turning
-function still(f){const b=box(f),i=$('.cb-in',f),o=f._o||{x:0,y:0};return{l:b.l,r:b.r,t:b.t,b:b.t+i.offsetHeight,w:b.w,h:i.offsetHeight,o};}
-function rebuild(){runs=paths().map(r=>{const P=[];
-  for(let i=0;i<r.pts.length-1;i++){const a=r.pts[i],b=r.pts[i+1],dx=b.x-a.x,dy=b.y-a.y,k=Math.max(40,(Math.abs(dx)+Math.abs(dy))*.42),ax=a.h?k:0,ay=a.h?0:k,bx=b.h?k:0,by=b.h?0:k,n=clamp(Math.ceil(Math.hypot(dx,dy)/7),6,260);
-   for(let j=0;j<n;j++){const t=j/n,u=1-t,A=u*u*u,B=3*u*u*t,C=3*u*t*t,E=t*t*t;P.push({x:A*a.x+B*(a.x+ax)+C*(b.x-bx)+E*b.x,y:A*a.y+B*(a.y+ay)+C*(b.y-by)+E*b.y});}}
-  const e=r.pts[r.pts.length-1];P.push({x:e.x,y:e.y});let s=0;P.forEach((p,i)=>{if(i)s+=Math.hypot(p.x-P[i-1].x,p.y-P[i-1].y);p.s=s;});
-  P.forEach((p,i)=>{const a=P[Math.max(0,i-1)],b=P[Math.min(P.length-1,i+1)],l=Math.hypot(b.x-a.x,b.y-a.y)||1;p.nx=-(b.y-a.y)/l;p.ny=(b.x-a.x)/l;});return{i:r.i,P};});}
-function draw(now){raf=0;if(!shown)return;const dt=Math.min(50,now-last||16);last=now;let live=false;
- const y0=scrollY-M,m=W<=760;cv.style.transform=`translateY(${y0}px)`;cx.setTransform(D,0,0,D,0,0);cx.clearRect(0,0,W,H+2*M);cx.lineJoin=cx.lineCap='round';
- const order=[...runs].sort((a,b)=>(KEYS[a.i]===chosen)-(KEYS[b.i]===chosen)); // the chosen string is drawn last, on top
- order.forEach(r=>{const i=r.i,act=KEYS[i]===chosen,L=plucks[i]=plucks[i].filter(p=>now-p.t<1700),q=look[i],tw=act?(m?3.5:5):m?1.5:2.1,ta=chosen?(act?1:.4):.85;
-  // width and strength ease from one state to the other instead of switching
-  if(calm()){q.w=tw;q.a=ta;}else{const f=1-Math.exp(-dt/130);q.w+=(tw-q.w)*f;q.a+=(ta-q.a)*f;if(Math.abs(tw-q.w)>.02||Math.abs(ta-q.a)>.004)live=true;}
-  if(L.length)live=true;cx.strokeStyle=COLOR[i];cx.globalAlpha=q.a;cx.lineWidth=q.w;let open=false;const front=pulse&&pulse.i===i?pulse.s+(now-pulse.t)*2:-1e4,seg=[];
-  for(const p of r.P){if(p.y<y0-20||p.y>y0+H+2*M+20){if(open){cx.stroke();open=false;}continue;}
-   let d=0;for(const e of L){const u=(p.s-e.s)/300;if(Math.abs(u)<1){const a=(now-e.t)/1000;d+=e.a*Math.cos(u*1.5708)**2*Math.min(1,a*28)*Math.exp(-a*3.1)*Math.cos(a*(30+i*4));}}
-   const x=p.x+p.nx*d,y=p.y+p.ny*d-y0;if(!open){cx.beginPath();cx.moveTo(x,y);open=true;}else cx.lineTo(x,y);
-   const u=(front-p.s)/170;if(Math.abs(u)<1)seg.push([x,y,Math.cos(u*1.5708)**2]);}
-  if(open)cx.stroke();
-  for(let j=1;j<seg.length;j++){cx.lineWidth=q.w+seg[j][2]*(m?4:6);cx.beginPath();cx.moveTo(seg[j-1][0],seg[j-1][1]);cx.lineTo(seg[j][0],seg[j][1]);cx.stroke();}});
- if(pulse){if(now-pulse.t>2200)pulse=null;else live=true;}
- if(live)kick();}
-const kick=()=>{if(!raf&&shown)raf=requestAnimationFrame(draw);};
-function size(){W=ab.clientWidth;H=innerHeight;D=Math.min(2,devicePixelRatio||1);cv.width=W*D;cv.height=(H+2*M)*D;cv.style.width=W+'px';cv.style.height=H+2*M+'px';}
-function pluck(i,a=14,x,y){if(calm()||!runs[i])return;const my=scrollY+H*.5;let best=null,bd=1e9;runs[i].P.forEach(p=>{const d=x===undefined?Math.abs(p.y-my):Math.hypot(p.x-x,p.y-y);if(d<bd){bd=d;best=p;}});
- if(best){plucks[i].push({s:best.s,a,t:performance.now()});if(plucks[i].length>4)plucks[i].shift();kick();}}
-// the cursor sets any string it crosses ringing
-let lx,ly;const side=(p,q,r)=>(q.x-p.x)*(r.y-p.y)-(q.y-p.y)*(r.x-p.x),cross=(a,b,c,d)=>side(a,b,c)*side(a,b,d)<0&&side(c,d,a)*side(c,d,b)<0;
-ab.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse')return;const x=e.clientX,y=e.clientY-ab.getBoundingClientRect().top;
- if(lx!==undefined&&!e.target.closest('.op,.cb-ph,.cb-pick')){const a={x:lx,y:ly},b={x,y},sp=Math.hypot(x-lx,y-ly);
-  if(sp>1&&sp<400)runs.forEach(r=>{for(let i=1;i<r.P.length;i++){const p=r.P[i-1],q=r.P[i];if(Math.min(p.y,q.y)>Math.max(y,ly)+2||Math.max(p.y,q.y)<Math.min(y,ly)-2)continue;if(cross(a,b,p,q)){pluck(r.i,Math.min(18,4+sp*.3),x,y);Music.bow(r.i,.34,(x/W-.5)*.6);break;}}});}
- lx=x;ly=y;},{passive:true});ab.addEventListener('pointerleave',()=>{lx=undefined;});
-addEventListener('scroll',kick,{passive:true});
-
+function still(f){const b=(f._s||A).box(f),i=$('.cb-in',f),o=f._o||{x:0,y:0};return{l:b.l,r:b.r,t:b.t,b:b.t+i.offsetHeight,w:b.w,h:i.offsetHeight,o};}
 // ----- following one interest -----
-const roles=$$('.tl li',exp).map(l=>({id:l.dataset.r,th:l.dataset.th.split(' '),n:({grad:'Pace Esports now',president:'Pace Esports as President',content:'Pace Esports creative'})[l.dataset.r]||l.dataset.short}));
-function choose(k,quiet){chosen=k;if(k)ab.dataset.on=k;else delete ab.dataset.on;
- $$('[data-tie]',ab).forEach(e=>e.classList.toggle('lit',!k||e.dataset.tie.split(' ').includes(k)));$$('.cb-tie').forEach(e=>e.classList.toggle('lit',!k||e.dataset.t===k));
- $$('.cb-sel button,.cb-lane').forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));
- const out=$('.cb-out');out.scrollLeft=0;out.innerHTML=k?'<span>Used at '+roles.filter(r=>r.th.includes(k)).map(r=>`<a href="#experience-${r.id}">${r.n}</a>`).join(', ')+'</span>':'Pick one to see where it went.';
- pulse=null;if(k&&!quiet&&!calm()&&runs.length){const i=KEYS.indexOf(k),P=runs[i].P,p=P.find(q=>q.y>=scrollY+hh())||P[0],from=Math.max(0,p.s-(scrollY<200?p.x:0));pulse={i,s:from,t:performance.now()};
+const roles=$$('.cx-r[data-r]',exp).map(l=>({id:l.dataset.r,th:l.dataset.tie.split(' '),n:({grad:'Pace Esports now',president:'Pace Esports as President',content:'Pace Esports creative'})[l.dataset.r]||l.dataset.short}));
+const FROM={perform:['Piano and violin, ballet, cheer and a graduation speech','piano'],play:['Streaming games, then competing in them','rank'],make:['Editing video since 2012','stream'],lead:['Concertmaster, then the podium at graduation','speech'],measure:['Digital marketing, then business analytics']};
+function choose(k,quiet){chosen=k;[ab,xb].forEach(p=>{if(k)p.dataset.on=k;else delete p.dataset.on;
+  $$('[data-tie]',p).forEach(e=>e.classList.toggle('lit',!k||e.dataset.tie.split(' ').includes(k)));$$('.cb-tie',p).forEach(e=>e.classList.toggle('lit',!k||e.dataset.t===k));
+  $$('.cb-sel button,.cb-lane',p).forEach(b=>b.setAttribute('aria-pressed',b.dataset.t===k));$('.cb-out',p).scrollLeft=0;});
+ $('.cb-out',ab).innerHTML=k?'<span>Used at '+roles.filter(r=>r.th.includes(k)).map(r=>`<a href="#experience-${r.id}">${r.n}</a>`).join(', ')+'</span>':'Pick one to see where it went.';
+ const im=k&&FROM[k][1]&&$(`[data-c=${FROM[k][1]}] img`,ab);$('.cb-out',xb).innerHTML=k?(im?`<img src="${im.getAttribute('src').replace(/(-800|-s)?\.webp$/,FROM[k][1]==='stream'?'-800.webp':'-s.webp')}" width="${im.getAttribute('width')}" height="${im.getAttribute('height')}" alt="">`:'')+`<span>${FROM[k][0]}. <a href="#about">See it in About</a></span>`:'Pick one to see where it was used.';
+ A.swell();X.swell();
+ if(k&&!quiet&&!calm()){const i=KEYS.indexOf(k);
+  if(X.shown){const top=scrollY+hh(),rail=X.run('r'+i),id=rail&&rail.P[0].y<scrollY+innerHeight*.75?'r'+i:'s'+i,q=X.run(id);if(q){const p=q.P.find(p=>p.y>=top)||q.P[0];X.swell(id,p.s);}}
+  const run=A.shown&&A.run('s'+i);if(run){const P=run.P,p=P.find(q=>q.y>=scrollY+hh())||P[0],from=Math.max(0,p.s-(scrollY<200?p.x:0));A.swell('s'+i,from);
   // a swell runs down the string from the top of the screen, and the photographs on it answer as it arrives
-  clearTimeout(choose.t);photos.filter(f=>f.dataset.tie.split(' ').includes(k)).forEach(f=>{const b=still(f),q=P.find(q=>q.y>=b.t&&q.x>b.l-4&&q.x<b.r+4);if(!q||q.s<from||q.s-from>4200)return;setTimeout(()=>{if(chosen===k&&shown)$('.cb-in',f).animate([{translate:'0 0'},{translate:'0 -9px',offset:.3},{translate:'0 0'}],{duration:620,easing:'cubic-bezier(.3,.7,.3,1)'});},(q.s-from)/2);});}
- if(!quiet)Music.play(k);kick();}
+  photos.filter(f=>f.dataset.tie.split(' ').includes(k)).forEach(f=>{const b=still(f),q=P.find(q=>q.y>=b.t&&q.x>b.l-4&&q.x<b.r+4);if(!q||q.s<from||q.s-from>4200)return;setTimeout(()=>{if(chosen===k&&A.shown)$('.cb-in',f).animate([{translate:'0 0'},{translate:'0 -9px',offset:.3},{translate:'0 0'}],{duration:620,easing:'cubic-bezier(.3,.7,.3,1)'});},(q.s-from)/2);});}}
+ if(!quiet)Music.play(k);A.kick();X.kick();}
 const hh=()=>$('#bar').offsetHeight;
-ab.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){const k=b.dataset.t;choose(chosen===k&&!b.classList.contains('cb-tie')?null:k);}else if(open&&!e.target.closest('.cb-ph'))turn(null,false);});
+[ab,xb].forEach(p=>p.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){const k=b.dataset.t;choose(chosen===k&&!b.classList.contains('cb-tie')?null:k);}else if(open&&!e.target.closest('.cb-ph'))turn(null,false);}));
 
 // ----- photographs hang on the strings: pull one and it swings back, click it and it turns over -----
-const photos=$$('.cb-ph');let open=null;
+const photos=$$('.cb-ph',ab);let open=null;
 function turn(f,focus=true){const was=open;open=was===f?null:f;[was,open].forEach(p=>{if(!p)return;const on=p===open,im=$('.cb-im',p),back=$('.cb-back',p);p.classList.toggle('bk',on);im.inert=on;back.inert=!on;if(focus&&(on||!open)){const el=on?$('.cb-tb',p):im,go=n=>{if((open===p)!==on)return;el.focus({preventScroll:true});if(document.activeElement!==el&&n)setTimeout(go,120,n-1);};setTimeout(go,calm()?0:380,6);}});
  Music.note(open?photos.indexOf(open)%5:0);
- if(open){const w=$('.cb-back',open).offsetWidth,c=still(open),mid=(c.l+c.r)/2;$('.cb-back',open).style.setProperty('--bx',clamp(mid,w/2+12,W-w/2-12)-mid+'px'); // a wide back stays on the screen
-  const lim=$('.cb-pick').getBoundingClientRect().bottom+10;const b=still(open),h=$('.cb-back',open).offsetHeight,top=b.t+ab.getBoundingClientRect().top+(b.h-h)/2;if(top<lim)scrollBy({top:top-lim,behavior:calm()?'auto':'smooth'});}}
+ if(open){const w=$('.cb-back',open).offsetWidth,c=still(open),mid=(c.l+c.r)/2;$('.cb-back',open).style.setProperty('--bx',clamp(mid,w/2+12,A.W-w/2-12)-mid+'px'); // a wide back stays on the screen
+  const lim=$('.cb-pick',ab).getBoundingClientRect().bottom+10;const b=still(open),h=$('.cb-back',open).offsetHeight,top=b.t+ab.getBoundingClientRect().top+(b.h-h)/2;if(top<lim)scrollBy({top:top-lim,behavior:calm()?'auto':'smooth'});}}
 addEventListener('keydown',e=>{if(e.key==='Escape'&&open)turn(null);});
-photos.forEach(f=>{const im=$('.cb-im',f),inn=$('.cb-in',f),ties=f.dataset.tie.split(' ').map(k=>KEYS.indexOf(k));let g=null,moved=false,id=0;f._f=true;f._o={x:0,y:0};
- const put=()=>{f.style.transform=f._o.x||f._o.y?`translate(${f._o.x.toFixed(1)}px,${f._o.y.toFixed(1)}px)`:'';rebuild();kick();};
+function hang(f,S,tap){const im=$('.cb-im',f),inn=$('.cb-in',f),ties=f.dataset.tie.split(' ').map(k=>KEYS.indexOf(k));let g=null,moved=false,id=0;f._f=true;f._s=S;f._o={x:0,y:0};
+ const put=()=>{f.style.transform=f._o.x||f._o.y?`translate(${f._o.x.toFixed(1)}px,${f._o.y.toFixed(1)}px)`:'';S.rebuild();S.kick();};
  const swing=()=>{let vx=0,vy=0;const step=()=>{const o=f._o;vx=(vx-o.x*.09)*.86;vy=(vy-o.y*.09)*.86;o.x+=vx;o.y+=vy;if(Math.abs(o.x)+Math.abs(o.y)+Math.abs(vx)+Math.abs(vy)<.3){o.x=o.y=0;put();return;}put();id=requestAnimationFrame(step);};step();};
  im.addEventListener('pointerdown',e=>{moved=false;if(e.pointerType!=='mouse'||e.button||calm())return;cancelAnimationFrame(id);g={x:e.clientX,y:e.clientY};im.setPointerCapture(e.pointerId);});
  im.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||calm())return;if(!g){const r=f.getBoundingClientRect();inn.style.setProperty('--ry',((e.clientX-r.left)/r.width-.5)*9+'deg');inn.style.setProperty('--rx',(.5-(e.clientY-r.top)/inn.offsetHeight)*6+'deg');return;}
   const dx=e.clientX-g.x,dy=e.clientY-g.y,l=Math.hypot(dx,dy)||1;if(!moved&&l<6)return;moved=true;f.classList.add('drag');inn.style.setProperty('--ry','0deg');inn.style.setProperty('--rx','0deg');const m=170*(1-Math.exp(-l/170));f._o={x:dx/l*m,y:dy/l*m};put();});
  f.addEventListener('pointerleave',()=>{if(!g){inn.style.setProperty('--ry','0deg');inn.style.setProperty('--rx','0deg');}});
- const end=()=>{if(!g)return;g=null;f.classList.remove('drag');if(moved){ties.forEach((t,i)=>setTimeout(()=>pluck(t,12),i*70));Music.bow(ties[0],.4);swing();}};
+ const end=()=>{if(!g)return;g=null;f.classList.remove('drag');if(moved){ties.forEach((t,i)=>setTimeout(()=>S.pluck(t,12),i*70));Music.bow(ties[0],.4);swing();}};
  im.addEventListener('pointerup',end);im.addEventListener('pointercancel',end);
- im.addEventListener('click',()=>{if(moved){moved=false;return;}turn(f);});$('.cb-back',f).addEventListener('click',e=>{if(!e.target.closest('a'))turn(null);});});
+ im.addEventListener('click',()=>{if(moved){moved=false;return;}tap(ties);});}
+photos.forEach(f=>{hang(f,A,()=>turn(f));$('.cb-back',f).addEventListener('click',e=>{if(!e.target.closest('a'))turn(null);});});
 $$('.cb-kl span').forEach(w=>w.addEventListener('pointerdown',()=>window.KeySound&&window.KeySound.play('press',.8,0,0,false)));
 
-// ----- open, close and resize with the page -----
-const relay=()=>{if(!ab.clientWidth)return;size();rebuild();kick();};
-new ResizeObserver(relay).observe(ab);addEventListener('resize',relay);document.fonts.ready.then(relay);
-function visit(){const v=!view.hidden;if(v===shown)return;shown=v;hear();if(v){relay();choose(chosen,true);setTimeout(()=>$$('.cb-ph img').forEach(i=>{i.loading='eager';}),1200);}else{Music.hush();if(open)turn(null,false);cancelAnimationFrame(raf);raf=0;lx=undefined;}}
-new MutationObserver(visit).observe(view,{attributes:true,attributeFilter:['hidden']});choose(null,true);visit();
+// ----- experience: the five strings over time, then beside every role -----
+const M0=-3,M1=53.5,TOP=78,staff=$('.cx-staff',xb),knots=$$('.cx-k',xb),list=$('.cx-rows',xb),lead=$('.cb-ph',xb),said=$('.cx-now',xb),line=$('.cx-line',xb); // months count from January 2023
+const row=id=>$('#r-'+id,xb),when=k=>k.dataset.m.split(' ').map(Number);
+let sg=46,xOf=()=>0;
+function lay(W){const m=W<=760,pad=parseFloat(getComputedStyle(line).paddingLeft)+line.getBoundingClientRect().left;sg=m?34:46;xOf=v=>pad+(v-M0)/(M1-M0)*(W-2*pad);let px=-99;
+ knots.forEach(k=>{const x=Math.max(xOf(Math.max(when(k)[0],M0+(m?0:.3))),px+(m?11.5:22)),is=$$('i',k).map(i=>+i.dataset.i),a=Math.min(...is),b=Math.max(...is),d=m?10:14;px=k._x=x;
+  k.style.cssText=`left:${x}px;top:${TOP+a*sg-d/2-5}px;height:${(b-a)*sg+d+10}px`;$$('i',k).forEach(i=>{i.style.top=(+i.dataset.i-a)*sg+5+'px';});});
+ $$('.cx-yr span',xb).forEach(y=>{y.style.left=xOf(+y.dataset.y)+'px';});
+ // one arc joins the three Pace Esports roles
+ const p=['content','president','grad'].map(id=>knots.find(k=>k.dataset.r===id)),y=k=>parseFloat(k.style.top)-4,arc=(a,b)=>`M${a._x} ${y(a)}C${a._x+(b._x-a._x)*.2} ${TOP-46},${b._x-(b._x-a._x)*.2} ${TOP-46},${b._x} ${y(b)}`;
+ $('svg',staff).innerHTML=`<path d="${arc(p[0],p[1])}${arc(p[1],p[2])}"/><text x="${(p[0]._x+p[1]._x)/2}" y="${TOP-52}" text-anchor="middle">Pace Esports</text>`;}
+const load=(k,v)=>knots.reduce((n,b)=>{const [s,e]=when(b);return b.dataset.tie.split(' ').includes(k)?n+clamp((v-s)*1.4,0,1)*clamp((e+.4-v)*1.4,0,1):n;},0);
+const X=Strings(exp,xb,W=>{lay(W);const m=W<=760,F=still(lead),T=X.box(staff),R=X.box(list),out=[],cs=getComputedStyle(list),left=R.l+parseFloat(cs.paddingLeft),g=parseFloat(cs.getPropertyValue('--g')),o=parseFloat(cs.getPropertyValue('--o'));
+ KEYS.forEach((k,i)=>{const y=F.b-F.h*.08-(4-i)*(m?16:F.h*.065);out.push({i,id:'e'+i,pts:[{x:-20,y,h:1},{x:F.l+F.w*.5,y,h:1}]});
+  const pts=[];for(let j=0;j<=400;j++){const x=-10+(W+20)*j/400,v=M0+(x-xOf(M0))/(xOf(M1)-xOf(M0))*(M1-M0);pts.push({x,y:T.t+TOP+i*sg,w:1.5+load(k,v)*(m?2:3)});}out.push({i,id:'s'+i,pts});
+  const x=left+i*g+o;out.push({i,id:'r'+i,pts:[{x,y:R.t-24},{x,y:(R.t+R.b)/2},{x,y:R.b}]});});return out;},'.op,.cb-ph,.cb-pick,.cx-staff');
+hang(lead,X,ties=>ties.forEach((t,i)=>setTimeout(()=>{X.pluck(t,18);Music.note(t);},i*110)));
+let at=null;
+function show(k,sound){if(k===at)return;at=k;knots.forEach(x=>x.classList.toggle('on',x===k));const r=row(k.dataset.r),t=s=>$(s,r).textContent;
+ said.innerHTML=`<h2>${t('.cx-who')}</h2><p>${k.dataset.org}. ${t('.cx-when')}.</p><a href="#experience-${k.dataset.r}">Read this role</a>`;
+ if(sound){const th=k.dataset.tie.split(' ').map(t=>KEYS.indexOf(t));th.forEach((i,n)=>setTimeout(()=>X.pluck(i,9,k._x,X.box(staff).t+TOP+i*sg),n*45));Music.note(th[0]);}}
+show(knots.find(k=>k.dataset.r==='coinbase'));
+const near=e=>{const x=e.clientX;show(knots.reduce((a,b)=>Math.abs(b._x-x)<Math.abs(a._x-x)?b:a),true);};
+staff.addEventListener('pointermove',near);staff.addEventListener('pointerdown',near);
+const read=id=>{const r=row(id),h=$('.cx-who',r);scrollTo({top:Math.max(0,r.getBoundingClientRect().top+scrollY-hh()-$('.cb-pick',xb).offsetHeight-22),behavior:calm()?'auto':'smooth'});h.focus({preventScroll:true});};
+knots.forEach(k=>{k.addEventListener('focus',()=>show(k,true));k.addEventListener('click',e=>{if(!e.detail)read(k.dataset.r);});}); // from the keyboard a knot opens its role
+said.addEventListener('click',e=>{const a=e.target.closest('a');if(a&&a.hash===location.hash){e.preventDefault();read(at.dataset.r);}});
+const arrive=()=>{const m=location.hash.match(/^#experience-(\w+)$/);if(m&&row(m[1]))setTimeout(()=>{if(!exp.hidden)read(m[1]);},140);};addEventListener('hashchange',arrive);
 
-// ----- experience: names on the left open roles on the right -----
-{const rows=Object.fromEntries($$('.tl li',exp).map(l=>[l.dataset.r,l])),names=$$('.orgs button',exp),figs=$$('.pv figure',exp),key=(n,g)=>window.KeySound&&window.KeySound.play(n,g,0,0,true);
- const look=ids=>{for(const id in rows)rows[id].classList.toggle('look',ids.includes(id));names.forEach(b=>b.classList.toggle('look',b.dataset.o.split(' ').some(i=>ids.includes(i))));
-  figs.forEach(f=>{f.classList.toggle('on',f.dataset.r===ids[0]);f.classList.toggle('t',rows[f.dataset.r].classList.contains('open'));});};
- const open=id=>{const l=rows[id],b=$('button',l);if(b.getAttribute('aria-expanded')!=='true')b.click();look([id]);scrollTo({top:Math.max(0,l.getBoundingClientRect().top+scrollY-$('#bar').offsetHeight-28),behavior:calm()?'auto':'smooth'});b.focus({preventScroll:true});};
- names.forEach(b=>{const ids=b.dataset.o.split(' ');b.addEventListener('pointerenter',e=>{if(e.pointerType==='mouse'){if(!b.classList.contains('look'))key('press',.16);look(ids);}});b.addEventListener('focus',()=>look(ids));b.addEventListener('click',()=>open(ids[0]));});
- for(const id in rows){const b=$('button',rows[id]);b.addEventListener('click',()=>look([id]));b.addEventListener('focus',()=>look([id]));rows[id].addEventListener('pointerenter',e=>{if(e.pointerType==='mouse')look([id]);});}
- $$('.ties a',exp).forEach(a=>a.addEventListener('click',()=>{chosen=a.dataset.i;}));
- look(['grad']);
- const arrive=()=>{const m=location.hash.match(/^#experience-(\w+)$/);if(m&&rows[m[1]])setTimeout(()=>{if(!exp.hidden)open(m[1]);},140);};addEventListener('hashchange',arrive);arrive();}
+// ----- open and close with the page -----
+function visit(){const a=A.visit(),x=X.visit();if(!a&&!x)return;hear();if(view.hidden&&open)turn(null,false);if(view.hidden&&exp.hidden)Music.hush();
+ if(A.shown)setTimeout(()=>$$('.cb-ph img',ab).forEach(i=>{i.loading='eager';}),1200);}
+[view,exp].forEach(v=>new MutationObserver(visit).observe(v,{attributes:true,attributeFilter:['hidden']}));choose(null,true);visit();arrive();
 }
 </script>
 </body></html>
