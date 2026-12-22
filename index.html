@@ -1030,6 +1030,7 @@ h1:focus,h2:focus{outline:none}
 @font-face{font-family:"Mystery Quest";src:url(media/ra/f-mystery-quest.woff2) format("woff2");font-weight:400;font-display:swap}
 @font-face{font-family:"Pixelify Sans";src:url(media/ra/f-pixelify-sans.woff2) format("woff2");font-weight:600;font-display:swap}
 @font-face{font-family:"Syncopate";src:url(media/ra/f-syncopate.woff2) format("woff2");font-weight:700;font-display:swap}
+@font-face{font-family:"Door Note";src:url(media/ra/f-door-note.woff2) format("woff2");font-display:swap}
 /* Resident Assistant: Behind the Door */
 .proj#resident-assistant{padding:0;overflow:clip}
 :where(#resident-assistant) p{margin:0}
@@ -1067,192 +1068,44 @@ h1:focus,h2:focus{outline:none}
 .rv .ov.on{opacity:1}
 #resident-assistant .hit,#resident-assistant .spot{position:absolute;border-radius:10px;transition:box-shadow .2s}
 @media(hover:hover){.hit:hover,.spot:hover{box-shadow:0 0 0 3px rgba(255,255,255,.85)}}
-.w{position:relative;color:var(--ink);padding:clamp(88px,10vw,168px) 0 clamp(88px,11vw,180px)}
-.w h2{line-height:.92;font-size:clamp(3.4rem,1.4rem + 8.6vw,10rem)}
-.w h3{font-size:clamp(1.8rem,1.2rem + 2.1vw,3.3rem);line-height:1}
-.w .tx p{margin-top:16px;line-height:1.55;color:var(--fg2);max-width:46ch}
-.w .tx .ra-key{margin-top:22px}
-.when{color:var(--ac);font-weight:600;font-size:17px}
-.big{font-size:clamp(1.2rem,1rem + .95vw,1.8rem);line-height:1.35}
 #resident-assistant .nt{font-size:14px;color:var(--fg2);opacity:.86}
 #resident-assistant .lnk{color:var(--ac);text-decoration:underline;text-underline-offset:3px;min-height:32px;padding:0 4px 0 0;font-size:14.5px}
-.cpt{display:grid;gap:8px;margin-top:14px;font-size:15.5px;line-height:1.5;color:var(--fg2)}.cpt b{color:var(--ink);font-weight:600}
-.who{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:22px clamp(20px,2.6vw,44px)}
-.who dt{color:var(--ac);font-weight:600;font-size:15px}
-#resident-assistant .who dd{margin-top:5px;line-height:1.5;font-size:16px}
-/* the scalloped border trim from the boards */
 .trim{position:absolute;top:0;left:0;right:0;height:30px;background:radial-gradient(circle at 50% 0,var(--ac) 0 19px,transparent 19.6px) 0 0/38px 30px repeat-x}
-.full{padding-inline:clamp(0px,1.6vw,28px)}
-#resident-assistant .full{margin-block:clamp(64px,8vw,130px) clamp(30px,4vw,56px)}
-.full .pf figcaption{padding-inline:clamp(20px,2vw,28px)}
-
-/* entrance */
-.ent{height:220vh;background:#e4dccb;color:#132022}
-.ent-st{position:sticky;top:0;height:100svh;overflow:hidden;background:#171d3f}
-.ent-cam{position:absolute;inset:0;will-change:transform;background:#d9c794}
-.ent-ph{--h:calc(100svh - var(--hh,72px));position:absolute;top:var(--hh,72px);right:max(3vw,calc((100vw - 1440px)/2));height:var(--h);aspect-ratio:1560/1834}
-.ent-ph>img{width:100%;height:100%!important;mask-image:linear-gradient(90deg,transparent 11%,#000 19%,#000 94%,transparent)}
-.ent-w{position:absolute;top:var(--hh,72px);bottom:0;background-size:100% 100%}
-.ent-wl{left:-20px;right:calc(max(3vw,(100vw - 1440px)/2) + (100svh - var(--hh,72px))*.66);background-image:url(media/ra/edge-l.webp)}
-.ent-wr{right:-20px;width:calc(max(3vw,(100vw - 1440px)/2) + 80px);background-image:url(media/ra/edge-r.webp)}
-.ent-in,.ent-lf{position:absolute;left:38.85%;top:3.16%;width:41.03%;height:83.53%;visibility:hidden}
-.ent-in{overflow:hidden;background:#0c1011}.ent-in img,.ent-lf img{width:100%;height:100%!important}
-.ent-in i{position:absolute;inset:0;background:#171d3f;opacity:0}
-.ent-lf{transform-origin:0 50%}
-.ent-ph.open .ent-in,.ent-ph.open .ent-lf{visibility:visible}.ent-ph.open #hot,.ent-ph.open .ent-h{visibility:hidden}
-#resident-assistant .hot{position:absolute;border-radius:8px;transition:box-shadow .2s}
-.hot span{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,6px);padding:7px 11px;border-radius:8px;background:#132022;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none}
-.hot.lit,.hot:hover{box-shadow:0 0 0 3px #fff,0 0 0 6px var(--deep),0 10px 26px rgba(0,0,0,.5);z-index:2}
-.hot.lit span,.hot:hover span{opacity:1;transform:translate(-50%,0)}
-#resident-assistant .ent-h{position:absolute;left:70.6%;top:45%;width:8.6%;height:9.5%;border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
-.ent-h:before{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.8);animation:knock 2.6s ease-out 1.2s infinite}
-@keyframes knock{0%{transform:scale(1);opacity:.9}60%,100%{transform:scale(1.5);opacity:0}}
-.ent-h span{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);padding:9px 14px;border-radius:9px;background:#132022;color:#fff;font-weight:600;font-size:15px}
-.ent-h:hover span{background:var(--deep)}
-.ent-tx{position:absolute;left:max(clamp(20px,3.6vw,56px),calc((100vw - 1440px)/2 + 56px));top:calc(50% + var(--hh,72px)/2);transform:translateY(-50%);width:min(37vw,540px)}
-#resident-assistant .ent-tx .ra-back{color:#0d4c51}
-#resident-assistant .ent-l{margin-top:20px;font-size:clamp(1.08rem,.95rem + .55vw,1.4rem);line-height:1.38}
-#resident-assistant .ent-s{margin-top:12px;color:#2c4043;line-height:1.5}
-.ent-t{display:flex;gap:6px}#resident-assistant .ent-t{margin-top:24px}
-.ent-t li{flex:1}
-#resident-assistant .ent-t button{display:block;width:100%;text-align:left;padding:4px;border-radius:8px}
-.ent-t img{height:62px!important;width:auto;transition:transform .25s var(--spring)}
-.ent-t button:hover img,.ent-t .lit img{transform:translateY(-5px) rotate(-3deg)}
-.ent-t span{display:block;margin-top:8px;font-size:12.5px;color:#2c4043;white-space:nowrap}.ent-t b{display:block;font-weight:600;font-size:13.5px;color:#132022}
-
-/* coraline: large, centered on the wall, things climb out of their frames */
-.w-cor{--ac:#ff8a5c;--fg2:#c9cfe8;background:#171d3f;padding-top:clamp(110px,10vw,150px);margin-top:-30vh;z-index:1}
-.w-cor h2{font-family:"Mystery Quest",var(--disp);font-size:clamp(5rem,1.6rem + 15vw,16rem);letter-spacing:-.01em;line-height:.8}
-.cor-h{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:20px 40px;align-items:end}.cor-h .when{grid-column:1/-1}
-#resident-assistant .w-cor .who{margin-block:clamp(40px,5vw,72px) clamp(64px,8vw,120px)}
-.cor-a{display:grid;grid-template-columns:minmax(0,9fr) minmax(0,3fr);gap:clamp(20px,3vw,48px);align-items:end}
-.cor-b{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,7fr);gap:clamp(24px,5vw,90px);align-items:center}
-.cor-c{display:grid;grid-template-columns:minmax(0,8.4fr) minmax(0,3.6fr);gap:clamp(24px,3.4vw,56px);margin-top:clamp(88px,10vw,170px);align-items:center}
-.cor-c .tx{order:2}
-.cor-c .cpt{grid-template-columns:1fr 1fr;gap:10px 32px}.cor-c .cpt .nt{grid-column:1/-1}
-.cor-d{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));margin-top:clamp(88px,10vw,170px);align-items:end}
-.cor-d1{grid-column:1/6;grid-row:1}.cor-d2{grid-column:5/9;grid-row:1;z-index:1;margin-bottom:-7vw!important;box-shadow:none}.cor-d2 .pz{box-shadow:0 24px 60px rgba(5,8,30,.65)}
-.cor-d .tx{grid-column:9/13;grid-row:1;padding-left:clamp(20px,3vw,48px);align-self:center}
-
-/* arcane: a dark room with a real light switch */
-.w-arc{--ac:#e3b34c;--fg2:#cfc6e0;background:#17101f;transition:background-color .8s}
-.w-arc[data-lit="1"]{background:#251349}
-.w-arc h2{font-family:"Cinzel Decorative",var(--disp);letter-spacing:-.02em}
-.arc-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap-reverse;gap:10px}
-.arc-hex{margin-top:clamp(28px,3.6vw,56px)!important}
-.arc-hex .rv{max-width:min(100%,calc(86svh*1.333));margin-inline:auto}
 .lamp{position:relative;isolation:isolate}
 .lamp:before{content:"";position:absolute;inset:-14%;z-index:-1;background:radial-gradient(closest-side,rgba(50,86,255,.75),rgba(60,60,230,.28) 58%,transparent);opacity:0;transition:opacity .9s;pointer-events:none}
 [data-lit="1"] .lamp:before{opacity:1}[data-lit="1"] .lamp .ov{opacity:1}
-.arc-hex figcaption{display:grid;grid-template-columns:auto minmax(0,1fr);gap:clamp(24px,4vw,64px);max-width:920px;margin:clamp(26px,3vw,44px) auto 0;align-items:center}
 #resident-assistant .lsw{display:grid;justify-items:center;gap:12px;font-weight:600;width:104px}
 .lsw i{position:relative;width:76px;height:118px;border-radius:10px;background:#efe9da;box-shadow:0 10px 24px rgba(0,0,0,.5),inset 0 0 0 1px #cfc6b2}
 .lsw i:after{content:"";position:absolute;left:23px;right:23px;top:26px;bottom:26px;border-radius:5px;background:linear-gradient(180deg,#fbf8ef 50%,#d4ccb9 50%);box-shadow:inset 0 0 0 1px #b9b09b,0 3px 0 #b3a98f}
 .lsw[aria-checked=true] i:after{background:linear-gradient(180deg,#d4ccb9 50%,#fbf8ef 50%);box-shadow:inset 0 0 0 1px #b9b09b,0 -3px 0 #b3a98f}
-#resident-assistant .w-arc .who{margin-top:clamp(56px,7vw,110px)}
-.arc-u{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(28px,4vw,64px);margin-top:clamp(88px,10vw,170px);align-items:start}
-.arc-u1{order:2}.arc-u2{order:3;grid-column:1/-1;display:grid;grid-template-columns:5fr 5fr;gap:clamp(14px,1.6vw,26px);width:84%;margin-left:auto}
 #resident-assistant .heart{--hc:#ee5a3a;width:300px;height:278px;margin:20px 0 0;display:grid;place-items:center;text-align:center;background:var(--hc);clip-path:path("M150 274C56 206 4 150 4 86 4 38 40 6 82 6c30 0 55 15 68 41C163 21 188 6 218 6c42 0 78 32 78 80 0 64-52 120-146 188z")}
 .heart span{font:700 22px/1.1 var(--disp);letter-spacing:-.02em;width:196px;margin-top:-34px;color:#141414;text-wrap:balance}
-.w-arc .tx #take{margin-top:4px}
-.arc-w{margin-top:clamp(88px,10vw,170px)}
-.arc-w>.tx{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:12px 48px;align-items:end;margin-bottom:28px}.arc-w>.tx p{margin:0}
-.wom-t{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:16px 40px;margin-top:18px;align-items:start}
-.wom-t p{line-height:1.5;min-height:4.6em;color:var(--fg2)}.wom-t b{display:block;color:var(--ac);font:700 1.35rem/1.15 var(--disp);letter-spacing:-.02em;margin-bottom:6px}
-.wom-b{display:flex;flex-wrap:wrap;gap:8px;justify-content:flex-end}
-.arc-w2{display:grid;grid-template-columns:1fr 1fr;gap:clamp(14px,1.6vw,26px);margin-top:36px;width:72%}
-.arc-t{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,5fr);gap:clamp(28px,6vw,110px);margin-top:clamp(88px,10vw,170px);align-items:end;padding-left:12%}
-
-/* squid game */
-.w-sq{--ac:#ff6fab;--fg2:#c3dcd6;background:#0b3f3a;padding-bottom:0}
-.w-sq h2{font-family:"Syncopate",var(--disp);letter-spacing:-.08em;text-transform:uppercase;font-size:clamp(2rem,.9rem + 3.9vw,4.7rem);line-height:.96}
-.sq-h{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:clamp(28px,4vw,72px);align-items:center}
-.sq-h .who{grid-template-columns:1fr 1fr}
 .inv{position:relative;perspective:1600px;aspect-ratio:1.62;color:#2a1a0e}
-#resident-assistant .inv>button{position:absolute;inset:0;width:100%;z-index:2;transform-style:preserve-3d;transition:transform .9s cubic-bezier(.6,.05,.2,1);backface-visibility:hidden}
-.inv-f{position:absolute;inset:0;display:grid;place-items:center;background:#b88a5c;box-shadow:0 22px 50px rgba(0,0,0,.45)}
+#resident-assistant .inv>button{position:absolute;inset:0;width:100%;z-index:2;perspective:1600px}
+.inv-f{backface-visibility:hidden;transition:transform .7s cubic-bezier(.6,.05,.2,1);position:absolute;inset:0;display:grid;place-items:center;background:#b88a5c;box-shadow:0 22px 50px rgba(0,0,0,.45)}
 .inv-f svg{width:56%;fill:none;stroke:#2a1a0e;stroke-width:3.4}
-.inv-b{position:absolute;inset:0;background:#d8b387;padding:clamp(20px,3.4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:12px;transform:rotateY(180deg);backface-visibility:hidden;transition:transform .9s cubic-bezier(.6,.05,.2,1);box-shadow:0 22px 50px rgba(0,0,0,.45)}
-.inv.up>button{transform:rotateY(-180deg)}.inv.up .inv-b{transform:none}
-.inv .when{color:#8b1244}.inv-b p{font-size:clamp(1rem,.8rem + .8vw,1.35rem);line-height:1.4;max-width:34ch}
-.sq-d{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,6fr);gap:clamp(24px,3vw,48px);margin-top:clamp(64px,8vw,130px);align-items:start}
-#resident-assistant #vt .hit{border-radius:4px}
-.sq-p{display:grid;grid-template-columns:1fr 1fr;gap:clamp(16px,2vw,30px);align-items:start}.sq-p .tx{grid-column:1/-1;padding-bottom:12px}
-.sq-p2{margin-top:clamp(20px,6vw,96px)!important}
-.sq-i{display:grid;grid-template-columns:minmax(0,8fr) minmax(0,4fr);gap:clamp(24px,3.4vw,56px);align-items:end;margin-top:clamp(88px,10vw,170px)}
-/* the domestic violence board gets a quieter room */
-.dv{--ac:#d9e4e1;--fg2:#c8d3d0;background:#101a19;margin-top:clamp(96px,11vw,180px);padding:clamp(80px,9vw,150px) 0}
-.dv header{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:20px 48px;align-items:end}
-.dv header p,.dv-n p{line-height:1.6;color:var(--fg2)}.dv-n p+p{margin-top:14px!important}.dv a{color:#fff}
-.dv-m{margin:clamp(30px,4vw,60px) auto 0;max-width:min(100%,calc(88svh*1.333))}
-.dv svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
-.dv-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px clamp(20px,3vw,48px);margin-top:30px}
-.dv-l h4{margin:0}.dv-l p{line-height:1.55;color:var(--fg2)}
-#resident-assistant .dv-l button{display:inline-flex;align-items:center;gap:12px;min-height:44px;font:700 1.35rem/1 var(--disp);letter-spacing:-.02em}
-.dv-l button:before{content:"";width:20px;height:20px;border-radius:50%;background:var(--d);transition:box-shadow .2s}
-.dv-l button[aria-pressed=true]:before,.dv-l button:hover:before{box-shadow:0 0 0 5px rgba(255,255,255,.28)}
-.dv-l [data-l=g]{--d:#6ecb8a}.dv-l [data-l=r]{--d:#f0574b}.dv-l [data-l=y]{--d:#f7d64a}
-.dv-n{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(24px,5vw,80px);margin-top:clamp(48px,6vw,90px);align-items:center}.dv-n>div{max-width:54ch}
-
-/* valorant */
-.w-val{--ac:#ff5a66;--fg2:#c5ced6;background:#141d27}
-.w-val h2{font-family:"Big Shoulders Display",var(--disp);font-weight:800;letter-spacing:-.02em;font-size:clamp(5rem,2rem + 12vw,13rem);line-height:.8;margin:8px 0 26px}
-.val-h{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);gap:clamp(28px,5vw,88px);align-items:end}
-#resident-assistant .val-h .who{grid-template-columns:1fr 1fr;margin-top:44px}
-.rk{height:220vh;margin-top:clamp(64px,8vw,120px)}
-.rk-s{position:sticky;top:var(--hh,72px);display:grid;grid-template-columns:minmax(0,auto) minmax(260px,1fr);gap:clamp(24px,3vw,56px);align-items:center;height:calc(100svh - var(--hh,72px) - 84px)}
-.rk-p{width:min(66vw,960px,calc((100svh - var(--hh,72px) - 104px)*1.333))}
-#rk-c{position:absolute;inset:0;background:rgba(20,29,39,.88);transition:clip-path .45s var(--ease)}
-.rk-t p{margin-top:14px!important;line-height:1.55;color:var(--fg2)}
+.inv-b{position:absolute;inset:0;background:#d8b387;padding:clamp(20px,3.4vw,52px);display:flex;flex-direction:column;justify-content:center;gap:12px;transform:rotateY(180deg);backface-visibility:hidden;transition:transform .7s cubic-bezier(.6,.05,.2,1);box-shadow:0 22px 50px rgba(0,0,0,.45)}
+.inv.up .inv-f{transform:rotateY(-180deg)}.inv.up .inv-b{transform:none}
 .rk-r strong{display:block;font:800 clamp(3.2rem,2rem + 4vw,6rem)/.95 "Big Shoulders Display",var(--disp);color:var(--ac)}
 .rk-r span{display:block;min-height:3.1em;margin-top:8px;color:var(--ink);font-size:18px}
 #resident-assistant input[type=range]{accent-color:var(--ac);width:100%;height:32px}
-.atk{margin-top:clamp(80px,9vw,150px)}
-.atk header{display:grid;grid-template-columns:minmax(0,7fr) minmax(0,5fr);gap:12px 48px;align-items:end;margin-bottom:28px}.atk header p{line-height:1.55;color:var(--fg2)}
-.ap{display:grid;grid-template-columns:minmax(0,auto) minmax(230px,1fr);gap:clamp(20px,2.4vw,40px);align-items:center}
-.ap-m{width:min(68vw,1000px,calc((100svh - var(--hh,72px) - 104px)*1.333))}
-.ap-hud #ap-q{min-height:4.4em;font-size:19px;line-height:1.4}
-.ap-a{display:grid;gap:2px;margin:10px 0}
 #resident-assistant .ap-w{position:absolute;width:8.4%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;box-shadow:0 0 0 2px rgba(255,255,255,.75);transition:box-shadow .2s}
 #resident-assistant .ap-w:hover,.ap.holding .ap-w:not(.done){box-shadow:0 0 0 4px #ffd84a!important}
 .ap-w img{width:100%;height:100%!important;border-radius:50%;object-fit:cover}
 .ap-w.done{box-shadow:0 0 0 4px #7ce0a0!important}
-.ap-q{min-height:5.4em;font-size:19px;line-height:1.4}
-.ap-a{display:grid;gap:4px;margin-top:10px}
 #resident-assistant .ap-a button{display:flex;align-items:center;gap:14px;text-align:left;padding:6px;border-radius:12px;font-size:14.5px;color:var(--soft);touch-action:manipulation}
 .ap-a img{width:48px;height:48px!important;border-radius:9px;transition:transform .2s var(--spring)}
 .ap-a b{display:block;color:var(--ink);font-size:16px}
 .ap-a button:hover img{transform:scale(1.08)}
 #resident-assistant .ap-a button[aria-pressed=true]{background:#1e3c41}
-#resident-assistant .ap-r{min-height:44px;margin-top:8px;color:var(--hi);padding:0 6px}
 .ap-g{position:fixed;left:0;top:0;width:56px;height:56px;border-radius:10px;z-index:99;pointer-events:none;box-shadow:0 12px 26px rgba(0,0,0,.6)}
 
 #resident-assistant .ap-w{width:6.8%}
-
-.atk-r{display:grid;grid-template-columns:4fr 4fr 4fr;gap:clamp(14px,1.8vw,30px);margin-top:44px;align-items:start}
-
-/* minecraft */
-.w-mc{--ac:#a5df74;--fg2:#d2dfca;background:#1f3a1b}
-.w-mc h2{font-family:"Pixelify Sans",var(--disp);letter-spacing:-.02em;font-size:clamp(3.4rem,1.2rem + 9.4vw,10.5rem)}
-.mc-h{display:grid;grid-template-columns:minmax(0,7.6fr) minmax(0,4.4fr);gap:20px 48px;align-items:end}.mc-h .big{margin-top:8px!important}
-.w-mc .full{margin-top:clamp(36px,4.4vw,70px)!important}
-.step{color:var(--ac)!important;font-weight:600;margin:0 0 8px!important}
-.mc-a{display:grid;grid-template-columns:minmax(0,3.6fr) minmax(0,8.4fr);gap:clamp(24px,3.4vw,56px);margin-top:clamp(88px,10vw,160px);align-items:start}.mc-a .tx{padding-top:40px}
-.mc-a .rv{overflow:hidden}
 .toast{position:absolute;right:0;top:0;min-width:min(330px,70%);padding:14px 20px 15px;background:#1d1d1d;border:3px solid #555;color:#fff;font:600 17px/1.35 "Pixelify Sans",var(--text);visibility:hidden}
 .toast.on{visibility:visible}.toast b{display:block;color:#ffe14d;font-weight:600}
 .spot.on{box-shadow:0 0 0 4px #ffe14d!important}
-.ach-l{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px 24px}#resident-assistant .ach-l{margin-top:16px}
-#resident-assistant .ach-l button{text-align:left;padding:8px 0;line-height:1.4;font-size:15px;color:var(--fg2)}.ach-l b{display:block;color:var(--ink)}
-.ach-l button:hover b,.ach-l [aria-pressed=true] b,.enc button:hover b,.enc [aria-pressed=true] b{color:#ffe14d}
-.mc-b{display:grid;grid-template-columns:minmax(0,7.4fr) minmax(0,4.6fr);gap:clamp(24px,3.4vw,56px);margin-top:clamp(80px,9vw,150px);align-items:center}
-.mc-b .pf{margin-left:calc(-1*clamp(20px,3.6vw,56px))!important}.mc-b .pf figcaption{padding-left:clamp(20px,3.6vw,56px)}
-.mc-c{display:grid;grid-template-columns:minmax(0,4.2fr) minmax(0,7.8fr);gap:clamp(24px,3.4vw,56px);margin-top:clamp(80px,9vw,150px);align-items:center}
-#resident-assistant .enc{margin-top:22px}
 #resident-assistant .enc button{display:flex;justify-content:space-between;gap:16px;width:100%;min-height:52px;align-items:center;text-align:left;border-bottom:1px solid rgba(255,255,255,.18);color:var(--fg2)}.enc b{font:600 1.25rem/1 "Pixelify Sans",var(--disp);color:#b9f1ff}
 .glint.on{box-shadow:0 0 0 4px #c58bff,0 0 44px 12px rgba(190,120,255,.8)!important}
-.mc-d{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(20px,2.4vw,40px);margin-top:clamp(88px,10vw,170px);align-items:end}
-.mc-d .tx{grid-column:1/5}.mc-d1{grid-column:5/13}.mc-d2{grid-column:1/6;align-self:start}.mc-d3{grid-column:6/13;margin-left:-4vw!important}
 .cr{display:grid;grid-template-columns:auto 44px 78px;gap:14px;align-items:center;justify-content:start;background:#c6c6c6;color:#262626;padding:clamp(14px,1.6vw,24px);margin-top:24px;box-shadow:inset 4px 4px 0 #fff,inset -4px -4px 0 #6d6d6d}
 .cr-g{display:grid;grid-template-columns:repeat(3,58px)}
 .cr-g span,.cr-o{aspect-ratio:1;background:#8b8b8b;box-shadow:inset 3px 3px 0 #454545,inset -3px -3px 0 #fff;display:grid;place-items:center;padding:6px}
@@ -1264,29 +1117,6 @@ h1:focus,h2:focus{outline:none}
 #resident-assistant .cr-i button{flex:1;padding:6px 2px;font-size:13px;font-weight:600;color:#262626;background:#a9a9a9;box-shadow:inset 2px 2px 0 #6d6d6d,inset -2px -2px 0 #fff}
 .cr-i img{width:38px;height:38px!important;object-fit:contain;margin:0 auto 4px}
 #resident-assistant .cr-i button[aria-pressed=true]{background:#7fb668}
-
-/* two bowls */
-.w-tb{--ac:#ff9dbb;--fg2:#d6cfca;background:#1e1a19}
-.w-tb h2{font-size:clamp(2.8rem,1.4rem + 5.6vw,7.2rem)}
-.tb-h{display:grid;grid-template-columns:minmax(0,7.6fr) minmax(0,4.4fr);gap:20px 48px;align-items:end}
-.sea{height:230vh;margin-top:clamp(40px,5vw,72px)}
-.sea-s{position:sticky;top:var(--hh,72px);height:calc(100svh - var(--hh,72px) - 84px);display:grid;grid-template-columns:minmax(0,auto) minmax(260px,1fr);gap:clamp(24px,3vw,56px);align-items:center}
-.sea-p{width:min(66vw,980px,calc((100svh - var(--hh,72px) - 104px)*1.333));aspect-ratio:4/3}
-#resident-assistant .sea-p img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .55s}.sea-p img.on{opacity:1!important}
-.sea-r{position:relative}
-#resident-assistant .sea-r button{display:block;width:100%;text-align:left;padding:13px 0 13px 28px;position:relative}
-.sea-r button:before{content:"";position:absolute;left:5px;top:0;bottom:0;width:2px;background:rgba(255,255,255,.22)}
-.sea-r button:after{content:"";position:absolute;left:0;top:20px;width:12px;height:12px;border-radius:50%;background:#6a615d;transition:background-color .2s,box-shadow .2s}
-.sea-r [aria-pressed=true]:after{background:var(--ac);box-shadow:0 0 0 5px rgba(255,157,187,.25)}
-.sea-r b{display:block;font:700 clamp(1.3rem,1rem + .8vw,1.8rem)/1.1 var(--disp);letter-spacing:-.03em;color:var(--fg2)}
-.sea-r [aria-pressed=true] b{color:#fff}
-.sea-r span{display:block;margin-top:6px;font-size:15px;line-height:1.5;color:var(--fg2)}
-.tb-s{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:clamp(10px,1.2vw,20px);margin-top:24px}
-.tb-d{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));gap:clamp(28px,3.4vw,56px) clamp(18px,2.2vw,36px);margin-top:clamp(88px,10vw,160px);align-items:start}
-.tb-d .tx{grid-column:1/6}.tb-d img{width:100%}
-.tb-d figcaption{margin-top:10px;font-size:15.5px;line-height:1.5;color:var(--fg2)}.tb-d figcaption b{color:#fff;font-weight:600}
-.d1{grid-column:6/13}.d2{grid-column:1/5}.d3{grid-column:5/13}.d4{grid-column:1/4}.d5{grid-column:4/10}.d6{grid-column:10/13}
-.w-tb .ra-job{margin-top:clamp(96px,11vw,180px)}.w-tb .ra-job h2{font-size:clamp(1.8rem,1.2rem + 2.1vw,3.3rem);line-height:1}
 
 /* recognition, ending on the yellow wall */
 .w-rec{--ac:#f0c75a;--fg2:#d5cdbf;background:#15120f;padding-bottom:0}
@@ -1303,58 +1133,225 @@ h1:focus,h2:focus{outline:none}
 .wb footer{margin-top:12px;font:400 15px/1.4 var(--text);letter-spacing:0}.wb a{color:inherit}
 .ex-end{background:#121212;padding:clamp(40px,5vw,72px) 0 120px;position:relative}.ex-end .ra-cr{margin-top:0!important}
 
-/* section keycaps */
-.keys{position:fixed;left:50%;bottom:16px;z-index:20;display:flex;gap:5px;max-width:calc(100vw - 16px);overflow-x:auto;scrollbar-width:none;padding:7px 7px 8px;border-radius:17px;background:rgba(9,14,15,.94);box-shadow:0 14px 40px rgba(0,0,0,.5);transform:translate(-50%,140%);visibility:hidden;transition:transform .35s var(--ease),visibility .35s}
-.keys.on{transform:translate(-50%,0);visibility:visible}
-#resident-assistant .fk{position:relative;flex:none;padding:0 0 5px;border-radius:11px;background:#050a0b}
-.fk span{display:flex;align-items:center;min-height:42px;padding:0 15px;border-radius:10px;background:linear-gradient(180deg,#2a3a3e,#1c282b);box-shadow:inset 0 1px 0 rgba(255,255,255,.16);font:600 14.5px/1 var(--text);transition:transform .16s,background-color .2s;white-space:nowrap}
-.fk[aria-current=true] span{background:var(--k,#8cc0c6);color:#101010;transform:translateY(3px)}
-.fk[data-w=coraline]{--k:#ff8a5c}.fk[data-w=arcane]{--k:#e3b34c}.fk[data-w=squid]{--k:#ff6fab}.fk[data-w=valorant]{--k:#ff6b75}.fk[data-w=minecraft]{--k:#a5df74}.fk[data-w=table]{--k:#ff9dbb}.fk[data-w=thanks]{--k:#f0c75a}
-
-@media(min-width:761px) and (max-height:820px){.ent-tx .ra-h{font-size:clamp(2.6rem,1.4rem + 3.2vw,4.4rem)}#resident-assistant .ent-l{margin-top:12px;font-size:1.08rem}#resident-assistant .ent-t{margin-top:14px}.ent-t img{height:50px!important}}
+/* ===== the refined layout: one door, one room, five semesters ===== */
+.ex{--sh:92px}
+#resident-assistant .lnk{color:var(--ac,var(--hi))}
+#resident-assistant{scroll-margin-top:400px}
+.zoom{position:absolute;inset:0;width:100%;height:100%;cursor:zoom-in!important}
+.mfl{display:none}
+/* entrance */
+.ent{position:relative;height:calc(100svh - var(--sh) - var(--pv,0px));min-height:500px;overflow:hidden;background:#d9c794;color:#132022}
+.ent-cam{position:absolute;inset:0}
+.ent-ph{--h:calc(100% - var(--hh,72px));position:absolute;top:var(--hh,72px);height:var(--h);aspect-ratio:1560/1834}
+.ent-im{width:100%;height:100%!important;mask-image:linear-gradient(90deg,transparent 11%,#000 19%,#000 94%,transparent)}
+.ent-w{position:absolute;top:var(--hh,72px);bottom:0;background-size:100% 100%}
+.ent-wl{left:0;background-image:url(media/ra/edge-l.webp)}.ent-wr{right:0;background-image:url(media/ra/edge-r.webp)}
+.ent-in,.ent-lf{position:absolute;left:38.85%;top:3.16%;width:41.03%;height:83.53%}
+.ent-in{display:grid;place-items:center;background:#171d3f;overflow:hidden}.ent-in:after{content:"";position:absolute;inset:0;box-shadow:inset 0 0 60px rgba(0,0,0,.55);pointer-events:none}
+.ent-in img{width:80%;box-shadow:0 10px 26px rgba(0,0,0,.5)}
+.ent-lf{transform-origin:0 50%;will-change:transform}.ent-lf>img{width:100%;height:100%!important}
+#resident-assistant .hot{position:absolute;border-radius:7px;box-shadow:0 0 0 2px rgba(255,255,255,.85);transition:box-shadow .2s,transform .25s var(--spring)}
+#hot{position:absolute;inset:0;pointer-events:none}#hot .hot{pointer-events:auto}
+.hot span{position:absolute;left:50%;bottom:calc(100% + 10px);transform:translate(-50%,6px);padding:7px 11px;border-radius:8px;background:#132022;color:#fff;font-size:14px;font-weight:600;white-space:nowrap;opacity:0;transition:opacity .18s,transform .18s;pointer-events:none}
+.hot.lit,.hot:hover{box-shadow:0 0 0 3px #fff,0 0 0 7px var(--deep),0 10px 26px rgba(0,0,0,.5)!important;transform:scale(1.12);z-index:3}
+.hot.lit span,.hot:hover span{opacity:1;transform:translate(-50%,0)}
+#resident-assistant .ent-h{position:absolute;left:77.4%;top:50.1%;width:21%;height:11.4%;border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.9)}
+.ent-h:before{content:"";position:absolute;inset:0;border-radius:12px;box-shadow:0 0 0 2px rgba(255,255,255,.8);animation:knock 2.6s ease-out 1.2s 3}
+@keyframes knock{0%{transform:scale(1);opacity:.9}60%,100%{transform:scale(1.5);opacity:0}}
+.ent-h span{position:absolute;left:calc(100% + 12px);top:50%;transform:translateY(-50%);padding:10px 16px;border-radius:9px;background:#132022;color:#fff;font-weight:600;font-size:15px;transition:background-color .2s}
+.ent-h:hover span{background:var(--deep)}
+.ent.going .hot,.ent.going .ent-h{visibility:hidden}.ent.going .ent-tx,.ent.going .ent-pr{opacity:0;transition:opacity .25s}
+.ent-tx{position:absolute;z-index:1}
+#resident-assistant .ent-tx .ra-back{color:#0d4c51}
+#resident-assistant .ent-l{margin-top:18px;font-size:clamp(1.08rem,.95rem + .5vw,1.35rem);line-height:1.38}
+#resident-assistant .ent-r p{margin-top:14px;line-height:1.5;color:#22383b}.ent-r b{font-weight:600;color:#0f2b2e}
+.ent-pr{display:none}
+/* a note to the visitor, written on the wall */
+.ent-hw{position:absolute;z-index:1;color:#33404a;mix-blend-mode:multiply;rotate:-2.5deg;font-family:"Door Note",cursive;pointer-events:none}
+#resident-assistant .ent-hw p{margin:0;max-width:none;line-height:.98;font-size:clamp(1.7rem,1rem + 1.35vw,2.5rem)}#resident-assistant .ent-hw p+p{font-size:clamp(1.3rem,.85rem + .85vw,1.75rem);max-width:12.5em;text-wrap:balance;margin-top:9px;rotate:.8deg}
+.ent-hw svg{position:absolute;fill:none;stroke:currentColor;stroke-width:3;stroke-linecap:round;stroke-linejoin:round;overflow:visible}
+.ent.going .ent-hw{opacity:0;transition:opacity .25s}
+@media(min-width:901px){.ent-hw{left:calc(max(-3vw,(100vw - 1440px)/2 - 40px) + (100svh - var(--hh,72px) - var(--sh) - var(--pv,0px))*.8506 + 78px);bottom:17.5%}.ent-hw svg{width:92px;right:calc(100% + 6px);top:-34px}}
+@media(min-width:901px) and (max-width:1180px){.ent-hw{bottom:13%;margin-left:-30px}#resident-assistant .ent-hw p{font-size:1.5rem}#resident-assistant .ent-hw p+p{font-size:1.18rem;margin-top:3px}.ent-hw svg{width:62px;top:-24px}#resident-assistant .ent-r p{font-size:14.5px;line-height:1.42;margin-top:9px}#resident-assistant .ent-l{font-size:1.05rem!important;margin-top:12px}}
+@media(min-width:1700px){#resident-assistant[data-e=b] :is(.ent-tx,.ent-pr){right:max(56px,calc((100vw - 1800px)/2))}}
+@media(min-width:1181px) and (min-height:900px){.ent-hw{bottom:15%}}
+@media(max-width:900px){.ent-hw{position:relative;order:1;margin:2px clamp(20px,3.6vw,56px) 14px;padding-left:64px;width:max-content;max-width:calc(100% - 40px)}#resident-assistant .ent-hw p{font-size:1.75rem}#resident-assistant .ent-hw p+p{font-size:1.32rem;margin-top:5px}.ent-hw svg{width:62px;left:-4px;top:18px;rotate:-78deg}}
+/* the one selector */
+.ro{--ac:#ff8a5c;--fg2:#c9cfe8;--rm:#171d3f;position:relative;background:var(--rm);color:var(--ink);transition:background-color .5s}
+.ro[data-s=arcane]{--ac:#e3b34c;--fg2:#d2cae2;--rm:#17101f}.ro[data-s=arcane][data-lit="1"]{--rm:#251349}
+.ro[data-s=squid]{--ac:#ff7db3;--fg2:#c6ddd8;--rm:#0b3f3a}.ro[data-s=valorant]{--ac:#ff6b75;--fg2:#c8d1d9;--rm:#141d27}.ro[data-s=minecraft]{--ac:#a5df74;--fg2:#d5e1ce;--rm:#1f3a1b}
+.sel{position:sticky;top:var(--hh,72px);z-index:8;background:#121212}
+.sel-in{display:flex;align-items:center;gap:clamp(20px,3vw,56px);height:var(--sh)}
+.sel h2{font:700 1.3rem/1.05 var(--disp);letter-spacing:-.03em;width:8.6em;flex:none}
+.sel-t{display:flex;flex:1;height:100%}
+#resident-assistant .tab{position:relative;flex:1;display:grid;grid-template-columns:auto 1fr;grid-template-rows:1fr 1fr;column-gap:14px;align-items:center;text-align:left;padding:8px 12px;border-radius:0}
+.tab img{grid-row:1/3;height:64px!important;width:auto;transition:transform .3s var(--spring)}
+.tab-n{align-self:end;font-weight:600;font-size:17px;line-height:1.1}.tab-d{align-self:start;font-size:14px;color:var(--soft);margin-top:3px}
+.tab:hover img,.tab.lit img{transform:translateY(-3px) rotate(-4deg)}
+.tab:after{content:"";position:absolute;left:0;right:0;bottom:0;height:5px;background:var(--ac);transform:scaleX(0);transition:transform .35s var(--ease)}
+.tab[aria-selected=true]:after{transform:none}.tab[aria-selected=true] img{transform:translateY(-2px) scale(1.06)}
+/* the room */
+.wrld{position:relative;padding:58px 0 40px}.wrld:focus{outline:none!important;box-shadow:none!important}
+.wrld h3{line-height:.86;margin:4px 0 0}
+[data-s=coraline] .wrld h3{font-family:"Mystery Quest",var(--disp);font-weight:400}[data-s=arcane] .wrld h3{font-family:"Cinzel Decorative",var(--disp);letter-spacing:-.02em}
+[data-s=squid] .wrld h3{font-family:"Syncopate",var(--disp);letter-spacing:-.08em;text-transform:uppercase;line-height:1}[data-s=valorant] .wrld h3{font-family:"Big Shoulders Display",var(--disp);font-weight:800;letter-spacing:-.015em}
+[data-s=minecraft] .wrld h3{font-family:"Pixelify Sans",var(--disp);font-weight:600;letter-spacing:-.02em}
+.when,.step{color:var(--ac);font-weight:600;font-size:15.5px}
+.wrld .big{font-size:clamp(1.05rem,.95rem + .35vw,1.25rem);line-height:1.42}
+.ctx p,p.ctx{color:var(--fg2);line-height:1.55}
+.ctx summary{cursor:pointer;min-height:36px;display:flex;align-items:center;gap:9px;color:var(--ac);font-weight:500;list-style:none;width:max-content;max-width:100%}
+.ctx summary::-webkit-details-marker{display:none}.ctx summary:after{content:"+";font-size:20px;line-height:1}.ctx[open] summary:after{content:"–"}
+.pt h4{font:700 clamp(1.45rem,1.1rem + 1vw,2rem)/1.06 var(--disp);letter-spacing:-.035em;margin:0}
+.pt>p{margin-top:10px!important;line-height:1.55;color:var(--fg2);max-width:58ch}.pt>p b{color:var(--ink);font-weight:600}
+#resident-assistant .pt .step{margin:0 0 6px!important;color:var(--ac)}
+#resident-assistant .pt .hk{font-size:1.14rem;line-height:1.42;color:var(--ink)}
+.ctl{margin-top:18px;display:grid;gap:12px;justify-items:start}.ctl:empty{display:none}
+.ctl .say{font-size:17px;line-height:1.4;min-height:2.8em}.ctl .back{min-height:36px}
+.ctl-l{grid-template-columns:auto 1fr;align-items:center;gap:24px}
+#resident-assistant .ctl .heart{width:225px;height:209px;margin:0;clip-path:none;background:none;position:relative}
+.ctl .heart:before{content:"";position:absolute;left:0;top:0;width:300px;height:278px;background:var(--hc);clip-path:path("M150 274C56 206 4 150 4 86 4 38 40 6 82 6c30 0 55 15 68 41C163 21 188 6 218 6c42 0 78 32 78 80 0 64-52 120-146 188z");transform:scale(.75);transform-origin:0 0}
+.ctl .heart span{position:relative;font-size:18px;width:150px;margin-top:-26px}
+.wom-b{display:flex;flex-wrap:wrap;gap:8px}.wom-t{line-height:1.5;min-height:6.4em;color:var(--fg2)}.wom-t b{display:block;color:var(--ac);font:700 1.15rem/1.2 var(--disp);letter-spacing:-.02em;margin-bottom:5px}
+#resident-assistant .vt{border-radius:4px;box-shadow:0 0 0 2px rgba(255,255,255,.7)}
+.dv-l>div{display:grid;grid-template-columns:minmax(118px,auto) 1fr;gap:2px 16px;align-items:baseline}.dv-l h5{margin:0;font:inherit}.dv-l p{line-height:1.5;color:var(--fg2);font-size:15.5px}.dv-l a{color:#fff}
+#resident-assistant .dv-l h5>*{display:inline-flex;align-items:center;gap:10px;min-height:32px;font:600 16.5px/1 var(--text);text-align:left}
+.dv-l h5>*:before{content:"";flex:none;width:17px;height:17px;border-radius:50%;background:var(--d);transition:box-shadow .2s}.dv-l button[aria-pressed=true]:before,.dv-l button:hover:before{box-shadow:0 0 0 4px rgba(255,255,255,.3)}
+.dv-l [data-l=g]{--d:#6ecb8a}.dv-l [data-l=r]{--d:#f0574b}.dv-l [data-l=y]{--d:#f7d64a}
+.rv svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none}
+.rk-c{position:absolute;inset:0;background:color-mix(in srgb,var(--rm) 88%,transparent);transition:clip-path .45s var(--ease)}
+.rk-r span{min-height:1.5em}
+.ap-a{display:grid;grid-template-columns:1fr 1fr;gap:4px 10px;width:100%}#resident-assistant .ap-a button{padding:5px;gap:11px;font-size:14px;line-height:1.3}
+.holding .ap-w:not(.done){box-shadow:0 0 0 4px #ffd84a!important}
+.ach-l{display:grid;grid-template-columns:1fr 1fr;gap:2px 22px}#resident-assistant .ach-l button{text-align:left;padding:7px 0;line-height:1.35;font-size:15px;color:var(--fg2)}.ach-l b{display:block;color:var(--ink)}
+.ach-l button:hover b,.ach-l [aria-pressed=true] b{color:#ffe14d}
+.rv.cut{overflow:hidden}.enc{width:100%}#resident-assistant .enc button{min-height:44px}#resident-assistant .cr{margin-top:0}
+.inv .when{color:#8b1244}.inv{aspect-ratio:auto}.inv-b{position:relative;inset:auto;padding:22px 26px;gap:8px}.inv-b p{line-height:1.42}
+/* stage */
+.stg{position:relative}.rv{aspect-ratio:var(--ar,1.333)}#resident-assistant .rv>img{width:100%;height:100%}
+.st-c{display:flex;justify-content:space-between;align-items:center;gap:16px;margin-top:6px;font-size:14px;line-height:1.4;color:var(--fg2)}
+#resident-assistant .th{position:relative;display:block}#resident-assistant .th img{width:100%;height:auto}
+.th:focus-visible{z-index:9}
+@media(min-width:901px){
+ .ex{--H:clamp(330px,calc(100svh - var(--hh,72px) - var(--sh) - 278px - var(--pv,0px)),660px)}
+ .th img{transition:transform .25s var(--ease)}
+ .th[aria-current=true]:before{content:"";position:absolute;left:0;right:0;top:-9px;height:4px;background:var(--ac)}
+ 
+ .ex{--shb:78px}
+ [data-n=b] .ex{--sh:78px}
+ [data-e=b] .ent-ph{left:max(-3vw,calc((100vw - 1440px)/2 - 40px))}
+ [data-e=b] .ent-wl{width:calc(max(0px,(100vw - 1440px)/2) + 240px)}[data-e=b] .ent-wr{left:calc(max(-3vw,(100vw - 1440px)/2 - 40px) + (100svh - var(--hh,72px) - var(--sh) - var(--pv,0px))*.78);right:0}
+ [data-e=b] .ent-tx{left:calc(max(-3vw,(100vw - 1440px)/2 - 40px) + (100svh - var(--hh,72px) - var(--sh) - var(--pv,0px))*.8506 + 40px);right:max(clamp(20px,3.6vw,56px),calc((100vw - 1440px)/2 + 56px));top:calc(var(--hh,72px) + 5.5vh)}
+ [data-e=b] .ra-h{font-size:clamp(3rem,.6rem + 5.6vw,6.9rem);line-height:.86;margin-left:-.04em}
+ [data-e=b] .ent-l{max-width:33em;font-size:clamp(1.08rem,.9rem + .55vw,1.4rem)!important}
+ [data-e=b] .ent-r{max-width:min(27em,calc(100% - 250px))}[data-e=b] .ent-aw{display:none}
+ [data-e=b] .ent-pr{display:block;position:absolute;z-index:1;right:max(clamp(20px,3.6vw,56px),calc((100vw - 1440px)/2 + 56px));bottom:84px;width:clamp(150px,14.5vw,205px);rotate:2.5deg}
+ [data-e=b] .ent-pr img{box-shadow:0 14px 30px rgba(60,40,10,.4)}[data-e=b] .ent-pr figcaption{color:#22383b;font-size:13.5px;line-height:1.35}
+ [data-n=b] .sel{background:var(--rm);transition:background-color .5s}
+ [data-n=b] .sel h2{font-size:1.05rem;width:7.5em}
+ #resident-assistant[data-n=b] .tab{display:flex;flex-direction:column;justify-content:center;align-items:center;gap:0;flex:auto;padding:0 10px}[data-n=b] .tab-n,[data-n=b] .tab-d{align-self:center}[data-n=b] .tab img{display:none!important}[data-n=b] .tab-d{margin-top:2px;font-size:13px;color:var(--fg2)}
+ [data-n=b] .tab-n{display:block;height:34px;line-height:34px;font-weight:400;font-size:30px;white-space:nowrap;transition:color .2s}
+ [data-n=b] .tab:hover .tab-n,[data-n=b] .tab[aria-selected=true] .tab-n{color:var(--ac)}
+ [data-n=b] .tab-n[data-f=coraline]{font-family:"Mystery Quest"}[data-n=b] .tab-n[data-f=arcane]{font-family:"Cinzel Decorative";font-weight:700;font-size:25px}[data-n=b] .tab-n[data-f=squid]{font-family:"Syncopate";font-weight:700;font-size:18px;letter-spacing:-.08em;text-transform:uppercase}[data-n=b] .tab-n[data-f=valorant]{font-family:"Big Shoulders Display";font-weight:800;font-size:32px}[data-n=b] .tab-n[data-f=minecraft]{font-family:"Pixelify Sans";font-weight:600;font-size:26px}
+ [data-n=b] .tab:after{height:3px;left:10px;right:10px}
+}
+/* two bowls */
+.tb{--ac:#ff9dbb;--fg2:#d6cfca;background:#1e1a19;padding:clamp(56px,6vw,96px) 0 clamp(48px,5vw,80px);color:var(--ink)}
+.tb h2{font-size:clamp(2.3rem,1.2rem + 3.3vw,4.7rem);line-height:.95}.tb .big{font-size:clamp(1.05rem,.95rem + .4vw,1.3rem);line-height:1.42;color:var(--fg2)}
+.tb-p{position:relative;align-self:start}.tb-p .rv{aspect-ratio:4/3}#resident-assistant .tb-p .rv img{position:absolute;inset:0;width:100%;height:100%;opacity:0;transition:opacity .5s}.tb-p .rv img.on{opacity:1!important}
+.tb-hot{position:absolute;inset:0}
+#resident-assistant .ths{position:absolute;border-radius:9px;transition:box-shadow .2s}
+.ths:before{content:"+";position:absolute;right:-10px;top:-10px;width:28px;height:28px;border-radius:50%;background:#fff;color:#1e1a19;font:600 20px/27px var(--text);text-align:center;box-shadow:0 3px 10px rgba(0,0,0,.5);transition:background-color .2s,transform .2s var(--spring)}
+.ths:hover{box-shadow:0 0 0 2px #fff}.ths:hover:before{transform:scale(1.15)}
+.ths[aria-pressed=true]{box-shadow:0 0 0 3px var(--ac)!important}.ths[aria-pressed=true]:before{content:"–";background:var(--ac)}
+.tb-n{line-height:1.5;color:var(--fg2)}.tb-n b{display:block;font:700 1.55rem/1.1 var(--disp);letter-spacing:-.03em;color:#fff;margin-bottom:6px}
+.tb-d img{max-height:290px!important;width:auto!important;min-width:min(260px,100%);object-fit:contain;object-position:0 0}
+.tb-d figcaption{margin-top:10px;line-height:1.5;color:var(--fg2)}.tb-d b{color:#fff;font-weight:600}
+.tb-l{display:grid;grid-template-columns:1fr 1fr;gap:0 24px}#resident-assistant .tb-l button{min-height:36px;text-align:left;font-size:15px;line-height:1.25;color:var(--fg2)}
+.tb-l button:hover,.tb-l [aria-pressed=true]{color:var(--ac)!important}.tb-l [aria-pressed=true]{text-decoration:underline;text-underline-offset:4px}
+.tb-s{display:flex;gap:12px;align-items:flex-start}#resident-assistant .tb-b{flex:1;text-align:left;font-size:14.5px;font-weight:500}.tb-b span{display:block;margin-top:6px}#resident-assistant .tb-b img{width:100%}
+.tb-b[aria-pressed=true] img{box-shadow:0 0 0 3px var(--ac)}
+#resident-assistant .tb-w{line-height:1.5;color:var(--fg2);max-width:52ch}
+.jb{background:#1e1a19;padding:clamp(28px,3vw,48px) 0 clamp(56px,6vw,96px)}.jb h2{font-size:clamp(1.8rem,1.2rem + 1.9vw,3rem);line-height:1}
+@media(min-width:901px){
+ .tg{display:grid;column-gap:clamp(28px,3.6vw,64px)}
+ [data-t=a] .tg{grid-template-columns:minmax(0,7.2fr) minmax(0,5fr)}
+ [data-t=a] .tb-h{grid-column:1/-1;display:grid;grid-template-columns:subgrid;align-items:end;margin-bottom:34px}
+ [data-t=a] .tb-p{grid-row:2/4;grid-column:1}[data-t=a] .tb-s{grid-row:2;grid-column:2}[data-t=a] .tb-r{grid-row:3;grid-column:2;margin-top:18px}[data-t=a] .tb-d{margin-top:18px}[data-t=a] .tb-l{margin-top:12px}[data-t=a] .tb-w{display:block;grid-column:1;margin-top:14px}
+}
+/* tablet and phone: one column, same order for both */
 @media(max-width:900px){
- .who,.ach-l{grid-template-columns:1fr 1fr}
- .cor-h,.cor-a,.cor-b,.cor-c,.arc-u,.arc-w>.tx,.wom-t,.arc-t,.sq-h,.sq-d,.sq-i,.dv header,.dv-l,.dv-n,.val-h,.atk header,.mc-h,.mc-a,.mc-b,.mc-c,.tb-h,.rec-a,.wb,.ra-job{grid-template-columns:minmax(0,1fr)}
- .cor-c .tx,.arc-u1,.arc-u2{order:0}.arc-u .tx{order:-1}
- .ap{grid-template-columns:minmax(0,1fr)}.ap-m{width:auto}.ap-hud #ap-q{min-height:2.8em}.ap-a{grid-template-columns:repeat(3,minmax(0,1fr))}#resident-assistant .ap-a button{flex-direction:column;text-align:center;gap:8px;font-size:13.5px}
- .rk,.sea{height:auto}.rk-s,.sea-s{position:static;height:auto;grid-template-columns:minmax(0,1fr)}.rk-p,.sea-p{width:100%}
- .arc-u2,.arc-w2{width:100%}.wom-b{justify-content:flex-start}.arc-t{padding-left:0}
- .wb .pf{width:100%}.mc-a .tx{padding-top:0}
- .tb-d .tx,.d1,.d3,.d5{grid-column:1/-1}.d2,.d4{grid-column:span 6}.d6{grid-column:1/8}
+ .ex{--sh:86px}
+ .ent{height:auto;min-height:0;display:flex;flex-direction:column;padding-top:var(--hh,64px);background:#e4dccb}
+ .ent-tx{position:static;order:1;padding:14px clamp(20px,3.6vw,56px) 18px}.ent-tx .ra-h{font-size:clamp(2.4rem,9vw,4rem)}
+ #resident-assistant .ent-l{font-size:1.06rem;margin-top:10px}#resident-assistant .ent-r p{margin-top:10px;font-size:15.5px}
+ .ent-cam{position:relative;inset:auto;order:2;height:min(150vw,82svh,900px);background:#d9c794}
+ .ent-ph{top:0;height:100%;left:50%;margin-left:calc(min(150vw,82svh,900px)*.8506*-.594)}
+ .ent-w{top:0;display:none}.ent-h span{display:none}
+ .sel-in{flex-direction:column;align-items:stretch;gap:0;padding-block:6px 0;height:auto;min-height:var(--sh)}
+ .sel h2{font-size:14px;letter-spacing:-.01em;width:auto;color:var(--soft)}
+ .sel-t{margin-inline:-8px}
+ #resident-assistant .tab{display:flex;flex-direction:column;justify-content:flex-end;gap:3px;padding:4px 1px 9px;text-align:center;min-width:0}.tab img{height:32px!important}.tab-n{align-self:center;font-size:clamp(11.5px,3vw,15px);white-space:nowrap;letter-spacing:-.01em}.tab-d{display:none}
+ .tab:after{height:4px}
+ .wrld{padding:44px 0 36px}.rg{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}
+ .wrld h3{font-size:clamp(3.2rem,15vw,6rem)}[data-s=squid] .wrld h3{font-size:clamp(1.6rem,7vw,3rem)}[data-s=arcane] .wrld h3,[data-s=minecraft] .wrld h3{font-size:clamp(2.7rem,12vw,5rem)}
+ .rh>.big{margin-top:12px}.ctx{margin-top:10px}
+ .canvas{display:grid;gap:14px;grid-template-columns:minmax(0,1fr)}
+ .stg{scroll-margin-top:calc(var(--hh,64px) + var(--sh) + 8px);margin-inline:calc(-1*clamp(20px,3.6vw,56px))!important}.stg.port .rv{height:min(118vw,70svh);margin-inline:auto}.st-c{padding-inline:clamp(20px,3.6vw,56px)}
+ .hang,.hang li,.prs{display:contents}.hang{display:flex;flex-wrap:wrap;gap:7px;align-items:flex-end}
+ .th{height:clamp(54px,15vw,96px);aspect-ratio:var(--ar)}.th .lb{display:none}.th[aria-current=true] img{box-shadow:0 0 0 3px var(--ac)}
+ [data-n=b] .sel{background:var(--rm)}[data-n=b] .tab img{display:none!important}#resident-assistant[data-n=b] .tab{justify-content:center;min-height:52px}
+ [data-n=b] .tab-n[data-f=coraline]{font:400 clamp(17px,4.9vw,30px)/1 "Mystery Quest"}[data-n=b] .tab-n[data-f=arcane]{font:700 clamp(12px,3.4vw,24px)/1 "Cinzel Decorative"}[data-n=b] .tab-n[data-f=squid]{font:700 clamp(10.5px,2.7vw,17px)/1.05 "Syncopate";white-space:normal;letter-spacing:-.09em;text-transform:uppercase}[data-n=b] .tab-n[data-f=valorant]{font:800 clamp(16px,4.5vw,30px)/1 "Big Shoulders Display"}[data-n=b] .tab-n[data-f=minecraft]{font:600 clamp(13px,3.7vw,25px)/1 "Pixelify Sans"}
+ [data-n=b] .tab[aria-selected=true] .tab-n{color:var(--ac)}
+ .ap-a{grid-template-columns:repeat(3,minmax(0,1fr))}#resident-assistant .ap-a button{flex-direction:column;text-align:center;gap:6px;font-size:13px}
+ .playing .hang{display:none}
+ .dv-l>div{grid-template-columns:1fr}
+ .tg{display:grid;gap:18px;grid-template-columns:minmax(0,1fr)}.tb-h .big{margin-top:14px}.tb-p{margin-inline:calc(-1*clamp(20px,3.6vw,56px))!important}.tb-d,.tb-l{margin-top:16px!important}
+ .tb-b{font-size:12.5px!important;line-height:1.2}.tb-s{gap:8px}
+ .ths:before{right:-6px;top:-8px;width:26px;height:26px;line-height:25px}
+ .rec-a,.wb,.ra-job{grid-template-columns:minmax(0,1fr)}.wb .pf{width:100%}
 }
-@media(max-width:760px){
- .ent{height:190svh}.ent-ph{--h:min(50svh,118vw);right:auto;left:50%;margin-left:calc(var(--h)*-.425)}
- .ent-w{height:min(50svh,118vw);bottom:auto}.ent-wl{right:50%}.ent-wr{width:auto;left:50%}
- .ent-cam{background:#e4dccb}
- .ent-tx{left:20px;right:20px;width:auto;top:calc(var(--hh,64px) + min(50svh,118vw) + 10px);transform:none}
- .ent-tx .ra-back{display:none!important}.ent-tx .ra-h{font-size:2.25rem}
- #resident-assistant .ent-l{margin-top:10px;font-size:1rem}#resident-assistant .ent-s{margin-top:8px;font-size:15px}
- #resident-assistant .ent-t{margin-top:10px}.ent-t{gap:0}.ent-t img{height:46px!important}.ent-t span{font-size:11px}.ent-t b{font-size:12px}
- .ent-h span{left:auto;right:calc(100% + 10px);padding:7px 10px;font-size:14px}
- .full{padding:0}
- .who{grid-template-columns:1fr;gap:16px}#resident-assistant .val-h .who,.sq-h .who{grid-template-columns:1fr}
- .cor-c .cpt{grid-template-columns:1fr}
- .cor-d1{grid-column:1/9}.cor-d2{grid-column:6/13;grid-row:2;margin:-22vw 0 0!important}.cor-d .tx{grid-column:1/-1;grid-row:3;padding:28px 0 0}
- .arc-hex .rv,.dv-m,.ap-m,.mc-b .pf{margin-inline:-20px!important;max-width:none}
- .arc-hex figcaption{gap:18px}#resident-assistant .lsw{width:84px;font-size:14px}
- .inv{aspect-ratio:1.18}.inv-b p{font-size:1rem}
- .ap-a{grid-template-columns:repeat(3,minmax(0,1fr))}#resident-assistant .ap-w{width:10%}
- .atk-r{grid-template-columns:1fr 1fr}.atk-r>:first-child{grid-column:1/-1}
- .ach-l{grid-template-columns:1fr 1fr;gap:4px 16px}
- .toast{font-size:14px;padding:9px 12px;min-width:0}
- .mc-d .tx,.mc-d1,.mc-d3{grid-column:1/-1}.mc-d3{margin-left:0!important;grid-row:4}.mc-d2{grid-column:3/13}
- .cr{grid-template-columns:auto 30px 66px;gap:10px}.cr-g{grid-template-columns:repeat(3,54px)}
- .tb-s{grid-template-columns:1fr 1fr}
- .sea-r{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}.sea-r span{font-size:14px}
- .fk span{padding:0 13px;font-size:13.5px}
+@media(min-width:901px) and (max-width:1180px){.sel h2{display:none}.tab-n{font-size:15.5px}.tab img{height:52px!important}[data-e=b] .ent-pr{width:124px;bottom:34px}[data-e=b] .ent-r{max-width:calc(100% - 160px)}}
+@media(min-width:901px) and (max-height:760px){[data-v] .ent .ra-h{font-size:3.6rem}#resident-assistant[data-v] .ent-l{font-size:1.05rem!important;margin-top:12px}.ent-r p{font-size:15px}[data-e=b] .ent-pr{bottom:24px;width:150px}[data-e=b] .ent-pr figcaption{display:none}}
+.w-rec{padding:clamp(64px,7vw,110px) 0 0;color:var(--ink);position:relative}.w-rec h2{line-height:.95}
+/* the exhibition: one featured board, its words beside it, every photo underneath */
+[data-v=c] .trim{display:none}
+[data-v=c] .lb em{font-style:normal;color:var(--fg2);font-weight:400}
+#st-n{display:none}[data-v=c] #st-n{display:block;margin-left:auto;white-space:nowrap;flex:none}[data-v=c] #st-big{flex:none}
+@media(min-width:901px){
+ [data-v=c] .ex{--H:clamp(380px,calc(100svh - var(--hh,72px) - var(--sh) - 292px - var(--pv,0px)),640px)}
+ [data-v=c] .wrld{padding:16px 0 32px}
+ [data-v=c] .rg{display:grid;grid-template-columns:min(calc(var(--H)*1.3333),58vw) minmax(0,1fr);column-gap:clamp(28px,3.6vw,64px)}
+ [data-v=c] .canvas{display:contents}
+ [data-v=c] .rh{grid-column:1/-1;display:grid;grid-template-columns:auto minmax(0,1fr) minmax(0,1.75fr);gap:0 clamp(24px,3vw,48px);align-items:end;min-height:122px;margin-bottom:22px}
+ [data-v=c] .wrld h3{font-size:clamp(4rem,1rem + 5.4vw,7.4rem);margin-left:-.03em}[data-v=c] .ro[data-s=arcane] h3{font-size:clamp(3.2rem,1rem + 4.3vw,5.8rem)}[data-v=c] .ro[data-s=minecraft] h3{font-size:clamp(3.4rem,1rem + 4.3vw,5.8rem)}[data-v=c] .ro[data-s=squid] h3{font-size:clamp(1.7rem,.8rem + 2vw,2.9rem)}
+ [data-v=c] .rh p.ctx{font-size:15.5px}
+ [data-v=c] .rh .big,[data-v=c] .inv-b p{text-wrap:balance}[data-v=c] .ro[data-s=coraline] h3{margin-top:10px}[data-v=c] .inv{width:min(47vw,660px)}[data-v=c] .st-c{min-height:38px}[data-v=c] .inv-b{padding:11px 20px 12px;gap:3px}[data-v=c] .ro[data-s=squid] .rh{grid-template-columns:auto minmax(0,1fr)}
+ [data-v=c] .stg{grid-column:1;grid-row:2;width:min-content;justify-self:center}[data-v=c] .stg .rv{height:var(--H);max-width:58vw;box-shadow:0 22px 50px -14px rgba(0,0,0,.55)}[data-v=c] .stg .rv.lamp{box-shadow:none}
+ [data-v=c] .pt{grid-column:2;grid-row:2;min-height:calc(var(--H) + 44px)}
+ [data-v=c] .pt h4{font-size:clamp(1.9rem,1.1rem + 1.7vw,2.9rem);line-height:1}[data-v=c] .pt .hk{font-size:clamp(1.12rem,.9rem + .55vw,1.4rem)!important;line-height:1.36!important;margin-top:12px!important}
+ [data-v=c] .wrld:not(.playing) .pt:not(:has(.dv-l)) h4{font-size:clamp(2.1rem,1rem + 2.3vw,3.4rem);line-height:.98}[data-v=c] .wrld:not(.playing) .pt:not(:has(.dv-l)) .hk{font-size:clamp(1.2rem,.9rem + .75vw,1.6rem)!important;margin-top:16px!important}
+ [data-v=c] .playing .pt .hk{font-size:1.15rem!important;margin-top:9px!important}[data-v=c] .playing .pt h4{font-size:clamp(1.7rem,1rem + 1.4vw,2.4rem)}[data-v=c] .playing .pt>p{max-width:74ch}
+ [data-v=c] .ctl{margin-top:16px;gap:10px}[data-v=c] .playing .ctl:not(:has(.heart)){display:flex;flex-wrap:wrap;gap:8px 24px;align-items:center;margin-top:12px}[data-v=c] .playing .ctl:not(:has(.heart))>*{flex:0 0 100%;min-width:0}[data-v=c] .playing .ctl>:is(.nt,.lnk,.ra-key){flex:0 1 auto!important;margin:0}[data-v=c] .ctl .say{min-height:1.4em}[data-v=c] .wom-t{min-height:4.6em}
+ [data-v=c] .dv-l{grid-template-columns:minmax(0,1fr) minmax(0,1.1fr) minmax(0,1.6fr);gap:8px 26px;align-items:start}[data-v=c] .dv-l>div{display:block}[data-v=c] .dv-l .hot-l{grid-column:1/-1}[data-v=c] .dv-l p{font-size:14.5px;line-height:1.4}
+ [data-v=c] .ctl:has(.heart){grid-template-columns:auto 1fr;column-gap:30px;align-items:center}[data-v=c] .ctl .heart{grid-row:1/4}
+ [data-v=c] .cr{width:min(100%,560px);display:grid;grid-template-columns:auto 44px 78px minmax(0,1fr);gap:10px 14px;padding:12px;align-items:center}[data-v=c] .cr-g{grid-template-columns:repeat(3,46px)}#resident-assistant[data-v=c] .cr-m{grid-column:4;grid-row:1}[data-v=c] .cr-i{grid-column:1/-1}
+ [data-v=c] .hang{grid-column:1/-1;grid-row:3;display:flex;justify-content:flex-start;gap:clamp(20px,3vw,46px);margin-top:20px;align-items:start}
+ [data-v=c] .hang li{padding-bottom:42px}[data-v=c] .prs{display:flex;gap:10px;align-items:flex-end;height:112px}
+ [data-v=c] .th{height:86px;aspect-ratio:var(--ar);rotate:var(--t,0deg);transition:rotate .25s var(--ease)}[data-v=c] .th1{height:112px}
+ [data-v=c] .th:nth-child(2){--t:1.6deg}[data-v=c] .th:nth-child(3){--t:-1.4deg}[data-v=c] .th:nth-child(4){--t:1.2deg}[data-v=c] .th:hover,[data-v=c] .th[aria-current=true]{rotate:0deg}
+ [data-v=c] .th img{box-shadow:0 8px 18px rgba(0,0,0,.35)}[data-v=c] .th:hover img{transform:translateY(-4px)}
+ [data-v=c] .th .lb{position:absolute;top:calc(100% + 9px);left:0;width:max-content;max-width:240px;font-size:14px;line-height:1.3;text-align:left;font-weight:500}[data-v=c] .lb i{display:none}[data-v=c] .lb em{display:block}
+ [data-v=c] li:has(.th:only-child) .lb{max-width:150px}[data-v=c] li.cur .lb{color:var(--ac)}
 }
-@media(prefers-reduced-motion:reduce){#resident-assistant *,#resident-assistant *:before,#resident-assistant{transition:none!important;animation:none!important}.ent{height:auto}.w-cor{margin-top:0}.ent-st{position:relative}.rk,.sea{height:auto}.rk-s,.sea-s{position:static;height:auto}}
-
-#resident-assistant .inv-n{margin-top:14px}#resident-assistant .enc+.nt{margin-top:14px}#resident-assistant .ap-hud .nt{margin-top:10px}
-
-#resident-assistant .nt .lnk{display:inline;min-height:0;padding:0 4px 0 0;font-size:inherit;line-height:inherit;vertical-align:baseline}
-@media (max-width:760px){.tb-d .d1{order:1}.tb-d .d3{order:2}.tb-d .d2{order:3}.tb-d .d4{order:4}.tb-d .d5{order:5}.tb-d .tx{order:0}
- .tb-d .d6{order:6;grid-column:1/-1;display:grid;grid-template-columns:1fr 1fr;gap:18px;align-items:end}}
+@media(min-width:901px) and (max-width:1180px){[data-v=c] .rh{grid-template-columns:auto minmax(0,1fr)}[data-v=c] .rh .ctx{grid-column:1/-1;margin-top:12px}
+ [data-v=c] .th{height:62px}[data-v=c] .th1,[data-v=c] .prs{height:80px}[data-v=c] .hang{gap:12px}[data-v=c] .prs{gap:5px}[data-v=c] .th .lb{max-width:140px;font-size:13px}[data-v=c] .ex{--H:min(clamp(330px,calc(100svh - 440px),640px),39vw)}[data-v=c] .ro .pt h4{font-size:1.75rem}}
+@media(max-width:900px){[data-v=c] .wrld{padding-top:22px}
+ [data-v=c] .hang{gap:14px 18px;margin-bottom:10px;align-items:flex-start;padding-top:4px}[data-v=c] .hang li{display:block;position:relative;padding-bottom:42px;min-width:112px}[data-v=c] .hang li:has(.th:only-child){padding-bottom:58px}[data-v=c] .prs{display:flex;gap:5px;align-items:flex-end}
+ [data-v=c] .th{height:clamp(38px,10.5vw,84px)}[data-v=c] .th1{height:clamp(48px,13.2vw,110px)}
+ [data-v=c] .th .lb{display:block;position:absolute;top:calc(100% + 6px);left:0;width:max-content;max-width:112px;font-size:13px;line-height:1.25;text-align:left;font-weight:500}[data-v=c] li:has(.th:nth-child(2)) .lb{max-width:134px}[data-v=c] li:has(.th:nth-child(3)) .lb{max-width:200px}[data-v=c] .lb i{display:none}[data-v=c] .lb em{display:block}[data-v=c] li.cur .lb{color:var(--ac)}
+ [data-v=c] .playing .hang{display:flex}
+}
+@media(prefers-reduced-motion:reduce){#resident-assistant *,#resident-assistant *:before,#resident-assistant *:after{transition:none!important;animation:none!important}}
 /* ---------- about: everything is connected ----------
    Five interests are five strings. They start as straight lanes and run through everything after. */
 #about{padding:0}
@@ -1634,117 +1631,54 @@ h1:focus,h2:focus{outline:none}
   <div class="secs"><section class="cs" id="fan-fest--overview" aria-labelledby="fan-fest--overview-h"><h2 id="fan-fest--overview-h" tabindex="-1">Overview</h2><p>“Corporate Mundo” was Coinbase’s sponsorship activation at the Fan Fest, a three-day New York event in a 70,000-square-foot venue with room for 5,000 people. Fans walked into a mock corporate office built around the League of Legends champion Dr. Mundo, played, and competed for a full Bitcoin.</p><figure class="mf mf-w"><button type="button" class="mf-open" data-mf="media/fan-fest/office-group-1166.webp" data-cap="The Corporate Mundo office staff, me included." aria-label="Enlarge photo: Seven people in grey suits pose around a blue-carpeted office set with cubicles and Coinbase file boxes. One stands in the center holding a Final Notice envelope. The caption reads “Me forgot casual Friday, again!”"><img src="media/fan-fest/office-group-1166.webp" srcset="media/fan-fest/office-group-640.webp 640w, media/fan-fest/office-group-1166.webp 1166w" sizes="(min-width:1001px) calc(min(100vw,1440px) - 330px), 100vw" width="1166" height="729" alt="Seven people in grey suits pose around a blue-carpeted office set with cubicles and Coinbase file boxes. One stands in the center holding a Final Notice envelope. The caption reads “Me forgot casual Friday, again!”" loading="lazy" decoding="async"></button><figcaption>The Corporate Mundo office staff, me included.</figcaption></figure><dl class="imp" style="--n:3"><div><dt>1 BTC</dt><dd>grand prize</dd></div><div><dt>~24 h</dt><dd>of live activation</dd></div><div><dt>3 days</dt><dd>on the floor</dd></div></dl><div class="mf-pair mf-w even"><figure><button type="button" class="mf-open" data-mf="media/fan-fest/curtain-1166.webp" data-cap="Mundo, hide and seek champion, in the ID station." aria-label="Enlarge photo: Dr. Mundo, in blue face paint and sunglasses, peeks out from behind a white curtain with a brick phone. The caption reads “Mundo is hide and seek champion. Play every day with IRS.”"><img src="media/fan-fest/curtain-1166.webp" srcset="media/fan-fest/curtain-640.webp 640w, media/fan-fest/curtain-1166.webp 1166w" sizes="(min-width:1001px) 620px, (min-width:561px) 56vw, 100vw" width="1166" height="729" alt="Dr. Mundo, in blue face paint and sunglasses, peeks out from behind a white curtain with a brick phone. The caption reads “Mundo is hide and seek champion. Play every day with IRS.”" loading="lazy" decoding="async"></button><figcaption>Mundo, hide and seek champion, in the ID station.</figcaption></figure><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-63-2048.webp" data-cap="The Corporate Mundo activation on the Fan Fest floor, under the Worlds 26 banners." aria-label="Enlarge photo: The Corporate Mundo booth on the busy Fan Fest floor, its screen showing the Mundo logo beside a large Worlds 26 banner."><img src="media/fan-fest/mundo-63-1280.webp" srcset="media/fan-fest/mundo-63-640.webp 640w, media/fan-fest/mundo-63-1280.webp 1280w, media/fan-fest/mundo-63-2048.webp 2048w" sizes="(min-width:1001px) 620px, (min-width:561px) 56vw, 100vw" width="1280" height="853" alt="The Corporate Mundo booth on the busy Fan Fest floor, its screen showing the Mundo logo beside a large Worlds 26 banner." loading="lazy" decoding="async"></button><figcaption>The Corporate Mundo activation on the Fan Fest floor, under the Worlds 26 banners.</figcaption></figure></div><div class="mf-pair mf-w"><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-23-2048.webp" data-cap="Inside the set: a mock corporate office built around the campaign." aria-label="Enlarge photo: Wide view of the set built as a fluorescent-lit corporate office: blue cubicles, retro monitors, stacked file boxes and three employee-of-the-month plaques."><img src="media/fan-fest/mundo-23-1280.webp" srcset="media/fan-fest/mundo-23-640.webp 640w, media/fan-fest/mundo-23-1280.webp 1280w, media/fan-fest/mundo-23-2048.webp 2048w" sizes="(min-width:1001px) 760px, (min-width:561px) 62vw, 100vw" width="1280" height="853" alt="Wide view of the set built as a fluorescent-lit corporate office: blue cubicles, retro monitors, stacked file boxes and three employee-of-the-month plaques." loading="lazy" decoding="async"></button><figcaption>Inside the set: a mock corporate office built around the campaign.</figcaption></figure><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-07-2048.webp" data-cap="Mundo’s briefcase, mid-escape through the drywall." aria-label="Enlarge photo: A silver briefcase covered in Coinbase and Mundo stickers, staged as if bursting through the office wall."><img src="media/fan-fest/mundo-07-1280.webp" srcset="media/fan-fest/mundo-07-640.webp 640w, media/fan-fest/mundo-07-1280.webp 1280w, media/fan-fest/mundo-07-2048.webp 2048w" sizes="(min-width:1001px) 340px, (min-width:561px) 38vw, 100vw" width="1280" height="1920" alt="A silver briefcase covered in Coinbase and Mundo stickers, staged as if bursting through the office wall." loading="lazy" decoding="async"></button><figcaption>Mundo’s briefcase, mid-escape through the drywall.</figcaption></figure></div><div class="strip mf-w" role="region" aria-label="Details from the set"><div class="strip-h"><p>Details from the set</p><div class="strip-nav"><button type="button" class="strip-b" data-dir="-1" aria-label="Previous photos">&larr;</button><button type="button" class="strip-b" data-dir="1" aria-label="Next photos">&rarr;</button></div></div><ol tabindex="0" aria-label="Details from the set, scroll horizontally"><li><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-15-2048.webp" data-cap="Cubicle pinboard" aria-label="Enlarge photo: A blue cubicle pinboard covered in prop to-do lists, receipts, a termination letter and a November calendar."><img src="media/fan-fest/mundo-15-1280.webp" srcset="media/fan-fest/mundo-15-640.webp 640w, media/fan-fest/mundo-15-1280.webp 1280w, media/fan-fest/mundo-15-2048.webp 2048w" sizes="(min-width:1250px) 600px, 48vw" width="1280" height="853" alt="A blue cubicle pinboard covered in prop to-do lists, receipts, a termination letter and a November calendar." loading="lazy" decoding="async"></button><figcaption>Cubicle pinboard</figcaption></figure></li><li><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-41-2048.webp" data-cap="Calendar" aria-label="Enlarge photo: A December calendar with WORLDS scrawled across it and sticky notes reading “Where muny?” and “Buisnes trip”."><img src="media/fan-fest/mundo-41-1280.webp" srcset="media/fan-fest/mundo-41-640.webp 640w, media/fan-fest/mundo-41-1280.webp 1280w, media/fan-fest/mundo-41-2048.webp 2048w" sizes="(min-width:1250px) 600px, 48vw" width="1280" height="853" alt="A December calendar with WORLDS scrawled across it and sticky notes reading “Where muny?” and “Buisnes trip”." loading="lazy" decoding="async"></button><figcaption>Calendar</figcaption></figure></li><li><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-42-2048.webp" data-cap="Desk mug" aria-label="Enlarge photo: A World’s Best Boss mug with Boss crossed out and Mundo written underneath in blue marker."><img src="media/fan-fest/mundo-42-1280.webp" srcset="media/fan-fest/mundo-42-640.webp 640w, media/fan-fest/mundo-42-1280.webp 1280w, media/fan-fest/mundo-42-2048.webp 2048w" sizes="(min-width:1250px) 600px, 48vw" width="1280" height="853" alt="A World’s Best Boss mug with Boss crossed out and Mundo written underneath in blue marker." loading="lazy" decoding="async"></button><figcaption>Desk mug</figcaption></figure></li><li><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-29-2048.webp" data-cap="Paperwork" aria-label="Enlarge photo: Prop paperwork on a desk: a Mundo termination letter, a Final Notice envelope and a sketch reading “Winner gets 1 BTC”."><img src="media/fan-fest/mundo-29-1280.webp" srcset="media/fan-fest/mundo-29-640.webp 640w, media/fan-fest/mundo-29-1280.webp 1280w, media/fan-fest/mundo-29-2048.webp 2048w" sizes="(min-width:1250px) 600px, 48vw" width="1280" height="853" alt="Prop paperwork on a desk: a Mundo termination letter, a Final Notice envelope and a sketch reading “Winner gets 1 BTC”." loading="lazy" decoding="async"></button><figcaption>Paperwork</figcaption></figure></li><li><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-12-2048.webp" data-cap="Filing cabinets" aria-label="Enlarge photo: Pink dot-matrix printouts titled Daily Employee Agenda spilling over grey filing cabinets."><img src="media/fan-fest/mundo-12-1280.webp" srcset="media/fan-fest/mundo-12-640.webp 640w, media/fan-fest/mundo-12-1280.webp 1280w, media/fan-fest/mundo-12-2048.webp 2048w" sizes="(min-width:1250px) 600px, 48vw" width="1280" height="853" alt="Pink dot-matrix printouts titled Daily Employee Agenda spilling over grey filing cabinets." loading="lazy" decoding="async"></button><figcaption>Filing cabinets</figcaption></figure></li><li><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-32-2048.webp" data-cap="Giveaway pins" aria-label="Enlarge photo: A pile of “I’m Out” enamel pins on Coinbase and LoL Esports backing cards, showing Mundo driving off in a blue convertible."><img src="media/fan-fest/mundo-32-1280.webp" srcset="media/fan-fest/mundo-32-640.webp 640w, media/fan-fest/mundo-32-1280.webp 1280w, media/fan-fest/mundo-32-2048.webp 2048w" sizes="(min-width:1250px) 600px, 48vw" width="1280" height="853" alt="A pile of “I’m Out” enamel pins on Coinbase and LoL Esports backing cards, showing Mundo driving off in a blue convertible." loading="lazy" decoding="async"></button><figcaption>Giveaway pins</figcaption></figure></li></ol></div></section><section class="cs" id="fan-fest--the-giveaway" aria-labelledby="fan-fest--the-giveaway-h"><h2 id="fan-fest--the-giveaway-h" tabindex="-1">The 1 BTC giveaway</h2><p>Mundo Dodgeball turned a crypto sponsorship into a contest fans could enter, watch and win. Creators called the match on the main stage, and the champion won one Bitcoin.</p><figure class="mf mf-w"><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-52-2048.webp" data-cap="The Fan Fest main stage, with Mundo Dodgeball on the big screen." aria-label="Enlarge photo: The Worlds 2026 Fan Fest main stage in blue light: two hosts stand before a giant screen showing Mundo Dodgeball as a packed crowd watches."><img src="media/fan-fest/mundo-52-1280.webp" srcset="media/fan-fest/mundo-52-640.webp 640w, media/fan-fest/mundo-52-1280.webp 1280w, media/fan-fest/mundo-52-2048.webp 2048w" sizes="(min-width:1001px) calc(min(100vw,1440px) - 330px), 100vw" width="1280" height="853" alt="The Worlds 2026 Fan Fest main stage in blue light: two hosts stand before a giant screen showing Mundo Dodgeball as a packed crowd watches." loading="lazy" decoding="async"></button><figcaption>The Fan Fest main stage, with Mundo Dodgeball on the big screen.</figcaption></figure><div class="mf-pair mf-w even"><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-51-2048.webp" data-cap="Mundo Dodgeball on the main stage, with the creators calling the match." aria-label="Enlarge photo: Two hosts on the main stage react, hands on their heads, as a Mundo-versus-Mundo match plays on the giant screen between two player stations."><img src="media/fan-fest/mundo-51-1280.webp" srcset="media/fan-fest/mundo-51-640.webp 640w, media/fan-fest/mundo-51-1280.webp 1280w, media/fan-fest/mundo-51-2048.webp 2048w" sizes="(min-width:1001px) 620px, (min-width:561px) 56vw, 100vw" width="1280" height="853" alt="Two hosts on the main stage react, hands on their heads, as a Mundo-versus-Mundo match plays on the giant screen between two player stations." loading="lazy" decoding="async"></button><figcaption>Mundo Dodgeball on the main stage, with the creators calling the match.</figcaption></figure><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-46-2048.webp" data-cap="The main-stage crowd during a Mundo Dodgeball match." aria-label="Enlarge photo: A player in a headset at a main-stage station, viewed from behind, with a dense crowd lit in blue filling the background."><img src="media/fan-fest/mundo-46-1280.webp" srcset="media/fan-fest/mundo-46-640.webp 640w, media/fan-fest/mundo-46-1280.webp 1280w, media/fan-fest/mundo-46-2048.webp 2048w" sizes="(min-width:1001px) 620px, (min-width:561px) 56vw, 100vw" width="1280" height="853" alt="A player in a headset at a main-stage station, viewed from behind, with a dense crowd lit in blue filling the background." loading="lazy" decoding="async"></button><figcaption>The main-stage crowd during a Mundo Dodgeball match.</figcaption></figure></div><div class="mf-pair mf-w even"><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-54-2048.webp" data-cap="The winner receives the champion briefcase." aria-label="Enlarge photo: Two hosts with microphones laugh as a winner in a black hoodie holds a silver briefcase labelled Mundo Champion."><img src="media/fan-fest/mundo-54-1280.webp" srcset="media/fan-fest/mundo-54-640.webp 640w, media/fan-fest/mundo-54-1280.webp 1280w, media/fan-fest/mundo-54-2048.webp 2048w" sizes="(min-width:1001px) 760px, (min-width:561px) 62vw, 100vw" width="1280" height="853" alt="Two hosts with microphones laugh as a winner in a black hoodie holds a silver briefcase labelled Mundo Champion." loading="lazy" decoding="async"></button><figcaption>The winner receives the champion briefcase.</figcaption></figure><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-55-2048.webp" data-cap="Briefcase raised to the crowd." aria-label="Enlarge photo: Seen from behind, the winner raises the silver Mundo Champion briefcase toward stage lights and the crowd."><img src="media/fan-fest/mundo-55-1280.webp" srcset="media/fan-fest/mundo-55-640.webp 640w, media/fan-fest/mundo-55-1280.webp 1280w, media/fan-fest/mundo-55-2048.webp 2048w" sizes="(min-width:1001px) 500px, (min-width:561px) 44vw, 100vw" width="1280" height="853" alt="Seen from behind, the winner raises the silver Mundo Champion briefcase toward stage lights and the crowd." loading="lazy" decoding="async"></button><figcaption>Briefcase raised to the crowd.</figcaption></figure></div></section><section class="cs" id="fan-fest--what-i-did" aria-labelledby="fan-fest--what-i-did-h"><h2 id="fan-fest--what-i-did-h" tabindex="-1">What I did</h2><ul class="list"><li>Managed the games for creators Tyler1 and AloisNL.</li><li>Onboarded other floor staff and handled scheduling.</li><li>Refereed: explained each game, enforced the rules and settled calls.</li><li>Kept fans, players and creators moving through the activation, and supported the giveaways and the Mundo Dodgeball competition.</li></ul><p class="mine"><strong>My part.</strong> On-site execution with the contracted floor team. Coinbase and its partners created the campaign, the set and the stage show.</p><figure class="mf mf-w"><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-33-2048.webp" data-cap="A live session in the set, with players at the stations and the floor team in costume." aria-label="Enlarge photo: High-angle view of the office set mid-session: players at retro monitors in the cubicles while staff in dark suits and lanyards look on."><img src="media/fan-fest/mundo-33-1280.webp" srcset="media/fan-fest/mundo-33-640.webp 640w, media/fan-fest/mundo-33-1280.webp 1280w, media/fan-fest/mundo-33-2048.webp 2048w" sizes="(min-width:1001px) calc(min(100vw,1440px) - 330px), 100vw" width="1280" height="853" alt="High-angle view of the office set mid-session: players at retro monitors in the cubicles while staff in dark suits and lanyards look on." loading="lazy" decoding="async"></button><figcaption>A live session in the set, with players at the stations and the floor team in costume.</figcaption></figure><div class="mf-pair mf-w even"><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-27-2048.webp" data-cap="The floor team, in character for the Corporate Mundo bit." aria-label="Enlarge photo: Five activation staff in dark suits, ties and Worlds 26 lanyards stand in a row inside the office set, deadpan, hands steepled."><img src="media/fan-fest/mundo-27-1280.webp" srcset="media/fan-fest/mundo-27-640.webp 640w, media/fan-fest/mundo-27-1280.webp 1280w, media/fan-fest/mundo-27-2048.webp 2048w" sizes="(min-width:1001px) 640px, (min-width:561px) 56vw, 100vw" width="1280" height="853" alt="Five activation staff in dark suits, ties and Worlds 26 lanyards stand in a row inside the office set, deadpan, hands steepled." loading="lazy" decoding="async"></button><figcaption>The floor team, in character for the Corporate Mundo bit.</figcaption></figure><figure><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-17-2048.webp" data-cap="A player at one of the cubicle stations." aria-label="Enlarge photo: Over-the-shoulder view of a player in a suit jacket at a cubicle station, selecting a champion on a retro-styled monitor."><img src="media/fan-fest/mundo-17-1280.webp" srcset="media/fan-fest/mundo-17-640.webp 640w, media/fan-fest/mundo-17-1280.webp 1280w, media/fan-fest/mundo-17-2048.webp 2048w" sizes="(min-width:1001px) 500px, (min-width:561px) 44vw, 100vw" width="1280" height="853" alt="Over-the-shoulder view of a player in a suit jacket at a cubicle station, selecting a champion on a retro-styled monitor." loading="lazy" decoding="async"></button><figcaption>A player at one of the cubicle stations.</figcaption></figure></div><figure class="mf mf-w"><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-62-2048.webp" data-cap="A creator mid-game in the set, with fans watching from the rail." aria-label="Enlarge photo: A creator in a headset concentrates on a retro monitor inside a cubicle while a crowd of fans with lanyards watches from behind the rail."><img src="media/fan-fest/mundo-62-1280.webp" srcset="media/fan-fest/mundo-62-640.webp 640w, media/fan-fest/mundo-62-1280.webp 1280w, media/fan-fest/mundo-62-2048.webp 2048w" sizes="(min-width:1001px) calc(min(100vw,1440px) - 330px), 100vw" width="1280" height="853" alt="A creator in a headset concentrates on a retro monitor inside a cubicle while a crowd of fans with lanyards watches from behind the rail." loading="lazy" decoding="async"></button><figcaption>A creator mid-game in the set, with fans watching from the rail.</figcaption></figure></section><section class="cs" id="fan-fest--why-it-matters" aria-labelledby="fan-fest--why-it-matters-h"><h2 id="fan-fest--why-it-matters-h" tabindex="-1">Why it matters</h2><p>This was campaign language turned into something fans could actually play. The job came down to judgment in the moment: clear rules, steady energy, and creators, players and fans all following the same game.</p><figure class="mf"><button type="button" class="mf-open" data-mf="media/fan-fest/mundo-68-2048.webp" data-cap="Campaign characters working the room between games." aria-label="Enlarge photo: A performer in blue face paint, sunglasses and a pinstripe suit leans in on a brick-sized phone while a staffer with an HR name badge reads a document at her desk."><img src="media/fan-fest/mundo-68-1280.webp" srcset="media/fan-fest/mundo-68-640.webp 640w, media/fan-fest/mundo-68-1280.webp 1280w, media/fan-fest/mundo-68-2048.webp 2048w" sizes="(min-width:1001px) 900px, 100vw" width="1280" height="853" alt="A performer in blue face paint, sunglasses and a pinstripe suit leans in on a brick-sized phone while a staffer with an HR name badge reads a document at her desk." loading="lazy" decoding="async"></button><figcaption>Campaign characters working the room between games.</figcaption></figure><p class="credit">Photography by Harrison A.L. Ford.</p></section>
    <div class="onward"><a class="next" href="#mlb-campaign"><div class="nthumb ph"><img src="media/covers/mlb-campaign-800.webp" width="800" height="450" alt="" loading="lazy" decoding="async"></div><div><span>Next project</span><strong>MLB × AUSL: Path to Play</strong><em>An integrated campaign proposal to bring Gen Alpha and their parents into baseball and softball, from consumer insights to a :30 spot and a $2.5M media plan.</em></div></a>
     <a class="allw" href="#work">Back to all work</a></div></div>
- </div></article><article class="proj" id="resident-assistant" data-id="resident-assistant" aria-labelledby="resident-assistant-h" hidden><div class="ex" data-mfs>
-<section class="ent" id="ex-door" data-k="door" aria-label="The door">
- <div class="ent-st"><div class="ent-cam" id="cam">
-   <div class="ent-w ent-wl" aria-hidden="true"></div><div class="ent-w ent-wr" aria-hidden="true"></div>
-   <div class="ent-ph" id="entph"><img loading="lazy" src="media/ra/door.webp" width="1560" height="1834" alt="My RA door: teal, covered floor to ceiling in handmade RA Jaz door tags, with Lebanese, French and Philippine flags across the top. More tags run up the wall beside it.">
-    <div class="ent-in" aria-hidden="true"><img loading="lazy" src="media/ra/hall-peek.webp" alt=""><i id="dk"></i></div>
-    <div class="ent-lf" id="leaf" aria-hidden="true"><img loading="lazy" src="media/ra/leaf.webp" alt=""></div>
-    <div id="hot"></div><button type="button" class="ent-h" id="handle" aria-label="Open the door"><span>Open</span></button></div>
-  </div>
-  <div class="ent-tx" id="enttx"><a class="ra-back" href="#work">← All work</a><h1 class="ra-h" id="resident-assistant-h" tabindex="-1">Resident Assistant</h1>
-   <p class="ent-l">I’ve been an RA at Pace University since Fall 2024. Each semester I turned the hallway into a world residents already knew, and used it to teach something they needed.</p>
-   <p class="ent-s">This is my actual door. Turn the handle, pick a tag, or just scroll.</p>
-   <ol class="ent-t" id="tags" aria-label="Go straight to a semester"></ol></div></div>
+ </div></article><article class="proj" id="resident-assistant" data-id="resident-assistant" data-v="c" data-e="b" data-n="b" data-t="a" aria-labelledby="resident-assistant-h" hidden><div class="ex" id="ex">
+<section class="ent" id="ex-door" aria-label="The door" data-mfs>
+ <div class="ent-cam" id="cam">
+  <div class="ent-w ent-wl" aria-hidden="true"></div><div class="ent-w ent-wr" aria-hidden="true"></div>
+  <div class="ent-ph" id="entph"><img class="ent-im" src="media/ra/door.webp" width="1560" height="1834" loading="lazy" alt="My RA door: teal, covered floor to ceiling in handmade RA Jaz door tags, with Lebanese, French and Philippine flags across the top. More tags run up the wall beside it.">
+   <div class="ent-in" id="entin" aria-hidden="true"><img id="entb" alt="" loading="lazy" src="media/ra/a04-s.webp"></div>
+   <div class="ent-lf" id="leaf"><img src="media/ra/leaf.webp" alt="" loading="lazy"></div>
+   <div id="hot"></div><button type="button" class="ent-h" id="handle" aria-label="Open the door"><span>Open</span></button></div>
+ </div>
+ <div class="ent-tx" id="enttx"><a class="ra-back" href="#work">← All work</a><h1 class="ra-h" id="resident-assistant-h" tabindex="-1">Resident Assistant</h1>
+  <p class="ent-l">I’ve been an RA at Pace University since May 2024. Each semester since that fall, I’ve turned the hallway into a world residents already knew and used it to teach something they needed.</p>
+  <div class="ent-r"><p>The hallway is the part people see. I also support residents, respond to crises, mediate conflicts, run residential programs, build community on the floor and handle the administrative work.</p>
+  <p class="ent-aw"><b>Resident Assistant of the Year, 2024–2025</b><br><b>STAR Recognition Award</b></p></div></div>
+ <div class="ent-hw"><svg viewBox="0 0 120 84" aria-hidden="true"><path d="M114 66C88 80 44 74 22 27"/><path d="M8 45C12 38 17 32 21 25 28 29 35 32 43 34"/></svg><p>Yes, this is my actual door.</p><p>A little piece of every semester lives on this door.</p></div>
+ <figure class="pf ent-pr"><button type="button" class="pz" data-mf="media/ra/b28.webp" data-cap="Resident Assistant of the Year and the STAR Recognition Award, 2024–2025."><img src="media/ra/b28.webp" srcset="media/ra/b28-s.webp 820w, media/ra/b28.webp 1152w" sizes="auto, (max-width:760px) 100vw, 50vw" width="1152" height="1536" alt="Me in a dark sequined dress, holding the glass Resident Assistant of the Year award and the STAR Recognition Award certificate." loading="lazy"></button><figcaption>Resident Assistant of the Year and the STAR Recognition Award, 2024–2025.</figcaption></figure>
 </section>
 
-<section class="w w-cor" id="ex-coraline" data-k="coraline"><div class="wrap">
- <header class="cor-h"><p class="when">Fall 2024 · Floor 8, 33 Beekman</p><h2>Coraline</h2><p class="big">A girl moves somewhere new and has to work out which doors are safe to open. That’s also the first week in a residence hall.</p></header>
- <dl class="who"><div><dt>For</dt><dd>My first floor of residents, in my first semester as an RA.</dd></div><div><dt>Purpose</dt><dd>Settling in, setting boundaries and getting through finals.</dd></div><div><dt>The idea</dt><dd>The Other World looks welcoming and has rules you need to know. I used its keys, buttons and circus tents to carry real campus advice.</dd></div><div><dt>Made with</dt><dd>Cut paper, hand lettering and layered cutouts that break out of the frame.</dd></div></dl>
-
- <div class="cor-a"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/a03.webp" data-cap="Welcome Home, the first board of my first semester."><img src="media/ra/a03.webp" srcset="media/ra/a03-s.webp 820w, media/ra/a03.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Welcome Home, a midnight blue board edged in black glitter. The Other Mother holds a cake that says Welcome home." loading="lazy"></button><figcaption>Welcome Home, the first board of my first semester.</figcaption></figure>
-  <div class="tx"><h3>Welcome Home</h3><p>The first thing residents saw: which apps to download, how to get to know a professor, student discounts by QR code and places worth the walk.</p></div></div>
- </div>
- <div class="full"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/a04.webp" data-cap="Boundaries with the Beldam, on the wall."><img src="media/ra/a04.webp" srcset="media/ra/a04-s.webp 820w, media/ra/a04.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="The Boundaries with the Beldam board on a hallway wall. A paper Other Mother with needle hands climbs out of the frame and up the wall beside it." loading="lazy"></button><figcaption>Boundaries with the Beldam, on the wall.</figcaption></figure></div>
- <div class="wrap"><div class="cor-b"><div class="tx"><h3>Boundaries with the Beldam</h3><p>The Other Mother ignores every boundary she’s given, so she wouldn’t stay on the board either. She climbs out of the frame and across the wall.</p><p>Inside it: five types of boundaries, six ways to set them with a key pinned beside each, and three warnings from the Other World.</p></div>
-  <figure class="pf "><button type="button" class="pz" data-mf="media/ra/a05.webp" data-cap="Five Types of Boundaries, Guarding Your Buttons, and Other World Warnings."><img src="media/ra/a05.webp" srcset="media/ra/a05-s.webp 820w, media/ra/a05.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Close view of the board: Five Types of Boundaries, Guarding Your Buttons and Other World Warnings, with paper keys and green seeing stones." loading="lazy"></button><figcaption>Five Types of Boundaries, Guarding Your Buttons, and Other World Warnings.</figcaption></figure></div>
-
- <div class="cor-c"><div class="tx"><h3>Balancing like Bobinsky</h3><p>For finals week, study techniques were folded inside the circus tents and study spaces were behind the red circles. Tap any of them to open it.</p><button type="button" class="ra-key" id="bob-all" aria-pressed="false"><span>Open everything</span></button></div>
-  <figure><div class="rv" id="bob"><img src="media/ra/a07.webp" width="1536" height="1152" alt="Balancing like Bobinsky, closed: two striped tents either side of the stretching acrobat." loading="lazy"></div>
-  <figcaption class="cpt"><p><b>In the tents</b> Active recall, spaced repetition, practice exams, mind mapping, summarizing notes, and breaks.</p><p><b>Behind the circles</b> The library, tutoring, the computer center and individual study spaces.</p><p class="nt">Made from my two photos of the board, closed and open. <button type="button" class="lnk" data-mf="media/ra/a07.webp" data-cap="Closed photo.">Closed photo</button> <button type="button" class="lnk" data-mf="media/ra/a06.webp" data-cap="Open photo.">Open photo</button></p></figcaption></figure></div>
-
- <div class="cor-d"><div class="tx"><h3>Everyone got a button</h3><p>A black button, a ribbon for the name, and a different character from the film for each resident.</p></div>
-  <figure class="pf cor-d1"><button type="button" class="pz" data-mf="media/ra/a01.webp" data-cap="The finished tags."><img src="media/ra/a01.webp" srcset="media/ra/a01-s.webp 820w, media/ra/a01.webp 1152w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1152" height="1536" alt="A pile of finished button door tags on my laptop, each with a different character. " loading="lazy"></button><figcaption>The finished tags.</figcaption></figure><figure class="pf cor-d2"><button type="button" class="pz" data-mf="media/ra/a02.webp" data-cap="Going door to door with the stack."><img src="media/ra/a02.webp" srcset="media/ra/a02-s.webp 820w, media/ra/a02.webp 1152w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1152" height="1536" alt="One button tag on a grey dorm door, with the rest of the stack held beside it." loading="lazy"></button><figcaption>Going door to door with the stack.</figcaption></figure></div>
- </div></section>
-
-<section class="w w-arc" id="ex-arcane" data-k="arcane" data-lit="0"><i class="trim" aria-hidden="true"></i><div class="wrap">
- <header class="arc-h"><p class="when">Spring 2025 · Floor 8, 33 Beekman</p><h2>Arcane</h2></header>
- <figure class="arc-hex"><div class="rv lamp" id="hex"><img src="media/ra/a09.webp" width="1536" height="1152" alt="Hextech Resolutions with the lights off: a purple board of New Year resolutions around a blue hextech crystal." loading="lazy"><img class="ov" src="media/ra/a10_on.webp" width="1536" height="1152" alt="" loading="lazy"></div>
-  <figcaption><button type="button" class="lsw" id="lsw" role="switch" aria-checked="false"><i aria-hidden="true"></i><span>Lights off</span></button><div class="tx"><h3>Hextech Resolutions</h3><p>A January board for people who were already tired. Stop romanticizing the grind. Learn a healthy no. Celebrate little wins.</p><p class="nt">The string lights are real. These are my two photos of the board. <button type="button" class="lnk" data-mf="media/ra/a09.webp" data-cap="Lights off.">Lights off</button> <button type="button" class="lnk" data-mf="media/ra/a10.webp" data-cap="Lights on.">Lights on</button></p></div></figcaption></figure>
- <dl class="who"><div><dt>For</dt><dd>The same floor, coming back from winter break for a second semester together.</dd></div><div><dt>Purpose</dt><dd>Looking after yourself, looking after each other, and Women’s History Month.</dd></div><div><dt>The idea</dt><dd>Arcane is about two cities and the people caught between them. I moved the boards from giving advice to giving something back.</dd></div><div><dt>Made with</dt><dd>String lights, cracked gold foil, a hanging envelope and a pen on a string.</dd></div></dl>
-
- <div class="arc-u"><div class="arc-u1 lamp"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/a14.webp" data-cap="Light Up the Undercity, with the envelope of blank hearts."><img src="media/ra/a14.webp" srcset="media/ra/a14-s.webp 820w, media/ra/a14.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Light Up the Undercity: a purple board framed in blue string lights. Two characters sit back to back among paper hearts with compliments." loading="lazy"></button><figcaption>Light Up the Undercity, with the envelope of blank hearts.</figcaption></figure></div>
-  <div class="tx"><h3>Light Up the Undercity</h3><p>Take a compliment, leave a compliment. The envelope held blank hearts, so anyone walking past could add one.</p><p class="heart" id="heart" aria-live="polite"><span>You belong here</span></p><button type="button" class="ra-key" id="take"><span>Take a compliment</span></button><p class="nt">Every one of these is written on the board.</p></div>
-  <div class="arc-u2"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/a15.webp" data-cap="The left side, close up."><img src="media/ra/a15.webp" srcset="media/ra/a15-s.webp 820w, media/ra/a15.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Left side of the board, with hearts reading You’ve got this, You belong here and You’re doing great." loading="lazy"></button><figcaption>The left side, close up.</figcaption></figure><figure class="pf "><button type="button" class="pz" data-mf="media/ra/a16.webp" data-cap="The right side, close up."><img src="media/ra/a16.webp" srcset="media/ra/a16-s.webp 820w, media/ra/a16.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Right side of the board, with hearts reading You are so loved and I’m very proud of you." loading="lazy"></button><figcaption>The right side, close up.</figcaption></figure></div></div>
-
- <div class="arc-w"><div class="tx"><h3>Women in History</h3><p>Six Arcane characters, each hiding real women with a similar story. Residents matched each title to a silhouette, then lifted it to see who was underneath.</p></div>
-  <figure><div class="rv" id="wom"><img src="media/ra/a12.webp" width="1536" height="1152" alt="Six framed silhouettes on cracked gold foil: Jinx, Vi, Caitlyn, Mel, Sevika and Sky, each with a title banner." loading="lazy"></div><figcaption class="wom-t" aria-live="polite"><p><b id="wom-n">Lift a silhouette</b><span id="wom-d">Choose a character on the board or below.</span></p><div class="wom-b" id="wom-b" role="group" aria-label="Characters"></div></figcaption></figure>
-  <div class="arc-w2"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/a13.webp" data-cap="Before: titles waiting to be matched."><img src="media/ra/a13.webp" srcset="media/ra/a13-s.webp 820w, media/ra/a13.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="The full board before matching: silhouettes on the left, six title banners in a column on the right." loading="lazy"></button><figcaption>Before: titles waiting to be matched.</figcaption></figure><figure class="pf "><button type="button" class="pz" data-mf="media/ra/a11.webp" data-cap="After: every silhouette lifted."><img src="media/ra/a11.webp" srcset="media/ra/a11-s.webp 820w, media/ra/a11.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="The board with every silhouette lifted, showing the women’s names and stories." loading="lazy"></button><figcaption>After: every silhouette lifted.</figcaption></figure></div></div>
- <div class="arc-t"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/a08.webp" data-cap="Arcane door tags, in production."><img src="media/ra/a08.webp" srcset="media/ra/a08-s.webp 820w, media/ra/a08.webp 1152w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1152" height="1536" alt="A stack of arched Arcane portrait tags with blank nameplates beside my glowing keyboard." loading="lazy"></button><figcaption>Arcane door tags, in production.</figcaption></figure><div class="tx"><h3>Portraits for the hallway</h3><p>Door tags arched like picture frames, each on its own layered card with a nameplate at the base. Cut at my desk, a stack at a time.</p></div></div>
- </div></section>
-
-<section class="w w-sq" id="ex-squid" data-k="squid"><i class="trim" aria-hidden="true"></i><div class="wrap">
- <header class="sq-h"><div><div class="inv" id="inv"><button type="button" aria-label="Turn over the invitation" aria-expanded="false"><span class="inv-f" aria-hidden="true"><svg viewBox="0 0 220 60"><circle cx="34" cy="30" r="22"/><path d="M110 8l26 44H84z"/><path d="M164 8h44v44h-44z"/></svg></span></button><div class="inv-b"><p class="when">Fall 2025 · Floors 9 and 10</p><h2>Squid Game</h2><p>In the show, players vote X or O on whether the game goes on. I put that vote on every door.</p></div></div><p class="nt inv-n">This card is digital. The paper ones are on the board below.</p></div>
-  <dl class="who"><div><dt>For</dt><dd>My first semester with two floors, each resident turned into a player who looked like them.</dd></div><div><dt>Purpose</dt><dd>Give people something to do at their own door, then use that attention for a serious subject.</dd></div><div><dt>The idea</dt><dd>Everyone already knew the invitation, the vote and the traffic light. I kept the visuals and changed what they were for.</dd></div><div><dt>Made with</dt><dd>Layered card for hair, skin, glasses and tracksuits. The voting cards are magnetic.</dd></div></dl></header>
- <div class="sq-d"><figure><div class="rv" id="vt"><img src="media/ra/b04.webp" width="1152" height="1536" alt="Three paper players in green tracksuits on a dorm door, each holding up a magnetic X or O card." loading="lazy"></div><figcaption class="cpt"><p><b>Tap a card to change a vote.</b> This is a digital version. The real cards were magnetic, so residents could change theirs too.</p></figcaption></figure>
-  <div class="sq-p"><div class="tx"><h3>Players, one at a time</h3><p>Player numbers matched room numbers. Hairstyles, skin tones, glasses and background colors were cut for each person, so the hallway looked like the people living in it.</p></div><figure class="pf sq-p1"><button type="button" class="pz" data-mf="media/ra/b02.webp" data-cap="In production."><img src="media/ra/b02.webp" srcset="media/ra/b02-s.webp 820w, media/ra/b02.webp 1152w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1152" height="1536" alt="A table covered in half-finished paper players, stacks of X and O cards, magnets and colored card." loading="lazy"></button><figcaption>In production.</figcaption></figure><figure class="pf sq-p2"><button type="button" class="pz" data-mf="media/ra/b01.webp" data-cap="One player still waiting for a face."><img src="media/ra/b01.webp" srcset="media/ra/b01-s.webp 820w, media/ra/b01.webp 1152w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1152" height="1536" alt="Close view of two paper players, one still without a face, with voting cards around them." loading="lazy"></button><figcaption>One player still waiting for a face.</figcaption></figure></div></div>
- <div class="sq-i"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b03.webp" data-cap="You’ve Been Invited to the Game, the semester’s opening board."><img src="media/ra/b03.webp" srcset="media/ra/b03-s.webp 820w, media/ra/b03.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1166" alt="You’ve Been Invited to the Game: seven brown invitation cards with circle, triangle and square, beside a man in a suit holding one." loading="lazy"></button><figcaption>You’ve Been Invited to the Game, the semester’s opening board.</figcaption></figure><div class="tx"><h3>You’ve Been Invited to the Game</h3><p>The opening board. Seven brown cards copy the one players are handed in the show, so the semester started with an invitation instead of a rule sheet.</p></div></div>
- </div>
- <div class="dv"><div class="wrap"><header><h3>Red Light, Green Light:<br>Signs of Domestic Violence</h3><p>The doll gets people to stop. After that, the board is plain. Three colors sort a hard subject into what healthy looks like, what abuse looks like, and who can help.</p></header>
-  <div class="dv-m"><div class="rv" id="dv"><img src="media/ra/b06.webp" width="1536" height="1152" alt="Red Light, Green Light: Signs of Domestic Violence. Red, yellow and green circles around a paper doll, with a traffic light on the right." loading="lazy"><svg viewBox="0 0 1536 1152" preserveAspectRatio="none" aria-hidden="true"></svg></div></div>
-  <div class="dv-l" id="dvl"><div data-l="g"><h4><button type="button" aria-pressed="false">Healthy</button></h4><p>Trust, respect, consent, honesty, safety, support.</p></div><div data-l="r"><h4><button type="button" aria-pressed="false">Abuse</button></h4><p>Emotional or psychological, physical, sexual, financial and digital abuse, and threats.</p></div><div data-l="y"><h4><button type="button" aria-pressed="false">Who can help</button></h4><p>The Domestic Violence Hotline, the NYC Human Resources Administration, DomesticShelters.org, the Office on Women’s Health and the National Coalition Against Domestic Violence.</p></div></div>
-  <div class="dv-n"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b05.webp" data-cap="Laid out flat before it went up."><img src="media/ra/b05.webp" srcset="media/ra/b05-s.webp 820w, media/ra/b05.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="The same board laid flat during production, with the circles in a different arrangement." loading="lazy"></button><figcaption>Laid out flat before it went up.</figcaption></figure><div><p>The show only has red and green. I added yellow so that support sits right beside the warning signs, and used the traffic light itself as the key.</p><p>If you need it: in the US, the National Domestic Violence Hotline is <a href="tel:18007997233">800-799-7233</a>, at any hour.</p></div></div></div></div>
+<section class="ro" id="ex-rooms" data-s="coraline" aria-labelledby="ex-rooms-h">
+ <div class="sel" id="sel"><div class="wrap sel-in"><h2 id="ex-rooms-h">Five Semesters, Five Worlds</h2><div class="sel-t" id="tabs" role="tablist" aria-labelledby="ex-rooms-h"></div></div></div>
+ <div class="wrld" id="room" role="tabpanel" tabindex="-1"><i class="trim" aria-hidden="true"></i><div class="wrap rg" id="rg">
+  <header class="rh" id="rh"></header>
+  <div class="canvas" id="canvas"><figure class="stg" id="st"><div class="rv" id="rv"></div><figcaption class="st-c"><span id="st-cap"></span><span id="st-n"></span><button type="button" class="lnk" id="st-big">Enlarge</button></figcaption></figure>
+   <ol class="hang" id="ph" aria-label="Photographs from this semester"></ol></div>
+  <div class="pt" id="pt"></div>
+  <div class="mfl" id="mfl" data-mfs hidden></div>
+ </div></div>
 </section>
 
-<section class="w w-val" id="ex-valorant" data-k="valorant"><i class="trim" aria-hidden="true"></i><div class="wrap">
- <header class="val-h"><div><p class="when">Spring 2026 · Floors 9 and 10</p><h2>VALORANT</h2><p class="big">A team shooter with a ranked ladder and a map you have to plan around. I borrowed the ladder for kindness and the map for finals.</p>
-  <dl class="who"><div><dt>For</dt><dd>The same two floors, now playing against each other.</dd></div><div><dt>Purpose</dt><dd>Reward small good habits, then help people face finals with a plan.</dd></div><div><dt>The idea</dt><dd>Use the game’s rules as well as its look. Teams climb together, and every problem has more than one counter.</dd></div><div><dt>Made with</dt><dd>Handwritten hearts, a printed tactical map and pockets of ability cards.</dd></div></dl></div>
-  <figure class="pf "><button type="button" class="pz" data-mf="media/ra/b12.webp" data-cap="Agent door tags, one agent per resident."><img src="media/ra/b12.webp" srcset="media/ra/b12-s.webp 820w, media/ra/b12.webp 1152w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1152" height="1536" alt="Three VALORANT agent portraits on a dorm door, each cut to its outline with a nameplate below." loading="lazy"></button><figcaption>Agent door tags, one agent per resident.</figcaption></figure></header>
- <div class="rk" id="rk"><div class="rk-s"><div class="rk-p rv"><img src="media/ra/b07.webp" width="1536" height="1152" alt="Climb the Ranks: nine rows of paper hearts with handwritten acts of kindness and self-care, one row per rank. The single heart at the top is blank." loading="lazy"><i id="rk-c" aria-hidden="true"></i></div>
-  <div class="rk-t"><h3>Climb the Ranks</h3><p>One act of kindness or self-care per heart, one finished row per rank, and a prize for the first floor to reach Radiant.</p><p class="rk-r"><strong id="rk-n">Iron</strong><span id="rk-q"></span></p><label class="sr" for="rk-i">Rank shown</label><input type="range" id="rk-i" min="0" max="8" value="0" step="1"><p class="nt">Digital version. On the real board, residents wrote these on paper hearts. <button type="button" class="lnk" data-mf="media/ra/b07.webp" data-cap="Full photo.">Full photo</button></p></div></div></div>
- <div class="atk"><header><h3>Final Exam Attack Plan</h3><p>Enemies on the map are exam problems. Residents picked an ability card, each one a study strategy, and placed it on the problem they had. Plan your own below.</p></header>
-  <div class="ap" id="ap"><div class="ap-m rv"><img src="media/ra/b10.webp" width="1536" height="1152" alt="The Final Exam Attack Plan board: a dark tactical map with five exam problems marked by warning icons, and six pockets of ability cards." loading="lazy"><div id="ap-t"></div></div>
-   <div class="ap-hud"><p id="ap-q" aria-live="polite">Pick an ability, then place it on a warning sign.</p><div class="ap-a" id="ap-a" role="group" aria-label="Abilities"></div><button type="button" class="lnk" id="ap-r">Clear the map</button><p class="nt">Digital version. The real map used paper cards.</p></div></div>
-  <div class="atk-r"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b11.webp" data-cap="One way through."><img src="media/ra/b11.webp" srcset="media/ra/b11-s.webp 820w, media/ra/b11.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="The board with ability cards placed on every problem." loading="lazy"></button><figcaption>One way through.</figcaption></figure><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b09.webp" data-cap="Another."><img src="media/ra/b09.webp" srcset="media/ra/b09-s.webp 820w, media/ra/b09.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="The board with a different set of ability cards placed." loading="lazy"></button><figcaption>Another.</figcaption></figure><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b08.webp" data-cap="The map, still blank."><img src="media/ra/b08.webp" srcset="media/ra/b08-s.webp 820w, media/ra/b08.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="The board from a different angle, before any cards were placed." loading="lazy"></button><figcaption>The map, still blank.</figcaption></figure></div></div>
- </div></section>
+<section class="tb" id="ex-table" aria-labelledby="tb-h"><div class="wrap tg">
+ <header class="tb-h"><h2 id="tb-h">Two Bowls, One Bigger Purpose</h2><p class="big">One bowl of candy, one of contraceptives, on the same small table. I started it in my first year with surplus meal plan money and it’s still going. Nobody has to ask for anything.</p></header>
+ <figure class="tb-p"><div class="rv" id="tbp"></div><div class="tb-hot" id="tbhot"></div></figure>
+ <div class="tb-s" id="tbs" role="group" aria-label="Versions of the table"></div>
+ <div class="tb-r"><p class="tb-n" id="tbn" aria-live="polite"></p>
+  <figure class="tb-d" id="tbd" aria-live="polite"></figure>
+  <ul class="tb-l" id="tbl"></ul></div>
+ <p class="tb-w">The candy gets people to stop. The notes are there so everyone can use the table safely and without embarrassment.</p>
+ <div class="mfl" id="tbmfl" data-mfs hidden></div>
+</div></section>
 
-<section class="w w-mc" id="ex-minecraft" data-k="minecraft"><i class="trim" aria-hidden="true"></i>
- <div class="wrap mc-h"><h2>Minecraft</h2><div><p class="when">Fall 2026 · First-year hall, 182 Broadway</p><p class="big">Minecraft gives new players almost no instructions and lets them earn their way in. That’s a fair description of starting college in New York.</p></div></div>
- <div class="full"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b14.webp" data-cap="The hallway: the achievement board, with the resource table underneath."><img src="media/ra/b14.webp" srcset="media/ra/b14-s.webp 820w, media/ra/b14.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="The Achievement Made board on a hallway wall, with the two-bowl resource table standing underneath it." loading="lazy"></button><figcaption>The hallway: the achievement board, with the resource table underneath.</figcaption></figure></div>
- <div class="wrap"><dl class="who"><div><dt>For</dt><dd>First-year students. It was my first semester in a first-year hall.</dd></div><div><dt>Purpose</dt><dd>Onboarding, independence and looking after yourself away from home.</dd></div><div><dt>The idea</dt><dd>One wall, updated through the semester like a game: first unlock the basics, then craft what you need, then enchant what you have.</dd></div><div><dt>Made with</dt><dd>Printed pixel art, folded banners, and a hotbar and health bar that stayed up under every version.</dd></div></dl>
- <div class="mc-a"><div class="tx"><p class="step">First build</p><h3>Achievement Made!<br>Pace University!</h3><p>Six things a new student has to figure out, treated as achievements to unlock. Pick one on the board.</p><p class="nt">The pop-ups are digital. The board was paper.</p></div>
-  <figure><div class="rv" id="ach"><img src="media/ra/b13.webp" width="1536" height="1152" alt="Achievement Made! Pace University! A green board laid out like a Minecraft screen, with six achievement banners, hearts, hunger icons and an inventory bar." loading="lazy"><p class="toast" id="toast" aria-live="polite"></p></div><figcaption><ul class="ach-l" id="achl"></ul></figcaption></figure></div>
- <div class="mc-b"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b19.webp" data-cap="Craft Your Mental Health Toolkit. The Achievement Made banner moved to the corner."><img src="media/ra/b19.webp" srcset="media/ra/b19-s.webp 820w, media/ra/b19.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Craft Your Mental Health Toolkit: a crafting grid where care, fuel, rest, talk and check-in combine into a heart labeled You." loading="lazy"></button><figcaption>Craft Your Mental Health Toolkit. The Achievement Made banner moved to the corner.</figcaption></figure>
-  <div class="tx"><p class="step">Second build</p><h3>Craft Your Mental Health Toolkit</h3><p>Five ingredients make “You!” The inventory below them holds the Pace Counseling Center and the 988 Suicide &amp; Crisis Lifeline.</p>
-   <div class="cr" id="cr"><div class="cr-g" id="cr-g"></div><span class="cr-ar" aria-hidden="true"></span><div class="cr-o" id="cr-o"></div><p class="cr-m" id="cr-m" aria-live="polite">Add all five ingredients.</p><div class="cr-i" id="cr-i" role="group" aria-label="Ingredients"></div></div><p class="nt">This grid is digital. The board was paper.</p></div></div>
- <div class="mc-c"><div class="tx"><p class="step">Third build</p><h3>Enchant Your Semester</h3><p>In the game, enchantments make the tools you already have work better.</p><ul class="enc" id="enc"></ul><p class="nt">The glow is digital. The board was paper.</p></div>
-  <figure><div class="rv" id="encp"><img src="media/ra/b20.webp" width="1536" height="1152" alt="Enchant Your Semester: a paper enchanting table with five enchanted books around it." loading="lazy"></div></figure></div>
- <div class="mc-d"><div class="tx"><h3>A skin for everyone</h3><p>Each resident got a Minecraft avatar with their own outfit, a colored border and a wooden sign. Then I made a set for the RAs and professional staff I work with.</p></div><figure class="pf mc-d1"><button type="button" class="pz" data-mf="media/ra/b17.webp" data-cap="Resident doors."><img src="media/ra/b17.webp" srcset="media/ra/b17-s.webp 820w, media/ra/b17.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Four Minecraft avatars with wooden signs on a teal door." loading="lazy"></button><figcaption>Resident doors.</figcaption></figure><figure class="pf mc-d2"><button type="button" class="pz" data-mf="media/ra/b16.webp" data-cap="Each border color is different."><img src="media/ra/b16.webp" srcset="media/ra/b16-s.webp 820w, media/ra/b16.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Three Minecraft avatars with wooden signs on a teal door." loading="lazy"></button><figcaption>Each border color is different.</figcaption></figure><figure class="pf mc-d3"><button type="button" class="pz" data-mf="media/ra/b18.webp" data-cap="The Residential Life staff set."><img src="media/ra/b18.webp" srcset="media/ra/b18-s.webp 820w, media/ra/b18.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Nineteen Minecraft avatars with wooden signs laid out on a table." loading="lazy"></button><figcaption>The Residential Life staff set.</figcaption></figure></div>
- </div></section>
+<section class="jb" id="ex-job"><div class="wrap"><section class="ra-job"><div><h2>The rest of the job</h2><p>The boards are what people see. Most of the work is being the person residents can go to. Before this I was the first Residential Representative at 15 Beekman.</p></div><ul><li><strong>Crisis response.</strong> Responding when something goes wrong on the floor and getting residents to the right help.</li><li><strong>Conflict mediation.</strong> Helping residents work through disagreements.</li><li><strong>Student support.</strong> Checking in, listening and pointing people to campus resources.</li><li><strong>Community development.</strong> Turning a floor of strangers into neighbors.</li><li><strong>Administrative work.</strong> The paperwork and follow-through behind all of it.</li></ul></section></div></section>
 
-<section class="w w-tb" id="ex-table" data-k="table"><div class="wrap">
- <header class="tb-h"><h2>Two Bowls, One Bigger Purpose</h2><p class="big">One bowl of candy, one of contraceptives, on the same small table. I started it in my first year with surplus meal plan money and it’s still going. Nobody has to ask for anything.</p></header>
- <div class="sea" id="sea"><div class="sea-s"><div class="sea-p rv" id="tlp"></div><ol class="sea-r" id="tlr"></ol></div></div>
- <div class="tb-s"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b22.webp" data-cap="Chocolate"><img src="media/ra/b22.webp" srcset="media/ra/b22-s.webp 820w, media/ra/b22.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Chocolate version of the table." loading="lazy"></button><figcaption>Chocolate</figcaption></figure><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b23.webp" data-cap="Winter"><img src="media/ra/b23.webp" srcset="media/ra/b23-s.webp 820w, media/ra/b23.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Winter version of the table, with candy canes and cough drops." loading="lazy"></button><figcaption>Winter</figcaption></figure><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b25.webp" data-cap="Valentine’s Day"><img src="media/ra/b25.webp" srcset="media/ra/b25-s.webp 820w, media/ra/b25.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Valentine’s Day version of the table, in pink." loading="lazy"></button><figcaption>Valentine’s Day</figcaption></figure><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b15.webp" data-cap="Fall 2026"><img src="media/ra/b15.webp" srcset="media/ra/b15-s.webp 820w, media/ra/b15.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Fall 2026 version of the table, with lollipops." loading="lazy"></button><figcaption>Fall 2026</figcaption></figure></div>
- <div class="tb-d"><div class="tx"><h3>The small print is the point</h3><p>The candy gets people to stop. The notes are there so everyone can use the table safely and without embarrassment.</p></div>
-  <figure class="d1"><img src="media/ra/d_allergen.webp" width="500" height="380" alt="Three yellow notes listing allergens, each with the real wrapper taped on." loading="lazy"><figcaption><b>Allergens, by candy.</b> Written out by hand with the real wrapper taped beside each list.</figcaption></figure>
-  <figure class="d2"><img src="media/ra/d_facility.webp" width="360" height="280" alt="Note reading: Manufactured in a facility with milk, eggs, tree nuts, peanuts, wheat, soy." loading="lazy"><figcaption><b>Cross-contamination.</b> What it was made near, as well as what’s in it.</figcaption></figure>
-  <figure class="d3"><img src="media/ra/d_instr.webp" width="700" height="290" alt="An instruction sheet for internal condoms standing up behind the bowl." loading="lazy"><figcaption><b>Instructions, left in view.</b> The less familiar option comes with its own how-to standing behind it.</figcaption></figure>
-  <figure class="d4"><img src="media/ra/d_opts.webp" width="350" height="330" alt="Three different condoms laid out on the table." loading="lazy"><figcaption><b>Different options, out on the table.</b> Provided with support from Pace’s Office of Sexual and Interpersonal Wellness and LGBTQIA+ Center.</figcaption></figure>
-  <figure class="d5"><img src="media/ra/d_cough.webp" width="880" height="440" alt="A bag of Halls with a note reading cough drops." loading="lazy"><figcaption><b>What the season calls for.</b> In winter, that meant cough drops.</figcaption></figure>
-  <figure class="d6"><img src="media/ra/d_take.webp" width="250" height="200" alt="Note: Take as many as you want, just don’t empty me out please! RA Jaz." loading="lazy"><figcaption><b>Permission in writing.</b> Take as many as you want.</figcaption></figure></div>
- <section class="ra-job"><div><h2>The rest of the job</h2><p>The boards are what people see. Most of the work is being the person residents can go to. Before this I was the first Residential Representative at 15 Beekman.</p></div><ul><li><strong>Crisis response.</strong> Responding when something goes wrong on the floor and getting residents to the right help.</li><li><strong>Conflict mediation.</strong> Helping residents work through disagreements.</li><li><strong>Student support.</strong> Checking in, listening and pointing people to campus resources.</li><li><strong>Community development.</strong> Turning a floor of strangers into neighbors.</li><li><strong>Administrative work.</strong> The paperwork and follow-through behind all of it.</li></ul></section>
- </div></section>
-
-<section class="w w-rec" id="ex-thanks" data-k="thanks"><div class="wrap">
- <div class="rec-a"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b28.webp" data-cap="Rookie of the Year and the STAR Recognition Award, 2024–2025."><img src="media/ra/b28.webp" srcset="media/ra/b28-s.webp 820w, media/ra/b28.webp 1152w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1152" height="1536" alt="Me in a dark sequined dress, holding the glass Rookie of the Year award and the STAR Recognition Award certificate." loading="lazy"></button><figcaption>Rookie of the Year and the STAR Recognition Award, 2024–2025.</figcaption></figure>
-  <div><h2>At the end of the first year</h2><p>Pace NYC Residential Life named me <strong>Rookie of the Year, 2024–2025</strong>, and gave me the <strong>STAR Recognition Award</strong>.</p><p>Being an RA was something I wanted from the moment I applied to Pace. The awards were for one year on one floor, and what I remember is the people on it.</p><figure class="pf rec-1"><button type="button" class="pz" data-mf="media/ra/b27.webp" data-cap="With the Rookie of the Year award."><img src="media/ra/b27.webp" srcset="media/ra/b27-s.webp 820w, media/ra/b27.webp 1536w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1536" height="1152" alt="Me smiling and holding the glass award in front of a glittering backdrop." loading="lazy"></button><figcaption>With the Rookie of the Year award.</figcaption></figure><figure class="pf rec-2"><button type="button" class="pz" data-mf="media/ra/b26.webp" data-cap="Rookie of the Year, 2024–2025."><img src="media/ra/b26.webp" srcset="media/ra/b26-s.webp 820w, media/ra/b26.webp 1152w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1152" height="1536" alt="The glass award in my hand: Pace University Residential Life, Jazelle Dayeck, Rookie of the Year, 2024–2025." loading="lazy"></button><figcaption>Rookie of the Year, 2024–2025.</figcaption></figure></div></div></div>
- <div class="wb"><div class="wb-t"><h2>“We love Jaz!!!”</h2><p>Residents left this on my whiteboard. I wrote back underneath.</p><blockquote>“The greatest honor wasn’t the award. It was serving as an RA.”<footer>From <a href="https://www.linkedin.com/posts/jazelledayeck_paceuniversity-residentassistant-ra-activity-7329970986802442240-zMxP" target="_blank" rel="noopener">my LinkedIn post, 2025</a></footer></blockquote></div>
-  <figure class="pf "><button type="button" class="pz" data-mf="media/ra/b24.webp" data-cap="From residents, and my reply: “I love you all more!”"><img src="media/ra/b24.webp" srcset="media/ra/b24-s.webp 820w, media/ra/b24.webp 1152w" sizes="auto, (max-width:760px) 100vw, 66vw" width="1152" height="1536" alt="A whiteboard on a yellow wall. Residents wrote Best RA! We love Jaz!!! with three hearts. My reply underneath: I love you all more." loading="lazy"></button><figcaption>From residents, and my reply: “I love you all more!”</figcaption></figure></div>
+<section class="w w-rec" id="ex-thanks" data-mfs><div class="wrap">
+ <div class="rec-a"><figure class="pf "><button type="button" class="pz" data-mf="media/ra/b28.webp" data-cap="Resident Assistant of the Year and the STAR Recognition Award, 2024–2025."><img src="media/ra/b28.webp" srcset="media/ra/b28-s.webp 820w, media/ra/b28.webp 1152w" sizes="auto, (max-width:760px) 100vw, 50vw" width="1152" height="1536" alt="Me in a dark sequined dress, holding the glass Resident Assistant of the Year award and the STAR Recognition Award certificate." loading="lazy"></button><figcaption>Resident Assistant of the Year and the STAR Recognition Award, 2024–2025.</figcaption></figure>
+  <div><h2>At the end of the first year</h2><p>Pace NYC Residential Life named me <strong>Resident Assistant of the Year, 2024–2025</strong>, and gave me the <strong>STAR Recognition Award</strong>.</p><p>Being an RA was something I wanted from the moment I applied to Pace. The awards were for one year on one floor, and what I remember is the people on it.</p><figure class="pf rec-1"><button type="button" class="pz" data-mf="media/ra/b27.webp" data-cap="With the Resident Assistant of the Year award."><img src="media/ra/b27.webp" srcset="media/ra/b27-s.webp 820w, media/ra/b27.webp 1536w" sizes="auto, (max-width:760px) 100vw, 50vw" width="1536" height="1152" alt="Me smiling and holding the glass award in front of a glittering backdrop." loading="lazy"></button><figcaption>With the Resident Assistant of the Year award.</figcaption></figure><figure class="pf rec-2"><button type="button" class="pz" data-mf="media/ra/b26.webp" data-cap="Resident Assistant of the Year, 2024–2025."><img src="media/ra/b26.webp" srcset="media/ra/b26-s.webp 820w, media/ra/b26.webp 1152w" sizes="auto, (max-width:760px) 100vw, 50vw" width="1152" height="1536" alt="The glass award in my hand: Pace University Residential Life, Jazelle Dayeck, Resident Assistant of the Year, 2024–2025." loading="lazy"></button><figcaption>Resident Assistant of the Year, 2024–2025.</figcaption></figure></div></div></div>
+ <div class="wb"><div class="wb-t"><h2>“We love Jaz!!!”</h2><p>Residents left this on my whiteboard. I wrote back underneath: “I love you all more!”</p><blockquote>“The greatest honor wasn’t the award. It was serving as an RA.”<footer>From <a href="https://www.linkedin.com/posts/jazelledayeck_paceuniversity-residentassistant-ra-activity-7329970986802442240-zMxP" target="_blank" rel="noopener">my LinkedIn post, 2025</a></footer></blockquote></div>
+  <figure class="pf "><button type="button" class="pz" data-mf="media/ra/b24.webp" data-cap="From residents, and my reply: “I love you all more!”"><img src="media/ra/b24.webp" srcset="media/ra/b24-s.webp 820w, media/ra/b24.webp 1152w" sizes="auto, (max-width:760px) 100vw, 50vw" width="1152" height="1536" alt="A whiteboard on a yellow wall. Residents wrote Best RA! We love Jaz!!! with three hearts. My reply underneath: I love you all more." loading="lazy"></button><figcaption>From residents, and my reply: “I love you all more!”</figcaption></figure></div>
 </section>
 <div class="ex-end"><div class="wrap"><p class="ra-cr">Fan-made for residents. Coraline, Arcane, Squid Game, VALORANT and Minecraft characters, logos and game art belong to their owners, who weren’t involved. The concepts, copy, layouts, cut-paper work and construction are mine. Names and room numbers are painted out.</p><a class="ra-back ra-end" href="#work">← All work</a></div></div>
-<nav class="keys" id="keys" aria-label="Sections"></nav>
 </div>
 </article><article class="proj" id="mlb-campaign" data-id="mlb-campaign" aria-labelledby="mlb-campaign-h" hidden>
  <div class="ph wrap"><a class="back" href="#work"><span aria-hidden="true">←</span> All work</a>
@@ -2923,104 +2857,215 @@ boo.addEventListener('click',scream);ch.addEventListener('click',scream);
 <script>
 // Resident Assistant: Behind the Door
 (()=>{const art=document.getElementById('resident-assistant');if(!art)return;
+const PH={ // photo: [w,h,alt,caption]
+a03:[1536,1152,'Welcome Home, a midnight blue board edged in black glitter. The Other Mother holds a cake that says Welcome home.','Welcome Home, the first board of my first semester.'],
+a04:[1536,1152,'The Boundaries with the Beldam board on a hallway wall. A paper Other Mother with needle hands climbs out of the frame and up the wall beside it.','Boundaries with the Beldam, on the wall.'],
+a05:[1536,1152,'Close view of the board: Five Types of Boundaries, Guarding Your Buttons and Other World Warnings, with paper keys and green seeing stones.','Five Types of Boundaries, Guarding Your Buttons, and Other World Warnings.'],
+a07:[1536,1152,'Balancing like Bobinsky, closed: two striped tents either side of the stretching acrobat.','Closed, the way residents found it.'],
+a06:[1536,1084,'Balancing like Bobinsky with the tents and red circles open, showing study techniques and study spaces.','Open, with everything showing.'],
+a01:[1152,1536,'A pile of finished button door tags on my laptop, each with a different character.','The finished tags.'],
+a02:[1152,1536,'One button tag on a grey dorm door, with the rest of the stack held beside it.','Going door to door with the stack.'],
+a09:[1536,1152,'Hextech Resolutions with the lights off: a purple board of New Year resolutions around a blue hextech crystal.','Hextech Resolutions, lights off.'],
+a10:[1536,1152,'Hextech Resolutions with blue string lights glowing around the crystal.','Hextech Resolutions, lights on.'],
+a14:[1536,1152,'Light Up the Undercity: a purple board framed in blue string lights. Two characters sit back to back among paper hearts with compliments.','Light Up the Undercity, with the envelope of blank hearts.'],
+a15:[1536,1152,'Left side of the board, with hearts reading You’ve got this, You belong here and You’re doing great.','The left side, close up.'],
+a16:[1536,1152,'Right side of the board, with hearts reading You are so loved and I’m very proud of you.','The right side, close up.'],
+a12:[1536,1152,'Six framed silhouettes on cracked gold foil: Jinx, Vi, Caitlyn, Mel, Sevika and Sky, each with a title banner.','Every title matched to a silhouette.'],
+a13:[1536,1152,'The full board before matching: silhouettes on the left, six title banners in a column on the right.','Before: titles waiting to be matched.'],
+a11:[1536,1152,'The board with every silhouette lifted, showing the women’s names and stories.','After: every silhouette lifted.'],
+a08:[1152,1536,'A stack of arched Arcane portrait tags with blank nameplates beside my glowing keyboard.','Arcane door tags, in production.'],
+b03:[1536,1166,'You’ve Been Invited to the Game: seven brown invitation cards with circle, triangle and square, beside a man in a suit holding one.','You’ve Been Invited to the Game, the semester’s opening board.'],
+b04:[1152,1536,'Three paper players in green tracksuits on a dorm door, each holding up a magnetic X or O card.','Three players on one door.'],
+b02:[1152,1536,'A table covered in half-finished paper players, stacks of X and O cards, magnets and colored card.','In production.'],
+b01:[1152,1536,'Close view of two paper players, one still without a face, with voting cards around them.','One player still waiting for a face.'],
+b06:[1536,1152,'Red Light, Green Light: Signs of Domestic Violence. Red, yellow and green circles around a paper doll, with a traffic light on the right.','Red Light, Green Light, on the wall.'],
+b05:[1536,1152,'The same board laid flat during production, with the circles in a different arrangement.','Laid out flat before it went up.'],
+b07:[1536,1152,'Climb the Ranks: nine rows of paper hearts with handwritten acts of kindness and self-care, one row per rank. The single heart at the top is blank.','Climb the Ranks, filled in by residents.'],
+b10:[1536,1152,'The Final Exam Attack Plan board: a dark tactical map with five exam problems marked by warning icons, and six pockets of ability cards.','Final Exam Attack Plan, ready to play.'],
+b11:[1536,1152,'The board with ability cards placed on every problem.','One way through.'],
+b09:[1536,1152,'The board with a different set of ability cards placed.','Another way through.'],
+b08:[1536,1152,'The board from a different angle, before any cards were placed.','The map, still blank.'],
+b12:[1152,1536,'Three VALORANT agent portraits on a dorm door, each cut to its outline with a nameplate below.','Agent door tags, one agent per resident.'],
+b13:[1536,1152,'Achievement Made! Pace University! A green board laid out like a Minecraft screen, with six achievement banners, hearts, hunger icons and an inventory bar.','First build: Achievement Made! Pace University!'],
+b14:[1536,1152,'The Achievement Made board on a hallway wall, with the two-bowl resource table standing underneath it.','The hallway: the achievement board, with the resource table underneath.'],
+b19:[1536,1152,'Craft Your Mental Health Toolkit: a crafting grid where care, fuel, rest, talk and check-in combine into a heart labeled You.','Second build: Craft Your Mental Health Toolkit.'],
+b20:[1536,1152,'Enchant Your Semester: a paper enchanting table with five enchanted books around it.','Third build: Enchant Your Semester.'],
+b17:[1536,1152,'Four Minecraft avatars with wooden signs on a teal door.','Resident doors.'],
+b16:[1536,1152,'Three Minecraft avatars with wooden signs on a teal door.','Each border color is different.'],
+b18:[1536,1152,'Nineteen Minecraft avatars with wooden signs laid out on a table.','The Residential Life staff set.']};
+// open: true shows its controls straight away; otherwise the visitor chooses to
+const SEM={
+coraline:{n:'Coraline',d:'Fall 2024',w:'Fall 2024 · Floor 8, 33 Beekman',tag:[1005,551,115,115],lead:'a04',
+ i:'A girl moves somewhere new and has to work out which doors are safe to open. That’s also the first week in a residence hall.',
+ c:'This was my first floor of residents, in my first semester as an RA. They were settling in, setting boundaries and getting through finals. The Other World looks welcoming and has rules you need to know, so I used its keys, buttons and circus tents to carry real campus advice. It’s all cut paper, hand lettering and layered cutouts that break out of the frame.',
+ p:[{t:'Welcome Home',ph:['a03'],h:'The first thing residents saw.',x:'Which apps to download, how to get to know a professor, student discounts by QR code and places worth the walk.'},
+ {t:'Boundaries with the Beldam',ph:['a04','a05'],h:'The Other Mother ignores every boundary she’s given, so she wouldn’t stay on the board either.',x:'She climbs out of the frame and across the wall. Inside it: five types of boundaries, six ways to set them with a key pinned beside each, and three warnings from the Other World.'},
+ {t:'Balancing like Bobinsky',ph:['a07','a06'],h:'For finals week, study techniques were folded inside the circus tents and study spaces were behind the red circles.',x:'<b>In the tents</b> Active recall, spaced repetition, practice exams, mind mapping, summarizing notes, and breaks.</p><p><b>Behind the circles</b> The library, tutoring, the computer center and individual study spaces.',go:'bob',on:'a07',k:'Open the tents'},
+ {t:'Everyone got a button',ph:['a01','a02'],h:'A black button, a ribbon for the name, and a different character from the film for each resident.'}]},
+arcane:{n:'Arcane',d:'Spring 2025',w:'Spring 2025 · Floor 8, 33 Beekman',tag:[826,622,74,116],lead:'a09',
+ i:'Arcane is about two cities and the people caught between them. I moved the boards from giving advice to giving something back.',
+ c:'The same floor was coming back from winter break for a second semester together. The boards were about looking after yourself, looking after each other, and Women’s History Month. I made them with string lights, cracked gold foil, a hanging envelope and a pen on a string.',
+ p:[{t:'Hextech Resolutions',ph:['a09','a10'],h:'A January board for people who were already tired.',x:'Stop romanticizing the grind. Learn a healthy no. Celebrate little wins.',go:'hex',on:'a09',open:1},
+ {t:'Light Up the Undercity',ph:['a14','a15','a16'],h:'Take a compliment, leave a compliment.',x:'The envelope held blank hearts, so anyone walking past could add one.',go:'heart',on:'a14',k:'Take a compliment'},
+ {t:'Women in History',ph:['a12','a13','a11'],h:'Six Arcane characters, each hiding real women with a similar story.',x:'Residents matched each title to a silhouette, then lifted it to see who was underneath.',go:'women',on:'a12',k:'Lift a silhouette'},
+ {t:'Portraits for the hallway',ph:['a08'],h:'Door tags arched like picture frames, each on its own layered card with a nameplate at the base.',x:'Cut at my desk, a stack at a time.'}]},
+squid:{n:'Squid Game',d:'Fall 2025',w:'Fall 2025 · Floors 9 and 10',tag:[822,731,63,115],lead:'b04',
+ i:'In the show, players vote X or O on whether the game goes on. I put that vote on every door.',
+ c:'This was my first semester with two floors. I wanted to give people something to do at their own door, then use that attention for a serious subject. Everyone already knew the invitation, the vote and the traffic light. I kept the visuals and changed what they were for.',
+ p:[{t:'You’ve Been Invited to the Game',ph:['b03'],h:'The semester started with an invitation instead of a rule sheet.',x:'Seven brown cards on the opening board copy the one players are handed in the show.'},
+ {t:'Players, one at a time',ph:['b04','b02','b01'],h:'Hairstyles, skin tones, glasses and background colors were cut for each person, so the hallway looked like the people living in it.',x:'Each one is layered card. Player numbers matched room numbers. The X and O cards were magnetic, so residents could change their vote at their own door.',go:'vote',on:'b04',k:'Change a vote'},
+ {t:'Red Light, Green Light:<br>Signs of Domestic Violence',s:'Red Light, Green Light',ph:['b06','b05'],h:'The show only has red and green. I added yellow so that support sits right beside the warning signs.',x:'The doll gets people to stop. After that, the board is plain. Three colors sort a hard subject into what healthy looks like, what abuse looks like, and who can help, with the traffic light as the key.',go:'dv',on:'b06',open:1}]},
+valorant:{n:'VALORANT',d:'Spring 2026',w:'Spring 2026 · Floors 9 and 10',tag:[740,561,80,105],lead:'b07',
+ i:'A team shooter with a ranked ladder and a map you have to plan around. I borrowed the ladder for kindness and the map for finals.',
+ c:'The same two floors were now playing against each other. I wanted to reward small good habits, then help people face finals with a plan, using the game’s rules as well as its look: teams climb together, and every problem has more than one counter. It took handwritten hearts, a printed tactical map and pockets of ability cards.',
+ p:[{t:'Climb the Ranks',ph:['b07'],h:'One act of kindness or self-care per heart, one finished row per rank, and a prize for the first floor to reach Radiant.',x:'A row only counted once it was full, so a floor could only climb together.',go:'rank',on:'b07',k:'Climb from Iron'},
+ {t:'Final Exam Attack Plan',ph:['b10','b11','b09','b08'],h:'Enemies on the map are exam problems. Abilities are study strategies.',x:'Residents picked an ability card and placed it on the problem they had.',go:'plan',on:'b10',k:'Plan your own'},
+ {t:'Agents on the doors',ph:['b12'],h:'One agent per resident, each cut to its own outline with a nameplate below.'}]},
+minecraft:{n:'Minecraft',d:'Fall 2026',w:'Fall 2026 · First-year hall, 182 Broadway',tag:[942,626,103,130],lead:'b13',
+ i:'Minecraft gives new players almost no instructions and lets them earn their way in. That’s a fair description of starting college in New York.',
+ c:'My first semester in a first-year hall, so the boards were about onboarding, independence and looking after yourself away from home. One wall was updated through the semester like a game: first unlock the basics, then craft what you need, then enchant what you have. The pixel art is printed and the banners are folded. The hotbar and health bar stayed up under every version.',
+ p:[{t:'Achievement Made!<br>Pace University!',s:'Achievement Made!',b:'First build',ph:['b13','b14'],h:'Six things a new student has to figure out, treated as achievements to unlock.',go:'ach',on:'b13',k:'Unlock one'},
+ {t:'Craft Your Mental Health Toolkit',s:'Mental Health Toolkit',b:'Second build',ph:['b19'],h:'Five ingredients make “You!”',x:'The inventory below them holds the Pace Counseling Center and the 988 Suicide &amp; Crisis Lifeline. The Achievement Made banner moved to the corner.',go:'craft',on:'b19',k:'Craft it'},
+ {t:'Enchant Your Semester',b:'Third build',ph:['b20'],h:'In the game, enchantments make the tools you already have work better.',x:'Set boundaries, plan your week, keep going, find opportunities, take breaks.',go:'ench',on:'b20',k:'Enchant it'},
+ {t:'A skin for everyone',ph:['b17','b16','b18'],h:'Each resident got a Minecraft avatar with their own outfit, a colored border and a wooden sign.',x:'Then I made a set for the RAs and professional staff I work with.'}]}};
+const TB=[['b22','chocolate','Chocolate','Kinder Bueno, Mr. Goodbar, Reese’s and Snickers, with an allergen note for each. An instruction sheet stands behind the contraceptives.',{allergen:[54,66,27,31],instr:[2,7,43,23],safe:[25,57,15,10],take:[61,53,14,9]}],
+['b23','winter','Winter','Candy canes, Hershey’s Kisses, cough drops and a sign pointing to them.',{cough:[10,61,42,38],allergen:[53,61,25,29],instr:[6,5,37,29],take:[58,46,12,10],safe:[25,45,12,11]}],
+['b25','valentine','Valentine’s Day','Everything pink, a facility warning on the Nerds, and three kinds of condoms laid out to compare.',{cross:[63,61,24,35],opts:[21,60,20,24],take:[59,50,15,10],safe:[20,53,16,10]}],
+['b15','fall','Fall 2026','My first-year hall. Lollipops this time, and the same two bowls.',{take:[58,35,15,18],safe:[21,41,16,16]}]];
+const TD={allergen:['Allergens, by candy','Written out by hand with the real wrapper taped beside each list.','Yellow notes listing allergens, with the real wrapper taped on.'],
+cross:['Cross-contamination','What it was made near, as well as what’s in it.','Note reading: Manufactured in a facility with milk, eggs, tree nuts, peanuts, wheat, soy.'],
+opts:['Different options, out on the table','Provided with support from Pace’s Office of Sexual and Interpersonal Wellness and LGBTQIA+ Center.','Three different condoms laid out on the table.'],
+instr:['Instructions, left in view','The less familiar option comes with its own how-to standing behind it.','An instruction sheet for internal condoms standing up behind the bowl.'],
+cough:['What the season calls for','In winter, that meant cough drops.','A bag of Halls with a note reading cough drops.'],
+safe:['A note on the other bowl','“Be safe!!!” in my handwriting, signed RA Jaz.','A handwritten note on the contraceptives, signed RA Jaz.'],
+take:['Permission in writing','Take as many as you want.','Note: Take as many as you like, just don’t empty me out. RA Jaz.']};
+
 const $=s=>art.querySelector(s),$$=s=>[...art.querySelectorAll(s)],M='media/ra/',rm=matchMedia('(prefers-reduced-motion: reduce)'),still=()=>rm.matches;
 const el=(t,c,h)=>{const e=document.createElement(t);if(c)e.className=c;if(h!=null)e.innerHTML=h;return e;};
+const btn=(c,h)=>{const b=el('button',c,h);b.type='button';return b;};
+const key=(t,f)=>{const b=btn('ra-key',`<span>${t}</span>`);b.addEventListener('click',()=>{thock();f(b);});return b;};
 const thock=()=>{window.KeySound&&window.KeySound.play('press',.5,0,0,false);};
-const pop=(n,k,o)=>{if(!still())n.animate(k,{duration:320,easing:'cubic-bezier(.2,.8,.16,1)',...o});};
+const EZ='cubic-bezier(.2,.8,.16,1)',pop=(n,k,o)=>{if(!still())return n.animate(k,{duration:320,easing:EZ,...o});};
 const clamp=(v,a=0,b=1)=>Math.max(a,Math.min(b,v)),bar=()=>document.getElementById('bar').offsetHeight;
-const SEM={coraline:['Fall 2024','Coraline',[1005,551,115,115]],arcane:['Spring 2025','Arcane',[826,622,74,116]],squid:['Fall 2025','Squid Game',[822,731,63,115]],valorant:['Spring 2026','VALORANT',[740,561,80,105]],minecraft:['Fall 2026','Minecraft',[942,626,103,130]]};
-const NAV=[['door','The door'],...Object.entries(SEM).map(([k,v])=>[k,v[1]]),['table','Two Bowls'],['thanks','Recognition']];
-const sec=k=>document.getElementById('ex-'+k);
+const im=(k,sz,cls)=>{const [w,h,a]=PH[k];return `<img${cls?` class="${cls}"`:''} src="${M+k}${sz==='s'?'-s':''}.webp"${sz==='s'?'':` srcset="${M+k}-s.webp 820w, ${M+k}.webp ${w}w" sizes="(max-width:900px) 100vw, 900px"`} width="${w}" height="${h}" alt="${sz==='s'?'':a}" decoding="async" loading="lazy">`;};
+const K=Object.keys(SEM),short=p=>(p.s||p.t).replace(/<br>/g,' ');
 
-/* ---- getting around ---- */
-let ride=0;
-function go(k,slow){const s=sec(k),y=k==='door'?0:s.getBoundingClientRect().top+scrollY-bar()+1;cancelAnimationFrame(ride);
- const h=s.querySelector('h2,h1');h.tabIndex=-1;
- if(still()||!slow){scrollTo({top:y,behavior:still()?'auto':'smooth'});h.focus({preventScroll:true});return;}
- const a=scrollY,t0=performance.now(),D=1900;const stop=()=>cancelAnimationFrame(ride);['wheel','touchstart','keydown'].forEach(e=>addEventListener(e,stop,{once:true,passive:true}));
- (function f(n){const t=clamp((n-t0)/D),e=t<.5?2*t*t:1-Math.pow(-2*t+2,2)/2;scrollTo({top:a+(y-a)*e,behavior:'instant'});if(t<1)ride=requestAnimationFrame(f);else h.focus({preventScroll:true});})(t0);}
-Object.entries(SEM).forEach(([k,[d,n,[x,y,w,h]]])=>{const b=el('button','hot',`<span>${n}</span>`);b.type='button';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.dataset.s=k;b.style.cssText=`left:${x/15.6}%;top:${y/18.34}%;width:${w/15.6}%;height:${h/18.34}%`;$('#hot').append(b);
- $('#tags').append(el('li','',`<button type="button" data-s="${k}"><img loading="lazy" src="${M}t-${k}.webp" alt=""><span><b>${n}</b>${d}</span></button>`));});
-const lit=s=>$$('[data-s]').forEach(b=>b.classList.toggle('lit',b.dataset.s===s));
-[$('#hot'),$('#tags')].forEach(b=>{['pointerover','focusin'].forEach(t=>b.addEventListener(t,e=>{const q=e.target.closest('[data-s]');if(q)lit(q.dataset.s);}));['pointerout','focusout'].forEach(t=>b.addEventListener(t,()=>lit('')));b.addEventListener('click',e=>{const q=e.target.closest('[data-s]');if(q){thock();go(q.dataset.s);}});});
-$('#handle').addEventListener('click',()=>{thock();go('coraline',true);});
-NAV.forEach(([k,n])=>{const b=el('button','fk',`<span>${n}</span>`);b.type='button';b.dataset.w=k;b.addEventListener('click',()=>{thock();go(k);});$('#keys').append(b);});
+/* ---- the exhibition: one room, five semesters ---- */
+const ro=$('#ex-rooms'),room=$('#room'),rv=$('#rv'),st=$('#st'),pt=$('#pt'),ph=$('#ph'),cv=$('#canvas');
+let S='',P=null,F='',stop=null;
+const tabs=K.map(k=>{const s=SEM[k],b=btn('tab',`<span class="tab-n" data-f="${k}">${s.n}</span><span class="tab-d">${s.d}</span>`);b.setAttribute('role','tab');b.dataset.s=k;b.id='tab-'+k;b.setAttribute('aria-controls','room');$('#tabs').append(b);
+ b.addEventListener('click',()=>{thock();enter(k);});b.addEventListener('keydown',e=>{const i=K.indexOf(k),n={ArrowRight:i+1,ArrowLeft:i-1,Home:0,End:4}[e.key];if(n==null)return;e.preventDefault();const t=tabs[(n+5)%5];t.focus();sem(t.dataset.s);});return b;});
+const card=s=>`<div class="inv" id="inv"><button type="button" aria-label="Turn over the invitation" aria-expanded="false"><span class="inv-f" aria-hidden="true"><svg viewBox="0 0 220 60"><circle cx="34" cy="30" r="22"/><path d="M110 8l26 44H84z"/><path d="M164 8h44v44h-44z"/></svg></span></button><div class="inv-b"><p class="when">${s.w}</p><h3>${s.n}</h3><p>${s.i}</p></div></div>`;
+function sem(k,o={}){if(!K.includes(k))return;const s=SEM[k],same=k===S;S=k;ro.dataset.s=k;ro.dataset.lit=0;
+ tabs.forEach(b=>{const on=b.dataset.s===k;b.setAttribute('aria-selected',on);b.tabIndex=on?0:-1;});room.setAttribute('aria-labelledby','tab-'+k);
+ if(same&&!o.force)return;
+ const ctx=`<p class="ctx">${s.c}</p>`;
+ $('#rh').innerHTML=(k==='squid'?`<div class="rh-t">${card(s)}</div>`:`<div class="rh-t"><p class="when">${s.w}</p><h3>${s.n}</h3></div><p class="big">${s.i}</p>`)+ctx;
+ if(k==='squid'){const v=$('#inv'),b=v.querySelector('button'),set=q=>{v.classList.toggle('up',q);b.setAttribute('aria-expanded',q);b.setAttribute('aria-label',q?'Turn the invitation back over':'Turn over the invitation');};b.addEventListener('click',()=>{thock();set(!v.classList.contains('up'));});if(still()||o.force)set(true);else setTimeout(()=>set(true),420);}
+ ph.innerHTML='';s.p.forEach(p=>{const li=el('li');const row=el('div','prs');li.append(row);
+  p.ph.forEach((f,i)=>{const b=btn('th',im(f,'s')+(i?'':`<span class="lb">${p.b?`<i>${p.b}</i>`:''}${short(p)}<em>${p.ph.length>1?p.ph.length+' photos':'1 photo'}</em></span>`));b.dataset.p=f;b.style.setProperty('--ar',PH[f][0]/PH[f][1]);if(!i)b.classList.add('th1');b.setAttribute('aria-label',short(p)+'. '+PH[f][3]);b.addEventListener('click',()=>{thock();show(f,{from:b});if(innerWidth<=900)st.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'});});row.append(b);});ph.append(li);});
+ $('#mfl').innerHTML=s.p.flatMap(p=>p.ph).map(f=>`<button type="button" data-mf="${M+f}.webp" data-cap="${PH[f][3]}"><img alt="${PH[f][2]}"></button>`).join('');
+ 
+ show(s.lead,{quiet:true});
+ if(!o.force){pop($('#rh'),[{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420});pop(st,[{opacity:0,transform:'translateY(22px)'},{opacity:1,transform:'none'}],{duration:460});pop(pt,[{opacity:0},{opacity:1}],{duration:460});
+  ph.querySelectorAll('.th').forEach((t,i)=>{const a=pop(t,[{opacity:0,translate:'0 18px'},{opacity:1,translate:'0 0'}],{duration:380,delay:60+i*28,fill:'backwards'});});}
+}
+function show(f,o={}){const s=SEM[S],p=s.p.find(p=>p.ph.includes(f)),old=F,from=o.from&&(o.from.querySelector('img').getBoundingClientRect()),was=rv.getBoundingClientRect(),changed=p!==P;
+ end();F=f;P=p;
+ const [w,h,,c]=PH[f];st.classList.toggle('port',h>w);rv.style.setProperty('--ar',w/h);rv.innerHTML=im(f);rv.querySelector('img').loading='eager';
+ const z=btn('zoom');z.setAttribute('aria-label','Enlarge this photograph');z.addEventListener('click',big);rv.append(z);
+ $('#st-cap').textContent=c;$('#st-n').textContent=p.ph.length>1?`Photo ${p.ph.indexOf(f)+1} of ${p.ph.length}`:'';
+ ph.querySelectorAll('.th').forEach(b=>b.setAttribute('aria-current',b.dataset.p===f));ph.querySelectorAll('li').forEach((l,i)=>l.classList.toggle('cur',s.p[i]===p));
+ if(from&&!still()){const r=rv.getBoundingClientRect();rv.animate([{transformOrigin:'0 0',transform:`translate(${from.left-r.left}px,${from.top-r.top}px) scale(${from.width/r.width},${from.height/r.height})`},{transformOrigin:'0 0',transform:'none'}],{duration:420,easing:EZ});}
+ pt.innerHTML=(p.b?`<p class="step">${p.b}</p>`:'')+`<h4>${p.t}</h4><p class="hk">${p.h}</p>`+(p.x?`<p>${p.x}</p>`:'');const c2=el('div','ctl');pt.append(c2);
+ if(p.go){if(p.open&&f===p.on)play(p,c2);else c2.append(key(p.open?'See it with the lights on':p.k,()=>{if(F!==p.on){show(p.on);if(p.open)return;}play(P,pt.querySelector('.ctl'),true);}));
+  if(p.go==='dv'&&f!==p.on)c2.innerHTML='',play(p,c2);}
+ if(changed&&!o.quiet)pop(pt,[{opacity:0,transform:'translateY(10px)'},{opacity:1,transform:'none'}],{duration:340});
+}
+function big(){const b=$$('#mfl [data-mf]')[SEM[S].p.flatMap(p=>p.ph).indexOf(F)];b.click();}
+$('#st-big').addEventListener('click',big);
+function end(){if(stop){stop();stop=null;}cv.classList.remove('playing');room.classList.remove('playing');ro.dataset.lit=0;rv.className='rv';}
+function play(p,c,go){c.innerHTML='';const b=G[p.go](rv,c,go);if(!p.open){cv.classList.add('playing');room.classList.add('playing');rv.querySelector('.zoom').remove();
+  const x=btn('lnk back','Back to the photographs');x.addEventListener('click',()=>{thock();show(F);const k=pt.querySelector('.ra-key');k&&k.focus({preventScroll:true});});c.append(x);
+  const n=c.querySelector('button:not(.back),input');n&&go&&n.focus({preventScroll:true});}stop=b||null;}
 
-/* ---- scroll: the door opens, the wall changes color, the ranks climb ---- */
-const ent=$('.ent'),cam=$('#cam'),leaf=$('#leaf'),dk=$('#dk'),tx=$('#enttx'),ph=$('#entph'),keys=$('#keys');let px=0,py=0,cur='',pop0=-1;
-const ease=t=>t*t*(3-2*t);
-function frame(){if(art.hidden)return;const vh=innerHeight;
- if(!still()){const r=ent.getBoundingClientRect(),st=ent.firstElementChild,p=clamp(-r.top/(r.height-st.offsetHeight));
-  if(p<1||pop0<1){const op=ease(clamp((p-.03)/.36)),z=ease(clamp((p-.14)/.6)),W=st.clientWidth,Hh=st.clientHeight,L=ph.offsetLeft,T=ph.offsetTop,w=ph.offsetWidth,h=ph.offsetHeight,dx=L+w*.594,dy=T+h*.45,K=Math.max(W/(w*.41),Hh/(h*.835))*1.3,s=1+(K-1)*z*z,k=z;
-   leaf.style.transform=`perspective(1500px) rotateY(${op*84}deg)`;leaf.parentNode.classList.toggle('open',p>.005);
-   cam.style.transform=`translate(${(W/2-dx)*k+px*(1-z)}px,${(Hh/2-dy)*k+py*(1-z)}px) scale(${s})`;cam.style.transformOrigin=`${dx}px ${dy}px`;
-   const d=ease(clamp((p-.42)/.26));dk.style.opacity=d;leaf.style.opacity=1-d;tx.style.opacity=1-clamp((p-.03)/.16);tx.style.visibility=p>.2?'hidden':'';}
-  pop0=p;}
- const m=vh*.5;let w='door';NAV.forEach(([k])=>{const r=sec(k).getBoundingClientRect();if(r.top<=m)w=k;});
- if(w!==cur){cur=w;keys.querySelectorAll('.fk').forEach(b=>{const on=b.dataset.w===w;b.setAttribute('aria-current',on);if(on&&keys.scrollWidth>keys.clientWidth)keys.scrollTo({left:b.offsetLeft-keys.clientWidth/2+b.offsetWidth/2,behavior:still()?'auto':'smooth'});});}
- keys.classList.toggle('on',sec('coraline').getBoundingClientRect().top<vh*.7&&$('.ex-end').getBoundingClientRect().top>vh*.85);
- if(!still()&&innerWidth>900){let r=rk.getBoundingClientRect(),q=clamp((bar()+20-r.top)/(r.height-vh)),n=Math.min(8,Math.floor(q*9.3));if(n!==rkS&&r.top<vh&&r.bottom>0){rkS=n;setRank(n);}
-  r=tl.getBoundingClientRect();q=clamp((bar()+20-r.top)/(r.height-vh));n=Math.min(3,Math.floor(q*4.1));if(n!==tlS&&r.top<vh&&r.bottom>0){tlS=n;season(n);}}}
-let q=0;const tick=()=>{if(!q)q=requestAnimationFrame(()=>{q=0;frame();});};
-addEventListener('scroll',tick,{passive:true});addEventListener('resize',()=>{pop0=-1;tick();});
-// the scene leans a few pixels with the pointer, so the door feels like an object
-ent.addEventListener('pointermove',e=>{if(e.pointerType!=='mouse'||still())return;px=(.5-e.clientX/innerWidth)*16;py=(.5-e.clientY/innerHeight)*8;tick();});
-
-/* ---- reveals made from pairs of photographs of the same board ---- */
-const clip=(x,y,w,h)=>`inset(${y}% ${100-x-w}% ${100-y-h}% ${x}%)`;
-function piece(box,src,r,label,cb){const im=el('img','ov');im.loading='lazy';im.src=M+src+'.webp';im.alt='';im.loading='lazy';im.style.clipPath=clip(...r);const b=el('button','hit');b.type='button';b.style.cssText=`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed','false');box.append(im,b);
- const set=v=>{im.classList.toggle('on',v);b.setAttribute('aria-pressed',v);};b.addEventListener('click',()=>{thock();const v=!im.classList.contains('on');set(v);cb&&cb(v);});return{set,on:()=>im.classList.contains('on'),b};}
-{const B=[[[9.5,26,40.5,25],'Left tent'],[[51,26,41,25],'Right tent'],[[9,71,20,22],'Left circles'],[[74,71,18,21],'Right circles']].map(([r,l])=>piece($('#bob'),'a06_on',r,l,sync)),all=$('#bob-all');
- function sync(){const a=B.every(x=>x.on());all.setAttribute('aria-pressed',a);all.firstChild.textContent=a?'Close everything':'Open everything';}
- all.addEventListener('click',()=>{thock();const v=!B.every(x=>x.on());B.forEach((x,i)=>setTimeout(()=>{x.set(v);sync();},still()?0:i*130));});}
-// lights
-$('#lsw').addEventListener('click',()=>{thock();const s=$('#ex-arcane'),on=s.dataset.lit!=='1';s.dataset.lit=on?1:0;$('#lsw').setAttribute('aria-checked',on);$('#lsw span').textContent=on?'Lights on':'Lights off';});
-// compliments
-const HEARTS=['You matter','You’re doing great','Look how far you’ve come','You are so loved!','I’m very proud of you','It’s okay to not be okay','You’ve got this!','Saying “no” is a form of self-respect','You are more than a grade, a skill or a resume','You belong here'],HC=['#7ccb5e','#5f8fd8','#f5d83a','#ee5a3a','#f07f2c','#f07f2c','#b98ac2','#f5d83a','#7ccb5e','#ee5a3a'];let hi=-1;
-$('#take').addEventListener('click',()=>{thock();hi=(hi+1)%HEARTS.length;const h=$('#heart');h.firstElementChild.textContent=HEARTS[hi];h.style.setProperty('--hc',HC[hi]);pop(h,[{transform:'translateY(24px) rotate(-6deg) scale(.88)',opacity:0},{transform:'none',opacity:1}]);});
-// women in history
-{const Y1=[1,40],Y2=[44,42],W=[['Jinx','The Chaotic Genius & Misunderstood Rebel','Emily Dickinson, Frida Kahlo, Joan of Arc, Mata Hari and Nellie Bly.',11.5,Y1],['Vi','The Fighter & Protector','Marsha P. Johnson, Rosa Parks, Sojourner Truth, Boudica and Bonnie Parker.',38,Y1],['Caitlyn','The Lawmaker & Justice Seeker','Elizabeth Cady Stanton, Ruth Bader Ginsburg and Ida B. Wells.',62,Y1],['Mel','The Diplomatic Strategist & Power Player','Cleopatra, Marie Antoinette, Catherine the Great, Condoleezza Rice and Queen Nzinga.',11.5,Y2],['Sevika','The Ruthless Survivor','Hua Mulan, Grace O’Malley, Anne Bonny and Sojourner Truth.',38,Y2],['Sky','The Curious Innovator','Marie Curie, Ada Lovelace and Rachel Carson.',62,Y2]];
- const P=W.map(([n,t,d,x,y])=>{const tell=v=>{$('#wom-n').textContent=v?n+', '+t:'Lift a silhouette';$('#wom-d').textContent=v?'Underneath: '+d:'Choose a character on the board or below.';k.setAttribute('aria-pressed',v);};const p=piece($('#wom'),'a11_on',[x,y[0],18.5,y[1]],'Lift '+n,tell),k=el('button','ra-key','<span>'+n+'</span>');k.type='button';k.setAttribute('aria-pressed','false');k.addEventListener('click',()=>p.b.click());$('#wom-b').append(k);return p;});}
-// invitation turns itself over as it arrives; it can be turned back
-{const v=$('#inv'),b=v.querySelector('button'),set=o=>{v.classList.toggle('up',o);b.setAttribute('aria-expanded',o);b.setAttribute('aria-label',o?'Turn the invitation back over':'Turn over the invitation');};b.addEventListener('click',()=>{thock();set(!v.classList.contains('up'));});
- if(still())set(true);else new IntersectionObserver((e,o)=>{if(e[0].isIntersecting){setTimeout(()=>set(true),700);o.disconnect();}},{threshold:.7}).observe(v);}
-// votes
-[[11.3,39,15.4,7.3,'O'],[49,26.2,13.4,8,'X'],[75.9,41.1,12.6,6.6,'O']].forEach(([x,y,w,h,v],i)=>{const p=piece($('#vt'),'b04s',[x,y,w,h],'',o=>lab(o)),lab=o=>{p.b.removeAttribute('aria-pressed');p.b.setAttribute('aria-label',`Player ${i+1} votes ${o?(v==='O'?'X':'O'):v}. Change the vote`);pop(p.b,[{transform:'scale(1.15)'},{transform:'none'}]);};p.b.removeAttribute('aria-pressed');p.b.setAttribute('aria-label',`Player ${i+1} votes ${v}. Change the vote`);});
-// domestic violence board: light one color at a time
+/* ---- interactions, made from photographs of the same boards ---- */
+const clip=(x,y,w,h)=>`inset(${y}% ${100-x-w}% ${100-y-h}% ${x}%)`,note=t=>el('p','nt',t);
+function piece(box,src,r,label,cb){const m=el('img','ov');m.src=M+src+'.webp';m.alt='';m.style.clipPath=clip(...r);const b=btn('hit');b.style.cssText=`left:${r[0]}%;top:${r[1]}%;width:${r[2]}%;height:${r[3]}%`;b.setAttribute('aria-label',label);b.setAttribute('aria-pressed','false');box.append(m,b);
+ const set=v=>{m.classList.toggle('on',v);b.setAttribute('aria-pressed',v);};b.addEventListener('click',()=>{thock();const v=!m.classList.contains('on');set(v);cb&&cb(v);});return{set,on:()=>m.classList.contains('on'),b};}
+const spots=(box,list,cls,L,cb)=>{const Q=list.map(([x,y,w,h,t,d])=>{const b=btn(cls);b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;const li=el('li','',`<button type="button" aria-pressed="false"><b>${t}</b> <span>${d}</span></button>`),k=li.firstChild;const f=()=>{thock();Q.forEach(z=>{const on=z.b===b;z.b.classList.toggle('on',on);z.k.setAttribute('aria-pressed',on);});cb&&cb(t,d);};b.addEventListener('click',f);k.addEventListener('click',f);box.append(b);L.append(li);return{b,k,f};});return Q;};
+const HEARTS=['You matter','You’re doing great','Look how far you’ve come','You are so loved!','I’m very proud of you','It’s okay to not be okay','You’ve got this!','Saying “no” is a form of self-respect','You are more than a grade, a skill or a resume','You belong here'],HC=['#7ccb5e','#5f8fd8','#f5d83a','#ee5a3a','#f07f2c','#f07f2c','#b98ac2','#f5d83a','#7ccb5e','#ee5a3a'];
 const DV={r:[[44.4,39.2],[61,40.2],[69.2,60.5],[38,64],[53.1,84.8],[65.2,84.3],[84.7,44.9]],y:[[35.2,44.3],[73.3,40.7],[52.7,65.2],[73.9,77.5],[40.5,84.7],[85,55.1]],g:[[26.3,37.3],[52.8,51.4],[43.4,53.5],[64.1,52.1],[44.2,73.3],[61.9,73.1],[85.1,65.1]]};
-$$('#dvl [data-l]').forEach(d=>{const b=d.querySelector('button');b.addEventListener('click',()=>{const on=b.getAttribute('aria-pressed')!=='true';$$('#dvl button').forEach(x=>x.setAttribute('aria-pressed',on&&x===b));$('#dv svg').innerHTML=on?'<mask id="dvm"><rect width="1536" height="1152" fill="#fff"/>'+DV[d.dataset.l].map(([x,y])=>`<circle cx="${x*15.36}" cy="${y*11.52}" r="52"/>`).join('')+'</mask><rect width="1536" height="1152" mask="url(#dvm)" fill="rgba(6,18,16,.78)"/>':'';});});
-// ranks
-const RK=[['Iron','“Held the elevator door open for someone!”'],['Bronze','“Comforted someone in a dark time”'],['Silver','“Offered up my seat”'],['Gold','“Watered my friend’s plants”'],['Platinum','“Complimented someone’s outfit”'],['Diamond','“Took a walk”'],['Ascendant','“Helped my roommate do laundry”'],['Immortal','“Did some volunteer work”'],['Radiant','One heart left, still blank in this photo.']],rk=$('#rk'),RB=[18,28.5,37.5,46.5,57,67.5,78,88],RX=[22,29,37,45,53,60,69,77];let rkS=-1;
-function setRank(n){$('#rk-i').value=n;$('#rk-i').setAttribute('aria-valuetext',RK[n][0]);$('#rk-n').textContent=RK[n][0];$('#rk-q').textContent=RK[n][1];
- const k=8-n;let p='0 0';for(let i=0;i<8;i++){const j=Math.min(i,k-1),t=i?RB[Math.min(i-1,k-1)]:0,b=RB[j<0?0:j];p+=k?`,${RX[j]}% ${i>k-1?RB[k-1]:t}%,${RX[j]}% ${b}%`:',0 0,0 0';}p+=k?`,0 ${RB[k-1]}%`:',0 0';$('#rk-c').style.clipPath=`polygon(${p})`;}
-$('#rk-i').addEventListener('input',e=>setRank(+e.target.value));setRank(0);
-// attack plan
+const RK=[['Iron','“Held the elevator door open for someone!”'],['Bronze','“Comforted someone in a dark time”'],['Silver','“Offered up my seat”'],['Gold','“Watered my friend’s plants”'],['Platinum','“Complimented someone’s outfit”'],['Diamond','“Took a walk”'],['Ascendant','“Helped my roommate do laundry”'],['Immortal','“Did some volunteer work”'],['Radiant','One heart left, still blank in this photo.']],RB=[18,28.5,37.5,46.5,57,67.5,78,88],RX=[22,29,37,45,53,60,69,77];
 const AB={neon:['Neon Stun','Reset your mind'],breach:['Breach Flash','Get clarity fast'],shock:['Shock Dart','Take action now'],sova:['Sova Dart','Find the problem'],omen:['Omen Smokes','Control distractions'],cypher:['Cypher Trip','Build structure']};
 const TG=[{q:'I don’t understand my class.',x:12.5,y:26,ok:{breach:'Ask for help and go back over the concepts.',sova:'Work out exactly which part you don’t understand, then ask about that.'}},{q:'I’m overwhelmed.',x:45.5,y:37.2,ok:{neon:'Take a break first, then come back to it.',cypher:'A schedule turns one huge thing into several small ones.'}},{q:'I can’t focus.',x:54.8,y:31.3,ok:{omen:'Change your environment and put the phone away.'}},{q:'I let things pile up until it’s too late.',x:34.9,y:47.3,ok:{shock:'Start the work. One practice problem counts.',cypher:'Make a schedule before the pile exists.'}},{q:'I procrastinate everything.',x:85.5,y:47.5,ok:{cypher:'Build structure so starting isn’t a decision every time.',shock:'Take action now, before you talk yourself out of it.'}}];
-let held=null;const ap=$('#ap'),say=t=>{$('#ap-q').textContent=t;},hold=k=>{held=k;$$('#ap-a button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));ap.classList.toggle('holding',!!k);};
-Object.entries(AB).forEach(([k,[n,d]])=>{const b=el('button','',`<img loading="lazy" src="${M}i-${k}.webp" alt="" draggable="false"><span><b>${n}</b>${d}</span>`);b.type='button';b.dataset.k=k;b.setAttribute('aria-pressed','false');
- b.addEventListener('click',()=>{if(b._drag){b._drag=false;return;}thock();const on=held!==k;hold(on?k:null);say(on?n+' selected. Which problem does it solve?':'Pick an ability, then place it on a warning sign.');});
- b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;const x0=e.clientX,y0=e.clientY;let g=null;const mv=m=>{if(!g&&Math.hypot(m.clientX-x0,m.clientY-y0)>6){g=el('img','ap-g');g.src=M+'i-'+k+'.webp';art.append(g);hold(k);}if(g)g.style.transform=`translate(${m.clientX-28}px,${m.clientY-28}px)`;},up=m=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);if(!g)return;g.remove();b._drag=true;setTimeout(()=>b._drag=false,50);const h=document.elementFromPoint(m.clientX,m.clientY),t=h&&h.closest('.ap-w');t?place(+t.dataset.t):hold(null);};addEventListener('pointermove',mv);addEventListener('pointerup',up);});$('#ap-a').append(b);});
-TG.forEach((t,i)=>{const b=el('button','ap-w');b.type='button';b.dataset.t=i;b.style.left=t.x+'%';b.style.top=t.y+'%';b.setAttribute('aria-label',t.q);b.addEventListener('click',()=>place(i));$('#ap-t').append(b);});
-function place(i){const t=TG[i],b=$$('.ap-w')[i];if(!held){say('“'+t.q+'” Pick an ability first.');return;}const n=AB[held][0],ok=t.ok[held];if(!ok){say(`${n} on “${t.q}” Not quite. Try another ability.`);pop(b,[{transform:'translate(-50%,-50%)'},{transform:'translate(-64%,-50%)'},{transform:'translate(-36%,-50%)'},{transform:'translate(-50%,-50%)'}]);hold(null);return;}
- thock();t.done=1;b.classList.add('done');b.innerHTML=`<img loading="lazy" src="${M}i-${held}.webp" alt="">`;b.setAttribute('aria-label',t.q+' Solved with '+n);say(`${n}: ${ok}${TG.every(x=>x.done)?' That’s the whole map cleared.':''}`);hold(null);}
-$('#ap-r').addEventListener('click',()=>{TG.forEach((t,i)=>{t.done=0;const b=$$('.ap-w')[i];b.classList.remove('done');b.innerHTML='';b.setAttribute('aria-label',t.q);});hold(null);say('Pick an ability, then place it on a warning sign.');});
-// achievements
-const spots=(box,list,cls,L,cb)=>{const S=list.map(([x,y,w,h,t,d],i)=>{const b=el('button',cls);b.type='button';b.tabIndex=-1;b.setAttribute('aria-hidden','true');b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${h}%`;const li=el('li','',`<button type="button" aria-pressed="false"><b>${t}</b> ${d}</button>`),k=li.firstChild;const f=()=>{thock();S.forEach(z=>{const on=z.b===b;z.b.classList.toggle('on',on);z.k.setAttribute('aria-pressed',on);});cb&&cb(t,d);};b.addEventListener('click',f);k.addEventListener('click',f);box.append(b);L.append(li);return{b,k};});};
-spots($('#ach'),[[8.4,24,24.5,10.5,'XP Gained!','College Survival 101.'],[37.4,14.5,24,10,'Food Acquired!','Master your meal plan.'],[68.2,18.5,24,10.5,'What a Deal!','Save your diamonds.'],[15.6,63,22,9.8,'New Biome Found!','Go touch some NYC grass.'],[41.6,54.8,20.4,9.2,'Spawn Point Set!','Your 182 survival guide.'],[71.6,54.6,21,10,'Multiplayer Unlocked!','There’s more to college than class.']],'spot',$('#achl'),(t,d)=>{const o=$('#toast');o.innerHTML=`<b>${t}</b>${d}`;o.classList.add('on');pop(o,[{transform:'translateX(110%)'},{transform:'none'}],{duration:420});});
-spots($('#encp'),[[23.4,28,11.8,14,'Protection IV','Set boundaries.'],[69,29.5,12,14,'Efficiency V','Plan your week.'],[24,51.4,12,14,'Unbreaking III','Keep going.'],[73.5,54,12.3,14,'Fortune III','Find opportunities.'],[48.5,67.3,11.6,14,'Mending','Take breaks.']],'spot glint',$('#enc'));
-// crafting
-const CR={care:['Care',0],fuel:['Fuel',1],rest:['Rest',2],talk:['Talk',4],checkin:['Check-in',7]},MISS={care:'Still missing care.',fuel:'Still missing fuel. Eat something.',rest:'Still missing rest.',talk:'Still missing someone to talk to.',checkin:'Still missing a check-in with yourself.'},has=new Set();for(let i=0;i<9;i++)$('#cr-g').append(el('span'));
-function craft(){[...$('#cr-g').children].forEach((s,i)=>{const k=Object.keys(CR).find(z=>CR[z][1]===i);s.innerHTML=k&&has.has(k)?`<img loading="lazy" src="${M}c-${k}.webp" alt="${CR[k][0]}">`:'';});$$('#cr-i button').forEach(b=>b.setAttribute('aria-pressed',has.has(b.dataset.k)));const m=Object.keys(CR).filter(k=>!has.has(k)),done=!m.length;$('#cr').classList.toggle('done',done);$('#cr-o').innerHTML=done?`<img loading="lazy" src="${M}c-you.webp" alt="A red heart labeled You">`:'';$('#cr-m').textContent=done?'You! If you ever need more than a toolkit, call or text 988 in the US, any time.':has.size?MISS[m[0]]:'Add all five ingredients.';}
-Object.entries(CR).forEach(([k,[n]])=>{const b=el('button','',`<img loading="lazy" src="${M}c-${k}.webp" alt=""><span>${n}</span>`);b.type='button';b.dataset.k=k;b.addEventListener('click',()=>{thock();has.has(k)?has.delete(k):has.add(k);craft();});$('#cr-i').append(b);});craft();
-// the table through the seasons
-const tl=$('#sea'),TS=[['b22','Chocolate','Kinder Bueno, Mr. Goodbar, Reese’s and Snickers, with an allergen note for each. An instruction sheet stands behind the contraceptives.'],['b23','Winter','Candy canes, Hershey’s Kisses, cough drops and a sign pointing to them.'],['b25','Valentine’s Day','Everything pink, a facility warning on the Nerds, and three kinds of condoms laid out to compare.'],['b15','Fall 2026','My first-year hall. Lollipops this time, and the same two bowls.']];let tlS=-1;
-TS.forEach(([s,n,d],i)=>{const im=el('img');im.loading='lazy';im.src=M+s+'.webp';im.width=1536;im.height=1152;im.alt=n+' version of the resource table. '+d;im.loading='lazy';$('#tlp').append(im);const li=el('li','',`<button type="button"><b>${n}</b><span>${d}</span></button>`);li.firstChild.addEventListener('click',()=>{thock();season(i);});$('#tlr').append(li);});
-function season(n){[...$('#tlp').children].forEach((im,i)=>{im.classList.toggle('on',i===n);im.setAttribute('aria-hidden',i!==n);});[...$('#tlr').children].forEach((l,i)=>l.firstChild.setAttribute('aria-pressed',i===n));}season(0);
+const CR={care:['Care',0],fuel:['Fuel',1],rest:['Rest',2],talk:['Talk',4],checkin:['Check-in',7]},MISS={care:'Still missing care.',fuel:'Still missing fuel. Eat something.',rest:'Still missing rest.',talk:'Still missing someone to talk to.',checkin:'Still missing a check-in with yourself.'};
+const G={
+bob(box,c){const k=key('Close everything',()=>all(!B.every(x=>x.on()))),sync=()=>{k.firstChild.textContent=B.every(x=>x.on())?'Close everything':'Open everything';},B=[[[9.5,26,40.5,25],'Left tent'],[[51,26,41,25],'Right tent'],[[9,71,20,22],'Left circles'],[[74,71,18,21],'Right circles']].map(([r,l])=>piece(box,'a06_on',r,l,sync));
+ const T=[],all=v=>{B.forEach((x,i)=>T.push(setTimeout(()=>{x.set(v);sync();},still()?0:i*130)));};all(true);c.append(k,note('Or tap a tent or a circle. Made from my two photos of the board, closed and open.'));return()=>T.forEach(clearTimeout);},
+hex(box,c){box.classList.add('lamp');box.querySelector('img').insertAdjacentHTML('afterend',`<img class="ov" src="${M}a10_on.webp" alt="">`);const b=btn('lsw','<i aria-hidden="true"></i><span>Lights off</span>');b.setAttribute('role','switch');b.setAttribute('aria-checked','false');
+ b.addEventListener('click',()=>{thock();const on=ro.dataset.lit!=='1';ro.dataset.lit=on?1:0;b.setAttribute('aria-checked',on);b.lastChild.textContent=on?'Lights on':'Lights off';$('#st-cap').textContent=PH[on?'a10':'a09'][3];});c.classList.add('ctl-l');c.append(b,note('The string lights are real. These are my two photos of the board.'));},
+heart(box,c){let i=-1;const h=el('p','heart','<span></span>');h.setAttribute('aria-live','polite');const f=()=>{i=(i+1)%HEARTS.length;h.firstChild.textContent=HEARTS[i];h.style.setProperty('--hc',HC[i]);pop(h,[{transform:'translateY(24px) rotate(-6deg) scale(.88)',opacity:0},{transform:'none',opacity:1}]);};f();c.append(h,key('Take another',f),note('Every one of these is written on the board.'));},
+women(box,c){const Y1=[1,40],Y2=[44,42],W=[['Jinx','The Chaotic Genius & Misunderstood Rebel','Emily Dickinson, Frida Kahlo, Joan of Arc, Mata Hari and Nellie Bly.',11.5,Y1],['Vi','The Fighter & Protector','Marsha P. Johnson, Rosa Parks, Sojourner Truth, Boudica and Bonnie Parker.',38,Y1],['Caitlyn','The Lawmaker & Justice Seeker','Elizabeth Cady Stanton, Ruth Bader Ginsburg and Ida B. Wells.',62,Y1],['Mel','The Diplomatic Strategist & Power Player','Cleopatra, Marie Antoinette, Catherine the Great, Condoleezza Rice and Queen Nzinga.',11.5,Y2],['Sevika','The Ruthless Survivor','Hua Mulan, Grace O’Malley, Anne Bonny and Sojourner Truth.',38,Y2],['Sky','The Curious Innovator','Marie Curie, Ada Lovelace and Rachel Carson.',62,Y2]];
+ const t=el('p','wom-t'),g=el('div','wom-b');t.setAttribute('aria-live','polite');g.setAttribute('role','group');g.setAttribute('aria-label','Characters');c.append(g,t);
+ const Q=W.map(([n,ti,d,x,y])=>{const k=btn('ra-key',`<span>${n}</span>`),tell=v=>{t.innerHTML=v?`<b>${n}, ${ti}</b>Underneath: ${d}`:'<b>Lift a silhouette</b>Choose a character here or on the board.';k.setAttribute('aria-pressed',v);},p=piece(box,'a11_on',[x,y[0],18.5,y[1]],'Lift '+n,tell);k.setAttribute('aria-pressed','false');k.addEventListener('click',()=>p.b.click());g.append(k);return[p,tell];});Q[0][0].set(true);Q[0][1](true);c.append(note('Made from my photos of the board.'));},
+vote(box,c){[[11.3,39,15.4,7.3,'O'],[49,26.2,13.4,8,'X'],[75.9,41.1,12.6,6.6,'O']].forEach(([x,y,w,h,v],i)=>{const lab=o=>{p.b.removeAttribute('aria-pressed');p.b.setAttribute('aria-label',`Player ${i+1} votes ${o?(v==='O'?'X':'O'):v}. Change the vote`);pop(p.b,[{transform:'scale(1.15)'},{transform:'none'}]);},p=piece(box,'b04s',[x,y,w,h],'',lab);p.b.classList.add('vt');lab(false);});c.append(el('p','say','Tap an X or an O to change it.'),note('This is a digital version. The real cards were magnetic.'));},
+dv(box,c){const on=F==='b06';if(on)box.querySelector('img').insertAdjacentHTML('afterend','<svg viewBox="0 0 1536 1152" preserveAspectRatio="none" aria-hidden="true"></svg>');c.classList.add('dv-l');
+ [['g','Healthy','Trust, respect, consent, honesty, safety, support.'],['r','Abuse','Emotional or psychological, physical, sexual, financial and digital abuse, and threats.'],['y','Who can help','The Domestic Violence Hotline, the NYC Human Resources Administration, DomesticShelters.org, the Office on Women’s Health and the National Coalition Against Domestic Violence.']].forEach(([l,t,d])=>{const v=el('div','',`<h5>${on?`<button type="button" aria-pressed="false">${t}</button>`:`<span>${t}</span>`}</h5><p>${d}</p>`);v.dataset.l=l;c.append(v);
+  if(on){const b=v.querySelector('button');b.addEventListener('click',()=>{thock();const q=b.getAttribute('aria-pressed')!=='true';c.querySelectorAll('button').forEach(x=>x.setAttribute('aria-pressed',q&&x===b));box.querySelector('svg').innerHTML=q?'<mask id="dvm"><rect width="1536" height="1152" fill="#fff"/>'+DV[l].map(([x,y])=>`<circle cx="${x*15.36}" cy="${y*11.52}" r="52"/>`).join('')+'</mask><rect width="1536" height="1152" mask="url(#dvm)" fill="rgba(6,18,16,.78)"/>':'';});}});
+ c.append(el('p','hot-l','If you need it: in the US, the National Domestic Violence Hotline is <a href="tel:18007997233">800-799-7233</a>, at any hour.'));},
+rank(box,c){const m=el('i','rk-c');m.setAttribute('aria-hidden','true');box.append(m);c.insertAdjacentHTML('beforeend','<p class="rk-r" aria-live="polite"><strong></strong><span></span></p><input type="range" min="0" max="8" value="0" step="1" aria-label="Rank shown">');const r=c.querySelector('input'),set=n=>{r.setAttribute('aria-valuetext',RK[n][0]);c.querySelector('strong').textContent=RK[n][0];c.querySelector('.rk-r span').textContent=RK[n][1];
+ const k=8-n;let p='0 0';for(let i=0;i<8;i++){const j=Math.min(i,k-1),t=i?RB[Math.min(i-1,k-1)]:0,b=RB[j<0?0:j];p+=k?`,${RX[j]}% ${i>k-1?RB[k-1]:t}%,${RX[j]}% ${b}%`:',0 0,0 0';}p+=k?`,0 ${RB[k-1]}%`:',0 0';m.style.clipPath=`polygon(${p})`;};r.addEventListener('input',()=>set(+r.value));set(0);c.append(note('Digital version. On the real board, residents wrote these on paper hearts.'));},
+plan(box,c){let held=null;const done=new Set(),q=el('p','say'),a=el('div','ap-a'),say=t=>{q.textContent=t;},W=[];q.setAttribute('aria-live','polite');a.setAttribute('role','group');a.setAttribute('aria-label','Abilities');const START='Pick an ability, then place it on a warning sign.';say(START);
+ const hold=k=>{held=k;a.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));box.classList.toggle('holding',!!k);};
+ const place=i=>{const t=TG[i],b=W[i];if(!held){say('“'+t.q+'” Pick an ability first.');return;}const n=AB[held][0],ok=t.ok[held];if(!ok){say(`${n} on “${t.q}” Not quite. Try another ability.`);pop(b,[{transform:'translate(-50%,-50%)'},{transform:'translate(-64%,-50%)'},{transform:'translate(-36%,-50%)'},{transform:'translate(-50%,-50%)'}]);hold(null);return;}
+  thock();done.add(i);b.classList.add('done');b.innerHTML=`<img src="${M}i-${held}.webp" alt="">`;b.setAttribute('aria-label',t.q+' Solved with '+n);say(`${n}: ${ok}${done.size===TG.length?' That’s the whole map cleared.':''}`);hold(null);};
+ Object.entries(AB).forEach(([k,[n,d]])=>{const b=btn('',`<img src="${M}i-${k}.webp" alt="" draggable="false"><span><b>${n}</b>${d}</span>`);b.dataset.k=k;b.setAttribute('aria-pressed','false');let drag=false;
+  b.addEventListener('click',()=>{if(drag){drag=false;return;}thock();const on=held!==k;hold(on?k:null);say(on?n+' selected. Which problem does it solve?':START);});
+  b.addEventListener('pointerdown',e=>{if(e.pointerType!=='mouse'||e.button)return;const x0=e.clientX,y0=e.clientY;let g=null;const mv=m=>{if(!g&&Math.hypot(m.clientX-x0,m.clientY-y0)>6){g=el('img','ap-g');g.src=M+'i-'+k+'.webp';art.append(g);hold(k);}if(g)g.style.transform=`translate(${m.clientX-28}px,${m.clientY-28}px)`;},up=m=>{removeEventListener('pointermove',mv);removeEventListener('pointerup',up);if(!g)return;g.remove();drag=true;setTimeout(()=>drag=false,50);const h=document.elementFromPoint(m.clientX,m.clientY),t=h&&h.closest('.ap-w');t?place(+t.dataset.t):hold(null);};addEventListener('pointermove',mv);addEventListener('pointerup',up);});a.append(b);});
+ TG.forEach((t,i)=>{const b=btn('ap-w');b.dataset.t=i;b.style.left=t.x+'%';b.style.top=t.y+'%';b.setAttribute('aria-label',t.q);b.addEventListener('click',()=>place(i));box.append(b);W.push(b);});
+ const r=btn('lnk','Clear the map');r.addEventListener('click',()=>{done.clear();W.forEach((b,i)=>{b.classList.remove('done');b.innerHTML='';b.setAttribute('aria-label',TG[i].q);});hold(null);say(START);});c.append(a,q,r,note('Digital version. The real map used paper cards.'));},
+ach(box,c){const o=el('p','toast'),L=el('ul','ach-l');o.setAttribute('aria-live','polite');box.classList.add('cut');const Q=spots(box,[[8.4,24,24.5,10.5,'XP Gained!','College Survival 101.'],[37.4,14.5,24,10,'Food Acquired!','Master your meal plan.'],[68.2,18.5,24,10.5,'What a Deal!','Save your diamonds.'],[15.6,63,22,9.8,'New Biome Found!','Go touch some NYC grass.'],[41.6,54.8,20.4,9.2,'Spawn Point Set!','Your 182 survival guide.'],[71.6,54.6,21,10,'Multiplayer Unlocked!','There’s more to college than class.']],'spot',L,(t,d)=>{o.innerHTML=`<b>${t}</b>${d}`;o.classList.add('on');pop(o,[{transform:'translateX(110%)'},{transform:'none'}],{duration:420});});box.append(o);c.append(L,note('The pop-ups are digital. The board was paper.'));Q[0].f();},
+ench(box,c){const L=el('ul','enc');const Q=spots(box,[[23.4,28,11.8,14,'Protection IV','Set boundaries.'],[69,29.5,12,14,'Efficiency V','Plan your week.'],[24,51.4,12,14,'Unbreaking III','Keep going.'],[73.5,54,12.3,14,'Fortune III','Find opportunities.'],[48.5,67.3,11.6,14,'Mending','Take breaks.']],'spot glint',L);c.append(L,note('The glow is digital. The board was paper.'));Q[0].f();},
+craft(box,c){const has=new Set(),w=el('div','cr','<div class="cr-g"></div><span class="cr-ar" aria-hidden="true"></span><div class="cr-o"></div><p class="cr-m" aria-live="polite"></p><div class="cr-i" role="group" aria-label="Ingredients"></div>'),q=s=>w.querySelector(s);for(let i=0;i<9;i++)q('.cr-g').append(el('span'));
+ const f=()=>{[...q('.cr-g').children].forEach((s,i)=>{const k=Object.keys(CR).find(z=>CR[z][1]===i);s.innerHTML=k&&has.has(k)?`<img src="${M}c-${k}.webp" alt="${CR[k][0]}">`:'';});w.querySelectorAll('.cr-i button').forEach(b=>b.setAttribute('aria-pressed',has.has(b.dataset.k)));const m=Object.keys(CR).filter(k=>!has.has(k)),d=!m.length;w.classList.toggle('done',d);q('.cr-o').innerHTML=d?`<img src="${M}c-you.webp" alt="A red heart labeled You">`:'';q('.cr-m').textContent=d?'You! If you ever need more than a toolkit, call or text 988 in the US, any time.':has.size?MISS[m[0]]:'Add all five ingredients.';};
+ Object.entries(CR).forEach(([k,[n]])=>{const b=btn('',`<img src="${M}c-${k}.webp" alt=""><span>${n}</span>`);b.dataset.k=k;b.addEventListener('click',()=>{thock();has.has(k)?has.delete(k):has.add(k);f();});q('.cr-i').append(b);});f();c.append(w,note('This grid is digital. The board was paper.'));}};
 
-const vis=()=>{if(!art.hidden){pop0=-1;frame();}};new MutationObserver(vis).observe(art,{attributes:true,attributeFilter:['hidden']});rm.addEventListener('change',()=>location.reload());vis();
+/* ---- the door ---- */
+const ent=$('.ent'),cam=$('#cam'),leaf=$('#leaf'),door=$('#entph'),hot=$('#hot');let busy=false;
+leaf.append(hot,$('#handle'));
+K.forEach(k=>{const s=SEM[k],[x,y,w,h]=s.tag,L=.3885*1560,T=.0316*1834,W=.4103*1560,H=.8353*1834,b=btn('hot',`<span>${s.n}</span>`);b.dataset.s=k;b.setAttribute('aria-label',`${s.n}, ${s.d}. Open the door to this semester`);b.style.cssText=`left:${(x-L)/W*100}%;top:${(y-T)/H*100}%;width:${w/W*100}%;height:${h/H*100}%`;hot.append(b);b.addEventListener('click',()=>{thock();enter(k);});});
+const lit=s=>$$('.hot,.tab').forEach(b=>b.classList.toggle('lit',b.dataset.s===s));
+[hot,$('#tabs')].forEach(b=>{['pointerover','focusin'].forEach(t=>b.addEventListener(t,e=>{const q=e.target.closest('[data-s]');if(q){lit(q.dataset.s);$('#entb').src=M+SEM[q.dataset.s].lead+'-s.webp';}}));['pointerout','focusout'].forEach(t=>b.addEventListener(t,()=>lit('')));});
+$('#handle').addEventListener('click',()=>{thock();enter(S||K[0]);});
+const top=()=>ro.getBoundingClientRect().top+scrollY-bar()+1;
+function enter(k){if(busy)return;const e=ent.getBoundingClientRect(),near=e.bottom>innerHeight*.55,t=()=>room.focus({preventScroll:true});
+ if(!near){sem(k);const y=top();if(scrollY>y+room.offsetHeight*.45||scrollY<y-40)scrollTo({top:y,behavior:still()?'auto':'smooth'});return;}
+ if(still()){sem(k);scrollTo({top:top(),behavior:'auto'});t();return;}
+ busy=true;sem(k,{force:true});$('#entin').style.background=getComputedStyle(room).backgroundColor;$('#entb').src=M+SEM[k].lead+'-s.webp';
+ const c=ent.clientWidth,h=ent.clientHeight,w=door.offsetWidth,H=door.offsetHeight,dx=door.offsetLeft+w*.594,dy=door.offsetTop+H*.45,Z=Math.max(c/(w*.41),h/(H*.835))*1.08;
+ ent.classList.add('going');leaf.animate([{transform:leaf.style.transform||'perspective(1500px) rotateY(0deg)'},{transform:'perspective(1500px) rotateY(86deg)'}],{duration:620,easing:'cubic-bezier(.45,.05,.3,1)',fill:'forwards'});
+ cam.style.transformOrigin=`${dx}px ${dy}px`;const a=cam.animate([{transform:'none'},{transform:'none',offset:.22},{transform:`translate(${c/2-dx}px,${h/2-dy}px) scale(${Z})`}],{duration:940,easing:'cubic-bezier(.5,0,.25,1)',fill:'forwards'});
+ a.onfinish=()=>{scrollTo({top:top(),behavior:'instant'});sem(k,{force:true});pop(room.querySelector('.rg'),[{opacity:0,transform:'scale(.975)'},{opacity:1,transform:'none'}],{duration:380});t();leaf.getAnimations().forEach(x=>x.cancel());a.cancel();ent.classList.remove('going');busy=false;swing();};}
+// scrolling past the door swings it open too, so nothing waits on a click
+let q=0;function swing(){if(art.hidden||busy||still())return;const p=clamp(scrollY/Math.max(1,ent.offsetHeight*.8));leaf.style.transform=p>.01?`perspective(1500px) rotateY(${(p*74).toFixed(2)}deg)`:'';}
+addEventListener('scroll',()=>{if(!q)q=requestAnimationFrame(()=>{q=0;swing();});},{passive:true});
+
+/* ---- two bowls ---- */
+let ts=0,td='allergen';const tbp=$('#tbp');
+tbp.innerHTML=TB.map(([f,,n,d])=>`<img src="${M+f}.webp" srcset="${M+f}-s.webp 820w, ${M+f}.webp 1536w" sizes="(max-width:900px) 100vw, 900px" width="1536" height="1152" alt="${n} version of the resource table. ${d}" loading="lazy">`).join('');
+$('#tbmfl').innerHTML=TB.map(([f,,n])=>`<button type="button" data-mf="${M+f}.webp" data-cap="Two Bowls, ${n}."></button>`).join('');
+TB.forEach(([f,,n],i)=>{const b=btn('tb-b',`<img src="${M+f}-s.webp" width="820" height="615" alt="" loading="lazy"><span>${n}</span>`);b.addEventListener('click',()=>{thock();const ks=Object.keys(TB[i][4]);table(i,ks.includes(td)?td:ks[0]);});$('#tbs').append(b);});
+Object.entries(TD).forEach(([k,[t]])=>{const li=el('li'),b=btn('',t);b.dataset.k=k;b.addEventListener('click',()=>{thock();table(TB[ts][4][k]?ts:TB.findIndex(x=>x[4][k]),k);});li.append(b);$('#tbl').append(li);});
+function table(i,k,init){ts=i;td=k;const [f,sn,n,d,sp]=TB[i];[...tbp.children].forEach((m,j)=>{m.classList.toggle('on',j===i);m.setAttribute('aria-hidden',j!==i);});[...$('#tbs').children].forEach((b,j)=>b.setAttribute('aria-pressed',j===i));
+ $('#tbn').innerHTML=`<b>${n}</b> ${d}`;const h=$('#tbhot');h.innerHTML='';Object.entries(sp).forEach(([q,[x,y,w,H]])=>{const b=btn('ths');b.style.cssText=`left:${x}%;top:${y}%;width:${w}%;height:${H}%`;b.setAttribute('aria-label',TD[q][0]);b.setAttribute('aria-pressed',q===k);b.addEventListener('click',()=>{thock();table(ts,q);});h.append(b);});
+ const o=$('#tbd');o.innerHTML=`<img src="${M}z_${sn}_${k}.webp" alt="${TD[k][2]}" loading="lazy"><figcaption><b>${TD[k][0]}.</b> ${TD[k][1]}</figcaption>`;$$('#tbl button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.k===k));if(!init)pop(o,[{opacity:0,transform:'translateY(12px) scale(.97)'},{opacity:1,transform:'none'}]);}
+table(0,'allergen',true);
+
+sem(K[0],{force:true});
+rm.addEventListener('change',()=>{leaf.style.transform='';swing();});
+new MutationObserver(()=>{if(!art.hidden)swing();}).observe(art,{attributes:true,attributeFilter:['hidden']});
 })();
-
 </script>
 <script>
 // ===== About: five interests are five strings. They start as straight lanes and run through everything after. Experience: the same five strings, over time and beside every role =====
