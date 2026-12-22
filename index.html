@@ -3060,7 +3060,7 @@ ab.addEventListener('click',e=>{const b=e.target.closest('[data-t]');if(b){const
 
 // ----- photographs hang on the strings: pull one and it swings back, click it and it turns over -----
 const photos=$$('.cb-ph');let open=null;
-function turn(f,focus=true){const was=open;open=was===f?null:f;[was,open].forEach(p=>{if(!p)return;const on=p===open,im=$('.cb-im',p),back=$('.cb-back',p);p.classList.toggle('bk',on);im.inert=on;back.inert=!on;if(focus&&(on||!open))setTimeout(()=>(on?$('.cb-tb',p):im).focus({preventScroll:true}),calm()?0:380);});
+function turn(f,focus=true){const was=open;open=was===f?null:f;[was,open].forEach(p=>{if(!p)return;const on=p===open,im=$('.cb-im',p),back=$('.cb-back',p);p.classList.toggle('bk',on);im.inert=on;back.inert=!on;if(focus&&(on||!open)){const el=on?$('.cb-tb',p):im,go=n=>{if((open===p)!==on)return;el.focus({preventScroll:true});if(document.activeElement!==el&&n)setTimeout(go,120,n-1);};setTimeout(go,calm()?0:380,6);}});
  Music.note(open?photos.indexOf(open)%5:0);
  if(open){const w=$('.cb-back',open).offsetWidth,c=still(open),mid=(c.l+c.r)/2;$('.cb-back',open).style.setProperty('--bx',clamp(mid,w/2+12,W-w/2-12)-mid+'px'); // a wide back stays on the screen
   const lim=$('.cb-pick').getBoundingClientRect().bottom+10;const b=still(open),h=$('.cb-back',open).offsetHeight,top=b.t+ab.getBoundingClientRect().top+(b.h-h)/2;if(top<lim)scrollBy({top:top-lim,behavior:calm()?'auto':'smooth'});}}
