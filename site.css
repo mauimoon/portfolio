@@ -145,11 +145,11 @@ a{color:inherit}
 
 /* ---------- site chrome ---------- */
 .bar{transition:background-color .3s,box-shadow .3s}
-body:not(.arrival) .bar{background:rgba(18,18,18,.94);box-shadow:0 1px 0 rgba(243,245,244,.08);padding-block:14px}
+body:not(.arrival) .bar{background:rgba(18,18,18,.975);box-shadow:0 1px 0 rgba(243,245,244,.08);padding-block:14px}
 body:not(.arrival) .home{opacity:1;pointer-events:auto}
 .bar span.s{font:500 15px/1 var(--text);padding:11px 13px;border-radius:9px;display:inline-flex;align-items:baseline}
 @media (max-width:760px){.bar span.s{padding:14px 8px;font-size:16px}}
-body:not(.arrival) .lede{opacity:0;pointer-events:none;transform:translate(-50%,-20px)}
+body:not(.arrival) .lede{opacity:0;visibility:hidden;pointer-events:none;transform:translate(-50%,-20px)}
 .pos{transition:opacity .9s var(--ease),visibility 0s}
 body:not(.arrival) .pos{opacity:0;visibility:hidden;transition:opacity .9s var(--ease),visibility 0s .9s}
 body:not(.arrival) .kb{transform:perspective(2400px) translateY(var(--sink,36svh)) rotateX(62deg) scale(.9);filter:brightness(.45)}
@@ -291,7 +291,7 @@ h1:focus,h2:focus{outline:none}
 @media(max-width:720px){.wf{grid-template-columns:1fr}}
 .wf-i{padding:16px 0 0;box-shadow:0 -1px 0 var(--line)}
 .wf-n{display:block;font:700 12.5px/1 var(--disp);color:var(--hi);letter-spacing:.02em;margin-bottom:9px}
-.wf-i h4{margin:0 0 8px;font:700 1.05rem/1.2 var(--disp);letter-spacing:-.01em;color:var(--ink)}
+.wf-i h3{margin:0 0 8px;font:700 1.05rem/1.2 var(--disp);letter-spacing:-.01em;color:var(--ink)}
 .wf-i p{margin:0;color:var(--soft);font-size:14.5px;line-height:1.5}
 .dtl{list-style:none;margin:10px 0 22px;padding:0;display:flex;flex-direction:column;gap:6px}
 .dtl li{color:var(--mut);font-size:14px;line-height:1.5}
@@ -1476,3 +1476,12 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 ::view-transition-old(root){animation-duration:.14s}
 ::view-transition-new(root){animation-duration:.3s}
 @media (prefers-reduced-motion:reduce){::view-transition-group(*),::view-transition-old(*),::view-transition-new(*){animation:none!important}}
+
+/* the last step of a page always leads somewhere */
+.cx-end{margin-block:40px 0}
+#resident-assistant .ex-end .onward{margin-top:44px;max-width:900px}
+/* small things on the door keep their size; the area that answers a finger is larger */
+.hot::after{content:"";position:absolute;inset:-5px;border-radius:12px}
+.ths::after{content:"";position:absolute;inset:-12px -10px -4px}
+@media (min-width:761px){.cx-k{width:24px;margin-left:-12px}.cx-k::before{left:10px}.cx-k i{left:5px}.cx-k.on::before{left:8px}}
+@media (max-width:360px){.imp{grid-template-columns:minmax(0,1fr)}.imp dt{white-space:normal}}

@@ -95,13 +95,7 @@ const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const body=document.body,root=document.documentElement,kb=$('#kb'),enter=$('#enter'),keys=$$('.k');
 let mode='arrival',busy=false;
 
-// ----- size the board to the window -----
-function size(){const w=innerWidth,h=innerHeight,m=w<760;body.classList.toggle('m',m);
- const u=m?Math.min((w-24)/7.7,(h*.52)/6.25):Math.min((w-64)/16.8,(h*.6)/5.95,104);
- root.style.setProperty('--u',u.toFixed(2)+'px');
- const by=m?h*.62:h*.585;root.style.setProperty('--by',by+'px');
- root.style.setProperty('--sink',(m?h*.36:h*.37)+'px');}
-size();addEventListener('resize',size);
+// the board is sized by the short script at the top of index.html, before first paint
 
 // ----- key sound: a synthesized linear switch, off until the visitor turns it on -----
 // Reference: Meletrix Zoom75 TIGA, Arowana linear (HMX), ~45 gf actuation, 2 mm pre-travel, 4 mm total travel.
@@ -225,6 +219,7 @@ function show(r){
  $$('[data-nav]').forEach(a=>{const on=a.dataset.nav===r.v||(r.v==='project'&&a.dataset.nav==='work');if(on)a.setAttribute('aria-current','page');else a.removeAttribute('aria-current');});
  document.title=home?HOME_T:r.v==='project'?P.find(p=>p.id===r.id).name+' · Jazelle Dayeck':r.v[0].toUpperCase()+r.v.slice(1)+' · Jazelle Dayeck';
  const ld=r.v==='project'&&$('#'+r.id+' .lead');descEl.content=ld?ld.textContent:HOME_D;
+ $$('.view:not([hidden]) video[data-poster]').forEach(v=>{v.poster=v.dataset.poster;delete v.dataset.poster;});
  closeMenu();setHH();root.classList.remove('deep');}
 function headingFor(r){if(r.v==='project')return document.getElementById(r.id+'-h');if(r.v==='home')return enter;const v=document.getElementById(r.v);return v&&v.querySelector('h1');}
 function render(first){const r=parse(),from=cur,saved=visit();here=location.hash;
@@ -567,7 +562,7 @@ function sem(k,o={}){if(!K.includes(k))return;const s=SEM[k],same=k===S;S=k;ro.d
  $('#rh').innerHTML=(k==='squid'?`<div class="rh-t">${card(s)}</div>`:`<div class="rh-t"><p class="when">${s.w}</p><h3>${s.n}</h3></div><p class="big">${s.i}</p>`)+ctx;
  if(k==='squid'){const v=$('#inv'),b=v.querySelector('button'),set=q=>{v.classList.toggle('up',q);b.setAttribute('aria-expanded',q);b.setAttribute('aria-label',q?'Turn the invitation back over':'Turn over the invitation');};b.addEventListener('click',()=>{thock();set(!v.classList.contains('up'));});if(still()||o.force)set(true);else setTimeout(()=>set(true),420);}
  ph.innerHTML='';s.p.forEach(p=>{const li=el('li');const row=el('div','prs');li.append(row);
-  p.ph.forEach((f,i)=>{const b=btn('th',im(f,'s')+(i?'':`<span class="lb">${p.b?`<i>${p.b}</i>`:''}${short(p)}<em>${p.ph.length>1?p.ph.length+' photos':'1 photo'}</em></span>`));b.dataset.p=f;b.style.setProperty('--ar',PH[f][0]/PH[f][1]);if(!i)b.classList.add('th1');b.setAttribute('aria-label',short(p)+'. '+PH[f][3]);b.addEventListener('click',()=>{thock();show(f,{from:b});if(innerWidth<=900)st.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'});});row.append(b);});ph.append(li);});
+  p.ph.forEach((f,i)=>{const b=btn('th',im(f,'s')+(i?'':`<span class="lb">${p.b?`<i>${p.b}</i>`:''}${short(p)}<em>${p.ph.length>1?p.ph.length+' photos':'1 photo'}</em></span>`));b.dataset.p=f;b.style.setProperty('--ar',PH[f][0]/PH[f][1]);if(!i)b.classList.add('th1');b.setAttribute('aria-label',(i?short(p):(p.b?p.b+' ':'')+short(p)+(p.ph.length>1?' '+p.ph.length+' photos':' 1 photo'))+'. '+PH[f][3]);b.addEventListener('click',()=>{thock();show(f,{from:b});if(innerWidth<=900)st.scrollIntoView({block:'nearest',behavior:still()?'auto':'smooth'});});row.append(b);});ph.append(li);});
  $('#mfl').innerHTML=s.p.flatMap(p=>p.ph).map(f=>`<button type="button" data-mf="${M+f}.webp" data-cap="${PH[f][3]}"><img alt="${PH[f][2]}"></button>`).join('');
  
  show(s.lead,{quiet:true});
