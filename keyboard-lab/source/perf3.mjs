@@ -1,0 +1,14 @@
+// perfkb.mjs : same page, five keyboards. Phone load on a slow connection, then a burst of presses on desktop.
+import {createRequire} from 'module';const {chromium}=createRequire('/home/user/tools/x.js')('playwright');import fs from 'fs';
+const b=await chromium.launch(),R={},med=a=>a.sort((x,y)=>x-y)[a.length>>1];
+await Promise.all(process.argv[2].split(',').map(async v=>{if(v==='x')v='';const r=R[v||'current']={},lcp=[],kb=[];
+ for(let i=0;i<2;i++){const c=await b.newContext({viewport:{width:390,height:844},deviceScaleFactor:3,isMobile:true,hasTouch:true}),p=await c.newPage(),s=await c.newCDPSession(p);await s.send('Network.enable');await s.send('Network.emulateNetworkConditions',{offline:false,latency:150,downloadThroughput:1.6e6/8,uploadThroughput:7.5e5/8});await s.send('Emulation.setCPUThrottlingRate',{rate:4});
+  let n=0,art=0;const id={};s.on('Network.responseReceived',e=>id[e.requestId]=e.response.url);let done=0,t0=0;s.on('Network.requestWillBeSent',e=>{t0=t0||e.timestamp;});s.on('Network.loadingFinished',e=>{const u=id[e.requestId]||'';if(v?u.endsWith('/lab/'+v+'.webp'):/media\/keys/.test(u))done=e.timestamp-t0;n+=e.encodedDataLength;if(/media\/keys|lab\/[a-z]{1,2}\.webp|case-/.test(id[e.requestId]||''))art+=e.encodedDataLength;});
+  await p.addInitScript(()=>{window.__l=0;new PerformanceObserver(l=>l.getEntries().forEach(e=>window.__l=e.startTime)).observe({type:'largest-contentful-paint',buffered:true});});
+  if(v)await p.route('**/media/keys/jelly.webp',r=>r.abort());await p.goto(`http://localhost:8130/?kb=${v}`,{waitUntil:'load',timeout:90000});await p.waitForTimeout(1500);lcp.push(done*1000);kb.push(art/1024);await c.close();}
+ r['slow phone, keys arrive s']=+(med(lcp)/1000).toFixed(2);r['key art KB']=Math.round(med(kb));
+ const p=await b.newPage({viewport:{width:1440,height:900}}),s=await p.context().newCDPSession(p);await p.goto(`http://localhost:8130/?kb=${v}`);await p.waitForTimeout(2600);await s.send('Performance.enable');
+ const M=async()=>Object.fromEntries((await s.send('Performance.getMetrics')).metrics.map(m=>[m.name,m.value])),a=await M();
+ const f=await p.evaluate(async()=>{const K=[...document.querySelectorAll('.k')].slice(0,40),T=[];let go=1,l=performance.now();const t=n=>{T.push(n-l);l=n;go&&requestAnimationFrame(t);};requestAnimationFrame(t);for(const k of K){k.classList.add('down');await new Promise(r=>setTimeout(r,60));k.classList.remove('down');}await new Promise(r=>setTimeout(r,600));go=0;T.sort((a,b)=>a-b);return{p95:T[Math.floor(T.length*.95)],over:T.filter(x=>x>34).length,n:T.length};});const z=await M();
+ r['main thread ms per press']=+(((z.TaskDuration-a.TaskDuration)*1000)/40).toFixed(1);r['p95 frame ms']=+f.p95.toFixed(1);r['frames over 34ms']=`${f.over}/${f.n}`;await p.close();}))
+await b.close();console.table(R);fs.writeFileSync('perf-'+process.argv[2].replace(/,/g,'')+'.json',JSON.stringify(R,null,1));
