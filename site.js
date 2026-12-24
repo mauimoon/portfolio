@@ -331,7 +331,7 @@ if(dlg){
 // ----- go -----
 setHH();render(true);
 // the first covers on the Work page, once the keyboard has settled
-if(mode==='arrival')setTimeout(()=>{const f=()=>$$('.ws img').slice(0,2).forEach(i=>{i.loading='eager';});'requestIdleCallback'in window?requestIdleCallback(f):f();},2200);
+if(mode==='arrival')setTimeout(()=>{const f=()=>$$('.ws img').slice(0,3).forEach(i=>{i.loading='eager';});'requestIdleCallback'in window?requestIdleCallback(f):f();},2200);
 if(mode==='arrival'){setTimeout(()=>body.classList.remove('arrive'),1900);}else body.classList.remove('arrive');
 
 }
