@@ -1528,15 +1528,12 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 .cb .mx-pro{font-size:clamp(1.2rem,1rem + .8vw,1.6rem);line-height:1.35;margin-top:18px;max-width:30em;text-wrap:pretty}
 /* Experience: one staff that runs down the page. --sp is one staff space, --pl the room left of the staff */
 .cx>:is(.cx-score,.cb-pick,.cx-rows,.cb-cv),.cx .cx-lede{display:none!important}
-.cx .mx-now{margin-top:26px;font-size:17px}.cb .mx-now h2{font:600 17px/1.5 var(--text);letter-spacing:0;color:var(--now)}
-.mx-now ul{margin:0;padding:0;list-style:none}.mx-now li{padding:2px 0;line-height:1.45}.mx-now span{color:var(--soft)}
-.score{--sp:17px;--u:17;--pl:28px;--sw:128px;--gap:52px;margin-top:clamp(28px,3.4vw,48px)!important;padding-bottom:40px}
+.score{--sp:17px;--u:17;--pl:84px;--sw:184px;--gap:52px;margin-top:clamp(28px,3.4vw,48px)!important;padding-bottom:40px}
 .notekey{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;margin:0 0 clamp(36px,4vw,56px);font-size:15px;line-height:1.35;color:var(--soft)}
 .notekey p{color:var(--ink)}.notekey ul{display:flex;flex-wrap:wrap;gap:14px 30px;margin:0;padding:0;list-style:none}
 .notekey li{display:flex;align-items:center;gap:11px}
 .kn{display:block;flex:none;width:auto;height:18px;fill:var(--ink);overflow:visible}.notekey li:first-child .kn{height:13px}.notekey .live{color:var(--now)}.notekey .live .kn{fill:var(--now);height:40px;margin-block:-8px}
 .stave{position:relative;padding:34px 0 36px}
-.stave::before{content:"";position:absolute;left:var(--pl);top:0;bottom:0;width:calc(var(--sp)*4 + 1.4px);background:repeating-linear-gradient(90deg,var(--staff) 0 1.4px,transparent 1.4px var(--sp))}
 /* the score ends the way scores end: a thin line and a thick one */
 .stave::after{content:"";position:absolute;left:var(--pl);bottom:0;width:calc(var(--sp)*4 + 1.4px);height:12px;background:linear-gradient(var(--staff),var(--staff)) bottom/100% 5px no-repeat,linear-gradient(var(--staff),var(--staff)) top/100% 1.6px no-repeat}
 .turn{transform:scale(calc(var(--u)/250)) rotate(90deg)}
@@ -1558,14 +1555,11 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 .rl .bd{max-width:60ch}.rl .bd a{display:inline-block;padding:8px 0 4px;color:var(--ink);text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:4px}
 .rl figure img{width:min(100%,calc(100px*var(--r)));margin-left:auto}
 .rl:is(:hover,:focus-within) h3{text-decoration-color:var(--now)}.rl:is(:hover,:focus-within) .hop{transform:translateY(-60px)}
-@media (min-width:1100px){.cx .cx-top .x{grid-column:1/11}.cx .cx-top .cb-ph{grid-column:11/13}.cx-top .x{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:56px;grid-template-rows:auto 1fr}.cx-top .mx-now{grid-column:2;grid-row:1/3;margin-top:12px}.cx-top .mx-pro{grid-column:1;grid-row:2}}
-@media (max-width:1099px){.score{--sp:15px;--u:15;--pl:24px;--sw:112px;--gap:32px}.rl{grid-template-columns:minmax(0,1fr) 110px}.rl .bd{grid-column:1;margin-top:10px}.rl figure{grid-column:2;grid-row:1/3}}
-@media (min-width:761px) and (max-width:1099px){.cx .cx-top .x{grid-column:1/10}.cx .cx-top .cb-ph{grid-column:10/13}}
+@media (max-width:1099px){.score{--sp:15px;--u:15;--pl:60px;--sw:148px;--gap:32px}.rl{grid-template-columns:minmax(0,1fr) 110px}.rl .bd{grid-column:1;margin-top:10px}.rl figure{grid-column:2;grid-row:1/3}}
 @media (max-width:760px){
- .cb.cx .cx-top .cb-ph,.cx .mx-now{display:none!important}
- .score{--sp:10px;--u:10;--pl:6px;--sw:56px;--gap:16px}.stave::before,.stave::after{width:calc(var(--sp)*4 + 1.2px)}
+ .score{--sp:10px;--u:10;--pl:6px;--sw:56px;--gap:16px}.notekey{padding-left:calc(var(--sw) + var(--gap))}
  .rl{display:block;padding-bottom:36px}.rl .bd{margin-top:8px}.rl figure{display:none}.mz svg{top:calc(19px - var(--sp)*.59)}
- .notekey{display:block}.notekey p br{display:none}.notekey ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:14px}.kn{height:15px}.notekey li:first-child .kn{height:11px}.notekey .live .kn{height:33px}
+ .notekey{display:block}.notekey p br{display:none}.notekey ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 10px;margin-top:12px;font-size:14px}.notekey li{gap:8px}.kn{height:15px}.notekey li:first-child .kn{height:11px}.notekey .live .kn{height:33px}
 }
 @media (prefers-reduced-motion:reduce){.hop{transition:none}.rl:is(:hover,:focus-within) .hop{transform:none}}
 /* ---------- About, Quiet Lines ----------
@@ -1585,7 +1579,9 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 .bf figure{margin-inline:0}.bf blockquote{margin:0}.bf blockquote p{font-size:clamp(1.375rem,1.05rem + 1.05vw,1.9rem);line-height:1.36;text-indent:-.42em;text-wrap:pretty}.bf blockquote p::before{content:"“"}.bf blockquote p::after{content:"”"}
 .cb .bf figure{margin-block:clamp(56px,6.4vw,104px)!important}.bf blockquote p{font-size:clamp(1.5rem,1.1rem + 1.35vw,2.25rem)!important;line-height:1.34!important}
 .bf figcaption{margin-top:20px;font-size:15px;color:var(--soft)}
-@media (min-width:1100px){.bf{margin-top:clamp(56px,5vw,80px)}.bf>*{max-width:min(48rem,60%)}}
+@media (min-width:1100px){.bf{margin-top:clamp(56px,5vw,80px)}.bf>*{max-width:min(48rem,60%)}
+ .bf>.bf-q{max-width:none;display:grid;grid-template-columns:min(48rem,60%) minmax(0,1fr);align-items:center;margin-block:clamp(48px,5vw,80px)!important}.cb .bf .bf-q figure{margin-block:0!important}.bf .ph-class{width:min(66%,350px)!important;justify-self:end!important}}
+@media (max-width:1099px){.cb .bf .bf-q figure:first-child{margin-bottom:28px!important}.cb .bf .ph-class{margin-block:0!important;width:min(62%,320px)!important}}
 .nw{white-space:nowrap}
 /* where a chapter of life changes, a score draws a thin double barline */
 .sys.early::after{content:"";position:absolute;left:var(--pl);top:5px;width:calc(var(--sp)*4 + 1.4px);height:1.6px;background:var(--staff)}
@@ -1601,6 +1597,20 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 
 /* below the wide layout the words come before the graduation photograph, so the years stay in order */
 @media (max-width:1099px){.b3 .cb-g{display:flex;flex-direction:column}.b3 .ph-speech{order:1}}
+.cx-tools{margin-top:56px}.cx-tools h2{font:700 clamp(1.5rem,1.2rem + 1vw,2.1rem)/1.1 var(--disp);letter-spacing:-.03em;margin:0 0 18px}.cx-tools>div{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,17rem),1fr));gap:20px clamp(20px,3vw,44px)}.cx-tools p{font-size:17px;line-height:1.55;color:var(--soft);margin:0}.cx-tools b{display:block;color:var(--ink);font-weight:600;margin-bottom:4px}
 .b8 .ed b{display:block;font-weight:600;margin-bottom:4px}.b5 .s1 .bf-r{margin:16px 0 0}
 @media (min-width:1100px){.b8 .lf{grid-column:1/7}.b8 .ed{grid-column:7/13;margin-top:0!important}}
+
+/* the five lines of About go on into Experience: level at the end of one page, round a bend, and down as the staff of the other */
+.cx{position:relative}.xl{position:absolute;left:0;top:0;z-index:0;overflow:visible;pointer-events:none}.xl path,.carry path{fill:none;stroke-width:1.8;stroke-linejoin:round;opacity:.9}
+.cx>.score{position:relative;z-index:1}
+@media (min-width:761px){.score .notekey{padding-left:calc(var(--sw) + var(--gap));align-content:flex-start}}
+/* while a page changes, one drawing holds the lines for both, behind the words and photographs of each */
+.carry{position:fixed;inset:0;width:100%;height:100%;z-index:-1;pointer-events:none;overflow:hidden}
+.carry-ph{position:fixed;left:0;top:0;z-index:2;max-width:none;object-fit:cover;transform-origin:0 0;pointer-events:none}.bridging :is(.b9 .w2,.cx-top .cb-ph) img:not(.carry-ph){visibility:hidden}
+.carrying :is(.view,.cb){background:none!important}.carrying :is(.cb-th,.xl .in),.whole .xl{visibility:hidden}.carrying .cb-leg{display:none!important}.carrying{overflow-x:clip}
+.view.leaving{position:fixed;left:0;right:0;pointer-events:none}
+
 @media (min-width:1100px){.cb-hero h1{max-width:none}.cb-hero .mx-pro{max-width:38em}}
+/* the introduction as it first stood: words left, photograph at the eighth column with its caption under it, five level lines into it */
+.cx-top .mx-pro{font-size:clamp(1.25rem,1.05rem + .9vw,1.75rem);margin-top:16px;max-width:24em}

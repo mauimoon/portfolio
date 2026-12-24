@@ -44,11 +44,63 @@ const years=[...new Set(R.map(r=>r.year))];
 const small=(type,held)=>`<svg class="kn" viewBox="-150 -20 ${type==='whole'?300:1180} ${held?1420:type==='whole'?460:640}" aria-hidden="true"><g transform="rotate(90)">${note(type,0,held)}</g></svg>`;
 const PRO='Creative strategy, brand and experiential marketing, live experiences, gaming, esports and analytics.';
 $('#exp-h').insertAdjacentHTML('afterend',`<p class="mx-pro">${PRO}</p>`);
-$('.cx-top .x',exp).insertAdjacentHTML('beforeend',`<div class="mx-now"><h2>Now</h2><ul>${R.filter(r=>r.live&&+r.year>today.getFullYear()-4).map(r=>`<li>${r.role}, <span>${r.org}</span></li>`).join('')}</ul></div>`);
 $('.cx-top',exp).insertAdjacentHTML('afterend',`<div class="score wrap"><div class="notekey"><p>The longer the role, <br>the longer the note.</p><ul>${KIND.map(k=>`<li>${small(k[1])}<span>${k[2]}</span></li>`).join('')}<li class="live">${small('half',true)}<span>Still going</span></li></ul></div><div class="stave"><svg class="clef" aria-hidden="true"><path class="turn" d="${GLYPH.gClef}"/></svg>
 ${years.map((y,i)=>{const S=R.filter(r=>r.year===y);return`<section class="sys${i===years.length-1?' fin':''}${S[0].early?' early':''}" aria-labelledby="y-${i}"><h2 id="y-${i}">${S.length===1&&S[0].open&&!S[0].when.includes('–')?'Since ':''}${y}</h2>${S.map(entry).join('')}${S[0].early?MORE:''}</section>`;}).join('')}</div><p class="cb-credit">Music symbols from <a href="https://github.com/steinbergmedia/bravura" rel="noopener">Bravura</a> by Steinberg, SIL Open Font License.</p></div>`);
 
 // ----- #experience-lux and the like go to one role -----
 const go=()=>{const m=location.hash.match(/^#experience-(\w+)$/),b=m&&$('#m-'+m[1]);if(!b)return;setTimeout(()=>{scrollTo({top:b.getBoundingClientRect().top+scrollY-120,behavior:'auto'});$('h3',b).focus({preventScroll:true});},260);};
 addEventListener('hashchange',go);go();
+
+// ----- the staff itself: the five lines of About come in level from the left, turn together and run down the page -----
+const NS='http://www.w3.org/2000/svg',cxp=$('.cx',exp),stave=$('.stave',exp),xl=document.createElementNS(NS,'svg');xl.setAttribute('class','xl');xl.setAttribute('aria-hidden','true');cxp.prepend(xl);
+const COLOR=Staff.color;let lines=[];
+xl.innerHTML=`<defs>${COLOR.map((c,i)=>`<linearGradient id="xl${i}" gradientUnits="userSpaceOnUse" x1="0" x2="0"><stop stop-color="${c}"/><stop offset="1" stop-color="${c}" stop-opacity=".6"/></linearGradient>`).join('')}</defs>${COLOR.map(c=>`<path class="in" stroke="${c}"/>`).join('')}${COLOR.map((c,i)=>`<path stroke="url(#xl${i})"/>`).join('')}`;
+const trace=P=>'M'+P.map(p=>p[0].toFixed(1)+' '+p[1].toFixed(1)).join('L');
+const anchor=$('.cx-top .cb-ph img',exp);
+let staff=[];
+function rule(){if(!cxp.clientWidth)return;const o=cxp.getBoundingClientRect(),b=stave.getBoundingClientRect(),f=anchor.getBoundingClientRect(),cs=getComputedStyle(stave),sp=parseFloat(cs.getPropertyValue('--sp')),x0=b.left-o.left+parseFloat(cs.getPropertyValue('--pl'))+.7,top=b.top-o.top,end=b.bottom-o.top-1;
+ // the introduction: five straight lines from the edge of the page into the photograph
+ lines=COLOR.map((_,i)=>{const y=f.top-o.top+f.height*(.657+.065*i);return[[-30,y],[f.left-o.left+f.width/2,y]];});
+ // further down the same five come back in from that edge, as the next system of a score does, and turn down into the staff.
+ // They have gone round once out of sight, so Perform is now the inside line of the bend
+ const cx=Math.min(x0-24,Math.max(2,x0-52));
+ staff=COLOR.map((_,i)=>{const x=x0+i*sp,q=x-cx,P=[[-30,top-q],[cx,top-q]];for(let k=1;k<=24;k++){const a=k/24*Math.PI/2;P.push([cx+q*Math.sin(a),top-q*Math.cos(a)]);}for(let y=top+40;y<end;y+=40)P.push([x,y]);P.push([x,end]);return P;});
+ xl.setAttribute('width',o.width);xl.setAttribute('height',o.height);
+ const all=[...lines,...staff];$$('path',xl).forEach((p,i)=>p.setAttribute('d',trace(all[i])));$$('linearGradient',xl).forEach(g=>{g.setAttribute('y1',top);g.setAttribute('y2',top+620);});}
+new ResizeObserver(rule).observe(cxp);new ResizeObserver(rule).observe(anchor);addEventListener('resize',rule);document.fonts.ready.then(rule);
+
+// ----- changing page: the photograph is the bridge -----
+// The Coinbase photograph closes About and opens Experience. It crosses from one place to the other with the five lines
+// still running through it, and the lines behind it bend from the end of one page into the staff of the next.
+// When it is not on screen, each line bends from where it is to where it will be.
+const about=$('#about'),svg=document.createElementNS(NS,'svg');svg.setAttribute('class','carry');svg.setAttribute('aria-hidden','true');svg.innerHTML=COLOR.map(c=>`<path stroke="${c}"/>`).join('');
+const photo=anchor.cloneNode();photo.removeAttribute('loading');photo.className='carry-ph';photo.alt='';
+const bridge=$('.b9 .w2 img',about),box=v=>{const q=(v==='about'?bridge:anchor).getBoundingClientRect();return{x:q.left,y:q.top,w:q.width,h:q.height};};
+const seen=v=>{const r=(v==='about'?$('.cb-a',about):cxp).getBoundingClientRect(),L=v==='about'?Staff.runs().map(({P})=>P.map(p=>[p.x+p.dx,p.y+p.dy])):box(v).y+box(v).h>0?lines:staff;return L.map(P=>P.map(p=>[p[0]+r.left,p[1]+r.top]));};
+const mean=a=>a.reduce((x,y)=>x+y,0)/a.length,ease=t=>t<.5?4*t*t*t:1-(2-2*t)**3/2,soft=t=>t*t*(3-2*t);
+// the part of a line that is on screen, as a fixed number of evenly spaced points
+function part(P,n=140,m=20){const H=innerHeight,W=innerWidth,on=p=>p[1]>-m&&p[1]<H+m&&p[0]>-40&&p[0]<W+40;let a=P.findIndex(on),b=P.findLastIndex?P.findLastIndex(on):P.length-1-[...P].reverse().findIndex(on);if(a<0||b<=a)return null;P=P.slice(Math.max(0,a-1),b+2);
+ const S=[0];for(let i=1;i<P.length;i++)S.push(S[i-1]+Math.hypot(P[i][0]-P[i-1][0],P[i][1]-P[i-1][1]));const out=[];let j=0;for(let k=0;k<n;k++){const s=S[S.length-1]*k/(n-1);while(j<S.length-2&&S[j+1]<s)j++;const u=(s-S[j])/((S[j+1]-S[j])||1);out.push([P[j][0]+(P[j+1][0]-P[j][0])*u,P[j][1]+(P[j+1][1]-P[j][1])*u]);}return out;}
+// halfway through a change the bends are eased, so a line never shows a corner
+function relax(P,f){if(f<.02)return P;let Q=P;for(let n=0;n<3;n++)Q=Q.map((_,i)=>{const r=Math.min(7,i,Q.length-1-i);let x=0,y=0;for(let k=-r;k<=r;k++){x+=Q[i+k][0];y+=Q[i+k][1];}return[x/(2*r+1),y/(2*r+1)];});return P.map((p,i)=>[p[0]+(Q[i][0]-p[0])*f,p[1]+(Q[i][1]-p[1])*f]);}
+let stop=null;
+Staff.carry=(from,to,apply)=>{if(stop)stop();if(!(from==='about'&&to==='experience'||from==='experience'&&to==='about')||/^#experience-/.test(location.hash))return false;
+ const F=$('#'+from),T=$('#'+to),y=scrollY,top=F.getBoundingClientRect().top,A=seen(from),a0=box(from),W=document.documentElement.clientWidth,H=innerHeight,root=document.documentElement;if(!A.length)return false;
+ apply();Staff.sync();rule();const B=seen(to),b0=box(to);if(!B.length)return true;
+ F.hidden=false;F.inert=true;F.classList.add('leaving');F.style.top=top+'px';document.body.append(svg);root.classList.add('carrying');root.classList.toggle('whole',(from==='experience'?a0:b0).y+(from==='experience'?a0:b0).h<=0);
+ const ab=from==='about'?A:B,ex=from==='about'?B:A,pa=from==='about'?a0:b0,pe=from==='about'?b0:a0,path=$$('path',svg),near=q=>q.w&&q.y>-q.h*.8&&q.y<H*1.05,cross=near(pa)&&near(pe),ms=cross?1300:1000;let a,b;
+ if(cross){const mid=pa.x+pa.w/2,m=H*.5,tail=(P,k)=>Array.from({length:k},(_,n)=>{const u=n/(k-1)*(P.length-1),q=Math.min(P.length-2,u|0);return P.length<2?P[0]:[P[q][0]+(P[q+1][0]-P[q][0])*(u-q),P[q][1]+(P[q+1][1]-P[q][1])*(u-q)];});
+  // each line in two halves, before and after the photograph; on Experience it ends behind the photograph
+  const one=ab.map(P=>{let k=P.length-1;while(k&&P[k][0]>mid)k--;return[...part(P.slice(0,k+1),150,m)||tail(P.slice(-2),150),...tail(P.slice(k),30)];}),two=ex.map(P=>[...tail(P,150),...tail([P[1]],30)]);
+  [a,b]=from==='about'?[one,two]:[two,one];document.body.append(photo);root.classList.add('bridging');
+ }else{const off=q=>q.map((_,k)=>[-60,H*k/q.length]),get=(L,v)=>L.map(P=>P.length<3?part([P[0],[box(v).x+6,P[0][1]]]):part(P));a=get(A,from);b=get(B,to);a.forEach((p,i)=>{if(!p&&b[i])a[i]=off(b[i]);if(!b[i]&&a[i])b[i]=off(a[i]);});}
+ const draw=t=>{const e=ease(t);F.style.opacity=Math.max(0,1-t/.36);T.style.opacity=soft(Math.min(1,Math.max(0,(t-.46)/.5)));
+  if(cross)photo.style.cssText=`width:${a0.w}px;height:${a0.h}px;transform:translate3d(${a0.x+(b0.x-a0.x)*e}px,${a0.y+(b0.y-a0.y)*e}px,0) scale(${1+(b0.w/a0.w-1)*e})`;
+  // halfway across, the far ends pass out over the left edge, so the lines run level and never end in mid-air
+  const h=Math.sin(Math.PI*e),n=cross?149:139;
+  path.forEach((p,i)=>{if(a[i])p.setAttribute('d',trace(relax(a[i].map((q,k)=>[q[0]+(b[i][k][0]-q[0])*e-h*W*.62*Math.max(0,1-k/n),q[1]+(b[i][k][1]-q[1])*e+(cross?0:h*H*.6*(k/n)**2)]),h)));});};
+ let raf,t0;const end=()=>{cancelAnimationFrame(raf);stop=null;removeEventListener('wheel',end);removeEventListener('touchstart',end);F.hidden=true;F.inert=false;F.classList.remove('leaving');[F,T].forEach(v=>{v.style.transform=v.style.opacity=v.style.top='';});root.classList.remove('carrying','bridging','whole');svg.remove();photo.remove();Staff.sync();};
+ const tick=n=>{t0??=n;const t=Math.min(1,(n-t0)/ms);if(t>=1)return end();draw(t);raf=requestAnimationFrame(tick);};
+ stop=end;draw(0);raf=requestAnimationFrame(tick);addEventListener('wheel',end,{passive:true});addEventListener('touchstart',end,{passive:true});return true;};
+
 }
