@@ -201,16 +201,14 @@ h1:focus,h2:focus{outline:none}
 .wk-kick{font:500 13px/1 var(--text);letter-spacing:.06em;text-transform:uppercase;color:var(--mut)}
 .wk-head{display:grid;grid-template-columns:minmax(0,auto) minmax(0,1fr);gap:12px 48px;align-items:end}
 .wk-head h1{font-size:clamp(2.6rem,1.8rem + 3vw,4.6rem);line-height:.9}
-.wk-lede{margin:0;padding-bottom:.35em;color:var(--soft);font-size:clamp(1rem,.96rem + .2vw,1.125rem);line-height:1.5;max-width:58ch}
 .wk-filter{grid-column:1/-1;margin-top:4px}
-.wk-status{margin:0 auto;text-align:center;max-width:78ch;text-wrap:balance;min-height:1.4em}
 .wk-sec{display:flex;justify-content:space-between;align-items:baseline;gap:16px;margin-bottom:22px}
 .wk-sel{margin-top:32px}
 .wk-more{margin-top:80px}
 .wk-sel[hidden],.wk-more[hidden]{display:none}
 .ws,.wm{list-style:none;margin:0;padding:0;display:grid}
 .ws li[hidden],.wm li[hidden]{display:none}
-.ws{grid-template-columns:repeat(3,minmax(0,1fr));gap:52px 28px}
+.ws{grid-template-columns:repeat(2,minmax(0,1fr));gap:44px 32px;align-items:start}
 .wm{grid-template-columns:repeat(4,minmax(0,1fr));gap:44px 24px}
 .wt{display:block;color:var(--ink);text-decoration:none}
 .wt-im{display:block;aspect-ratio:16/9;overflow:hidden;background:#1a1a1a;border-radius:12px;box-shadow:0 0 0 1px rgba(243,245,244,.09),0 30px 50px -34px rgba(0,0,0,.95)}
@@ -226,7 +224,7 @@ h1:focus,h2:focus{outline:none}
 .ws .wt-tx{margin-top:20px}
 .ws .wt-t{font-family:var(--disp);font-weight:700;font-size:clamp(1.35rem,1.1rem + .8vw,1.9rem);line-height:1.1;letter-spacing:-.01em;margin-top:8px}
 .ws .wt-d{font-size:15.5px;margin-top:10px;max-width:52ch}
-@media (max-width:1100px){.ws{grid-template-columns:repeat(2,minmax(0,1fr))}.wm{grid-template-columns:repeat(3,minmax(0,1fr))}}
+@media (max-width:1100px){.wm{grid-template-columns:repeat(3,minmax(0,1fr))}}
 @media (max-width:900px){.wk-head{grid-template-columns:1fr}.ws{gap:48px 24px}}
 @media (max-width:760px){.ws{grid-template-columns:1fr;gap:44px}.wm{grid-template-columns:repeat(2,minmax(0,1fr));gap:32px 14px}.wk-more{margin-top:72px}.wt-t{font-size:15px}.wt-d{font-size:13px}.wt-m{font-size:11px}}
 .entering .wk-head{animation:liftIn .7s var(--ease) both}
@@ -967,7 +965,7 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 /* the short press of a key stays under reduced motion, as it does when a key is clicked; the page transition around it does not */
 @media (prefers-reduced-motion:reduce){:root .naming .k-n .cap{transition:transform .14s ease-out,filter .3s ease-out!important}:root .naming .k-n.down .cap{transition:transform .045s ease-out,filter .045s linear!important}:root .naming .k-n.played::before{transition:opacity .5s ease-out!important}}
 
-.wt .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.wt .tags span{font-size:12.5px;line-height:1.2;color:var(--soft);padding:5px 9px;border-radius:8px;background:rgba(243,245,244,.06)}.wm .wt .tags{margin-top:10px;gap:5px}.wm .wt .tags span{font-size:11.5px;padding:4px 8px}@media (max-width:560px){.wm .wt .tags{gap:4px}.wm .wt .tags span{font-size:10.5px;padding:3px 6px}.wm .wt .tags span:nth-child(n+3){display:none}}
+.wt .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.wt .tags span{font-size:12.5px;line-height:1.2;color:var(--soft);padding:5px 9px;border-radius:8px;background:rgba(243,245,244,.06)}.wm .wt .tags{margin-top:10px;gap:5px}.wm .wt .tags span{font-size:11.5px;padding:4px 8px}@media (max-width:560px){.wm .wt .tags{gap:4px}.wm .wt .tags span{font-size:10.5px;padding:3px 6px}}
 /* ---------- xmauimoon: the channel's dark blue and teal, with the character peeking over the edge ---------- */
 .xm-nums{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(28px,5vw,80px);margin:30px 0 0}
 .xm-nums dt{font:700 clamp(2.8rem,1.2rem + 4vw,5.2rem)/.95 var(--disp);letter-spacing:-.05em}
@@ -1675,3 +1673,47 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 :root .wt-m,:root .wk-kick{font-size:13.5px;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}:root .wm .wt-t{font-size:17px;font-weight:600;letter-spacing:-.012em}
 :root .wt-d{font-size:15px;line-height:1.5;color:var(--soft)}:root .ws .wt-d{font-size:17px;line-height:1.5;color:var(--body)}:root .ws .wt-t{letter-spacing:-.03em}
 @media (max-width:760px){:root .bf-r{gap:12px 14px}:root .bf-r b{font-size:1.0625rem}:root .bf-r li{white-space:nowrap}:root .ws .wt-d{font-size:16px}:root .wm .wt-t{font-size:16px}:root .wt-d{font-size:14px}}
+/* Work: the heading and the dial share a row on wide screens */
+@media (min-width:1360px){.wk-head{display:block;position:relative}.wk-head h1{position:absolute;left:0;top:0}.wk-filter{margin-top:0}}
+/* the two sections share one heading style, with a rule between them */
+:root :is(#sel-h,#more-h){font:700 clamp(1.75rem,1.4rem + 1.3vw,2.5rem)/1 var(--disp);letter-spacing:-.035em;color:var(--ink)}
+.wk-sec{margin-bottom:20px}
+.wk-more{margin-top:72px;padding-top:32px;border-top:1px solid rgba(243,245,244,.16)}
+/* no card: a picture with a hairline edge, then its words. Three tags show; the full set stays in the page */
+.wt-im{position:relative;box-shadow:none;background:none;border-radius:8px}
+.wt-im::after{content:"";position:absolute;inset:0;border-radius:inherit;box-shadow:inset 0 0 0 1px rgba(243,245,244,.07);pointer-events:none}
+.wt .tags span:nth-child(n+4){display:none}
+.wm{gap:36px 22px}
+:root .wm .wt-t{font-size:16px}:root .wm .wt-d{font-size:14px;line-height:1.45}
+.wm .wt-tx{margin-top:12px}
+/* Selected Work: two leads, then the rest with the picture beside the words.
+   site.js gives each visible tile its place (data-r, from 0) and the list its size (data-n), so filtered sets keep the shape */
+.ws .wt-im{border-radius:10px}
+.ws .wt-tx{margin-top:16px}
+:root .ws .wt-d{font-size:16px;margin-top:8px}
+.ws .wt .tags{margin-top:10px}
+@media (min-width:1101px){
+ :root .ws li:not([data-r="0"],[data-r="1"]) .wt{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(0,1fr);gap:22px;align-items:start}
+ :root .ws li:not([data-r="0"],[data-r="1"]) .wt-tx{margin-top:0}
+ :root .ws li:not([data-r="0"],[data-r="1"]) .wt-t{font-size:clamp(1.55rem,1.1rem + .6vw,1.7rem)}
+ :root .ws li:not([data-r="0"],[data-r="1"]) .wt-d{font-size:16.5px}
+}
+@media (min-width:761px){
+ .ws[data-n="1"] li{grid-column:1/-1}
+ .ws[data-n="1"] .wt{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);gap:36px;align-items:center}
+ .ws[data-n="1"] .wt-tx{margin-top:0}
+}
+@media (min-width:761px) and (max-width:1000px){.ws .wt-t{font-size:1.4rem}}
+@media (max-width:760px){
+ .wk-more{margin-top:48px;padding-top:24px}
+ .ws{gap:32px 0}
+ .ws .wt-tx{margin-top:12px}
+ :root .ws .wt-d{font-size:15px;line-height:1.45;margin-top:6px}
+ :root .ws li:not([data-r="0"],[data-r="1"]) .wt{display:grid;grid-template-columns:minmax(0,44%) minmax(0,1fr);grid-template-rows:1fr auto auto 1fr;column-gap:14px}
+ :root .ws li:not([data-r="0"],[data-r="1"]) .wt-im{grid-area:1/1/5/2}
+ :root .ws li:not([data-r="0"],[data-r="1"]) .wt-tx{display:contents}
+ :root .ws li:not([data-r="0"],[data-r="1"]) .wt-m{grid-area:2/2}
+ :root .ws li:not([data-r="0"],[data-r="1"]) .wt-t{grid-area:3/2;font-size:1.4rem;margin-top:4px}
+ :root .ws li:not([data-r="0"],[data-r="1"]) .wt-d{grid-area:5/1/6/3;margin-top:10px}
+ :root .ws li:not([data-r="0"],[data-r="1"]) .tags{grid-area:6/1/7/3;margin-top:8px}
+}

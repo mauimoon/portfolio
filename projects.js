@@ -4,7 +4,7 @@
 // Keep the quotes and the comma. The Work page, every filter and the "Next project" link at the
 // bottom of each case study all follow this file; nothing else needs to change.
 const PROJECTS = {
-  // large tiles at the top; six fill two rows of three
+  // Selected Work: the first two are the large leads, the others sit two by two under them
   featured: [
     'fan-fest',           // Coinbase × Mundo Dodgeball at Worlds 2026
     'pace-esports',       // Pace Esports
@@ -13,7 +13,7 @@ const PROJECTS = {
     'lux-esports',        // Lux Esports
     'uniqlearn',          // UniqLearn
   ],
-  // smaller tiles under "More projects"
+  // smaller tiles under "More Projects"
   more: [
     'nextgen',            // NextGEN, Season 1
     'mlb-campaign',       // MLB × AUSL: Path to Play
@@ -37,8 +37,8 @@ const PROJECTS = {
   const target = a => a.getAttribute('href').slice(1);
   const lists = { featured: document.querySelector('.ws'), more: document.querySelector('.wm') };
   const sizes = {
-    featured: '(max-width:760px) 100vw, (max-width:1100px) 50vw, 33vw',
-    more: '(max-width:760px) 50vw, (max-width:1100px) 33vw, 25vw',
+    featured: 'auto, (max-width:760px) 100vw, 50vw',
+    more: 'auto, (max-width:760px) 50vw, (max-width:1100px) 33vw, 25vw',
   };
   const tiles = new Map([...document.querySelectorAll('.ws li, .wm li')].map(li => [target(li.querySelector('a')), li]));
 
