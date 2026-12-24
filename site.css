@@ -1,7 +1,8 @@
 @font-face{font-family:"Adventor";src:url(fonts/adventor-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
-@font-face{font-family:"Switzer";src:url(fonts/switzer-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
-@font-face{font-family:"Switzer";src:url(fonts/switzer-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
-@font-face{font-family:"Switzer";src:url(fonts/switzer-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap}
+@font-face{font-family:"General Sans";src:url(fonts/general-sans-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap;size-adjust:98%}
+@font-face{font-family:"General Sans";src:url(fonts/general-sans-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap;size-adjust:98%}
+@font-face{font-family:"General Sans";src:url(fonts/general-sans-600.woff2) format("woff2");font-weight:600;font-style:normal;font-display:swap;size-adjust:98%}
+@font-face{font-family:"Newsreader";src:url(fonts/newsreader-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans-400.woff2) format("woff2");font-weight:400;font-style:normal;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans-500.woff2) format("woff2");font-weight:500;font-style:normal;font-display:swap}
 @font-face{font-family:"DM Sans";src:url(fonts/dm-sans-700.woff2) format("woff2");font-weight:700;font-style:normal;font-display:swap}
@@ -12,10 +13,10 @@
 /* VOICE: a beautiful object on a dark desk; calm, exact, a little playful under the hand.
    IDEA: a custom keyboard is the portrait: the name is set in keycaps, Enter is Press start.
    PICTURE: a 65% board in anodized navy, ivory name caps, charcoal alphas, navy mods, deep teal Enter, a chrome hummingbird on Esc.
-   COLOUR and TYPE: #121212 room, #172A3A case, #1A1A1A caps, #004346 and #508991 accents, ivory; Adventor for the legends, Switzer for text.
+   COLOUR and TYPE: #121212 room, #172A3A case, #1A1A1A caps, #004346 and #508991 accents, ivory; Adventor for the legends, General Sans for text, Newsreader for the graduation speech and nothing else.
    LAYOUT: board centred and dominant, short positioning line above, shortcuts and sound toggle outside the board. */
-:root{--bg:#121212;--ink:#F3F5F4;--soft:#b6c1c0;--mut:#8a9796;--hi:#8cc0c6;--teal:#508991;--deep:#004346;--navy:#172A3A;
- --disp:Adventor,"Avenir Next","Century Gothic",sans-serif;--text:Switzer,Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
+:root{--bg:#121212;--ink:#F1EDE5;--soft:#BDBAB1;--mut:#97948C;--body:#DDD9D0;--hi:#8cc0c6;--teal:#508991;--deep:#004346;--navy:#172A3A;
+ --disp:Adventor,"Avenir Next","Century Gothic",sans-serif;--text:"General Sans",Inter,system-ui,-apple-system,"Segoe UI",sans-serif;
  /* surfaces, lines and light */
  --fill:rgba(243,245,244,.065);--fill-2:rgba(243,245,244,.115);--line:rgba(243,245,244,.1);--light:#8f97ff;
  /* one radius for controls, one for pictures and panels */
@@ -1506,7 +1507,7 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
  .cx-rows{--g:11px;--o:6px}.cx-r{grid-template-columns:56px minmax(0,1fr);column-gap:16px}.cx-r figure{grid-column:2;margin-top:12px!important}.cx-r figure img{--mh:150px}
  .cx-kn i{width:12px;height:12px;margin-left:-6px;top:3px}
 }
-.lede .st{font-family:var(--disp);font-weight:700;font-size:clamp(1.05rem,.95rem + .45vw,1.375rem);line-height:1.25;letter-spacing:-.005em;color:#F3F5F4;text-wrap:balance}.lede .sup{margin-top:6px;font-size:clamp(.875rem,.84rem + .15vw,.96875rem);line-height:1.5;color:var(--soft);max-width:56ch;margin-inline:auto;text-wrap:balance}.lede .h{margin-top:8px;font-size:13px}
+.lede .st{font-family:var(--disp);font-weight:700;font-size:clamp(1.05rem,.95rem + .45vw,1.375rem);line-height:1.25;letter-spacing:-.005em;color:var(--ink);text-wrap:balance}.lede .sup{margin-top:6px;font-size:clamp(.875rem,.84rem + .15vw,.96875rem);line-height:1.5;color:var(--soft);max-width:56ch;margin-inline:auto;text-wrap:balance}.lede .h{margin-top:8px;font-size:13px}
 /* ---------- moving between pages ----------
    A project's cover is the same object on the Work page, in its own page and in the "next project" link. */
 .bar{view-transition-name:site-bar}
@@ -1620,3 +1621,55 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 @media (min-width:1100px){.cb-hero h1{max-width:none}.cb-hero .mx-pro{max-width:38em}}
 /* the introduction as it first stood: words left, photograph at the eighth column with its caption under it, five level lines into it */
 .cx-top .mx-pro{font-size:clamp(1.25rem,1.05rem + .9vw,1.75rem);margin-top:16px;max-width:24em}
+
+/* Contact: the portrait on the left under the heading, the details beside it at its middle. The two buttons keep their
+   first design here: one flat, one outlined, and a short straight press */
+.ct{display:grid;grid-template-columns:320px minmax(0,1fr);column-gap:clamp(32px,5vw,76px);row-gap:clamp(24px,2.6vw,38px);align-items:center}
+.ct h1{grid-column:1/-1;font-size:clamp(2.8rem,2rem + 3.4vw,5.4rem);line-height:.98}
+.ct-ph{display:block;width:100%;height:auto}.ct .prose>:first-child{margin-top:0}.ct .prose>:last-child{margin-bottom:0}
+.ct .btn{min-height:72px;padding:0 32px 0 28px;gap:15px;font-size:20px;justify-content:flex-start;color:#111;box-shadow:none;transition:transform .12s,background-color .2s}
+.ct .btn.ghost{background:transparent;color:var(--ink);box-shadow:inset 0 0 0 1px rgba(243,245,244,.25)}
+.ct .btn:active{transform:translateY(2px);box-shadow:none}.ct .btn.ghost:active{box-shadow:inset 0 0 0 1px rgba(243,245,244,.25)}
+@media (hover:hover){.ct .btn.ghost:hover{background:rgba(243,245,244,.06)}}
+.ct .big{font-size:clamp(1.7rem,1.3rem + 1.4vw,2.6rem)!important;line-height:1.2!important}
+.ct .btn svg{flex:none;width:24px;height:24px;fill:none;stroke:currentColor;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;opacity:.72}.ct .btn .in{fill:currentColor;stroke:none;width:22px;height:22px;margin-inline:1px}
+.ct .btn .go{width:22px;height:22px;margin-left:auto;transition:transform .2s var(--ease)}@media (hover:hover){.ct .btn:hover .go{transform:translate(2px,-2px)}}
+.ct .ctas{display:grid;grid-template-columns:1fr 1fr;width:fit-content;gap:14px;max-width:none}
+@media (max-width:1300px){.ct .btn{min-height:64px;padding:0 22px 0 20px;gap:12px;font-size:17px}}
+@media (max-width:1120px){.ct .ctas{grid-template-columns:1fr;width:100%;max-width:27rem}.ct .btn{min-height:66px;font-size:18px}}
+@media (max-width:760px){.ct{grid-template-columns:minmax(0,1fr)}.ct-ph{width:min(52%,240px)}}
+@media (max-width:360px){.ct .btn{padding:0 14px;gap:9px;font-size:15px}}
+@media (prefers-reduced-motion:reduce){.ct .btn:hover .go{transform:none}}
+
+/* ---------- type ----------
+   Adventor speaks in headlines, General Sans tells the story. Narrative is medium and tight; body is lighter and a step
+   quieter; captions and dates are quieter again. The one passage in a serif is the speech. */
+:root :is(h1,h2,h3){letter-spacing:-.036em}
+/* page headline: Adventor, as now. Narrative: medium weight, tighter, shorter measure */
+:root :is(.cb-a .st,.cb .mx-pro,.contact .big){font-weight:500;font-size:clamp(1.25rem,1.06rem + .72vw,1.625rem);line-height:1.36;letter-spacing:-.014em;max-width:27em;text-wrap:pretty}
+:root .cb-hero .mx-pro{max-width:34em}
+/* body: a step up in size, a step down in brightness from the narrative */
+:root :is(.cb-a,.score,.contact .prose){letter-spacing:.002em}
+:root .cb-a :is(.x,.bf,.ed,.lf,.s1,.s2) p:not(.st,.cb-by),:root .bf>p:not(.st),:root .bf>div>p:not(.st){color:var(--body);font-size:clamp(1.0938rem,1.03rem + .27vw,1.25rem);line-height:1.6;max-width:34em}
+:root .cb-a p+p{margin-top:.9em}:root .cb-a .st+p:not(.st){margin-top:1.05em}
+/* personal quotation */
+:root .cb .bf blockquote p{font:400 clamp(1.7rem,1.2rem + 1.7vw,2.65rem)/1.26 Newsreader,Georgia,serif!important;letter-spacing:-.014em;text-indent:-.4em!important;color:var(--ink);max-width:none;text-wrap:pretty}
+/* captions and supporting text */
+:root :is(.cb-ph figcaption,.bf figcaption,.cb-by,.cb-hint){font-size:15px;line-height:1.45;letter-spacing:.004em;color:var(--soft)}
+:root .cb-lane span{font-size:clamp(1rem,.94rem + .22vw,1.125rem)}
+/* numbers */
+:root .bf-r{font-size:15px;line-height:1.4;gap:14px clamp(18px,3vw,44px)}:root .bf-r b{font-weight:500;font-size:clamp(1.125rem,.95rem + .75vw,1.625rem);line-height:1.2;letter-spacing:-.02em;font-variant-numeric:tabular-nums;margin-bottom:2px}
+/* underlined words: one pixel, set lower, full colour only under the pointer or keyboard focus */
+:root .cb-a .cb-tie{box-shadow:none;text-decoration:underline 1px;text-decoration-color:color-mix(in srgb,var(--tc) 78%,transparent);text-underline-offset:.26em;transition:text-decoration-color .2s,color .2s}
+:root .cb-a :is(.cb-tie:hover,.cb-tie:focus-visible,.cb-tie.lit){box-shadow:none;text-decoration-color:var(--tc);text-decoration-thickness:2px}
+:root :is(.cb-a a:not(.btn),.rl .bd a,.more summary){text-decoration-thickness:1px;text-decoration-color:color-mix(in srgb,var(--hi) 70%,transparent);text-underline-offset:.26em}
+:root :is(.cb-a a:not(.btn),.rl .bd a,.more summary):is(:hover,:focus-visible){text-decoration-color:var(--hi);text-decoration-thickness:2px}
+/* navigation and buttons */
+:root :is(.btn,.menu,.bar a.s,.snd){letter-spacing:0;font-weight:500}
+/* Experience: title, organisation, date, then the description */
+:root .rl{letter-spacing:.002em}:root .rl .or{font-size:17px}:root .rl .wh{font-size:16px;font-variant-numeric:tabular-nums}:root .rl .bd p{font-size:clamp(1.0625rem,1.03rem + .12vw,1.125rem);line-height:1.56;color:var(--body);max-width:33em}
+:root .notekey{font-size:15px}
+/* Work */
+:root .wt-m,:root .wk-kick{font-size:13.5px;letter-spacing:0;text-transform:none;font-variant-numeric:tabular-nums}:root .wm .wt-t{font-size:17px;font-weight:600;letter-spacing:-.012em}
+:root .wt-d{font-size:15px;line-height:1.5;color:var(--soft)}:root .ws .wt-d{font-size:17px;line-height:1.5;color:var(--body)}:root .ws .wt-t{letter-spacing:-.03em}
+@media (max-width:760px){:root .bf-r{gap:12px 14px}:root .bf-r b{font-size:1.0625rem}:root .bf-r li{white-space:nowrap}:root .ws .wt-d{font-size:16px}:root .wm .wt-t{font-size:16px}:root .wt-d{font-size:14px}}
