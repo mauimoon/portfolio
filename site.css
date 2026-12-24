@@ -1483,3 +1483,66 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 @media (min-width:760px) and (max-height:480px){.lede .sup{display:none}}
 @media (max-width:760px){#resident-assistant .ra-back:not(.ra-end){margin-bottom:12px}}
 .wt-t{text-wrap:balance}
+
+/* About (Quiet Lines) and Experience (vertical staff) */
+:root{--staff:#76898b;--now:var(--hi)}
+.cb .mx-pro{font-size:clamp(1.2rem,1rem + .8vw,1.6rem);line-height:1.35;margin-top:18px;max-width:30em;text-wrap:pretty}
+/* Experience: one staff that runs down the page. --sp is one staff space, --pl the room left of the staff */
+.cx>:is(.cx-score,.cb-pick,.cx-rows,.cb-cv),.cx .cx-lede{display:none!important}
+.cx .mx-now{margin-top:26px;font-size:17px}.cb .mx-now h2{font:600 17px/1.5 var(--text);letter-spacing:0;color:var(--now)}
+.mx-now ul{margin:0;padding:0;list-style:none}.mx-now li{padding:2px 0;line-height:1.45}.mx-now span{color:var(--soft)}
+.score{--sp:17px;--u:17;--pl:28px;--sw:128px;--gap:52px;margin-top:clamp(28px,3.4vw,48px)!important;padding-bottom:40px}
+.notekey{display:flex;flex-wrap:wrap;gap:16px 40px;align-items:center;margin:0 0 clamp(36px,4vw,56px);font-size:15px;line-height:1.35;color:var(--soft)}
+.notekey p{color:var(--ink)}.notekey ul{display:flex;flex-wrap:wrap;gap:14px 30px;margin:0;padding:0;list-style:none}
+.notekey li{display:flex;align-items:center;gap:11px}
+.kn{display:block;flex:none;width:auto;height:18px;fill:var(--ink);overflow:visible}.notekey li:first-child .kn{height:13px}.notekey .live{color:var(--now)}.notekey .live .kn{fill:var(--now);height:40px;margin-block:-8px}
+.stave{position:relative;padding:34px 0 36px}
+.stave::before{content:"";position:absolute;left:var(--pl);top:0;bottom:0;width:calc(var(--sp)*4 + 1.4px);background:repeating-linear-gradient(90deg,var(--staff) 0 1.4px,transparent 1.4px var(--sp))}
+/* the score ends the way scores end: a thin line and a thick one */
+.stave::after{content:"";position:absolute;left:var(--pl);bottom:0;width:calc(var(--sp)*4 + 1.4px);height:12px;background:linear-gradient(var(--staff),var(--staff)) bottom/100% 5px no-repeat,linear-gradient(var(--staff),var(--staff)) top/100% 1.6px no-repeat}
+.turn{transform:scale(calc(var(--u)/250)) rotate(90deg)}
+.stave svg{position:absolute;width:1px;height:1px;overflow:visible;fill:var(--ink)}
+.stave>.clef{left:calc(var(--pl) + var(--sp));top:16px;fill:#aebbba}
+.sys{position:relative;padding:0 0 clamp(38px,3.6vw,54px) calc(var(--sw) + var(--gap))}
+.sys+.sys{padding-top:clamp(38px,3.6vw,54px)}
+/* a barline between one year and the next */
+.sys+.sys::before{content:"";position:absolute;left:var(--pl);top:0;width:calc(var(--sp)*4 + 1.4px);height:1.6px;background:var(--staff)}
+.cb .sys>h2{font-size:clamp(1.7rem,1.3rem + 1.3vw,2.4rem);line-height:1;margin:0 0 30px}
+.rl{position:relative;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr) 150px;column-gap:var(--gap);align-items:start;padding-bottom:42px}
+.rl:last-child{padding-bottom:0}
+/* the note stands level with the name of its role */
+.mz{position:absolute;left:calc(-1*(var(--sw) + var(--gap)));top:-8px;width:var(--sw);height:64px;color:inherit;outline:0}
+.mz svg{left:var(--pl);top:calc(21px - var(--sp)*.59)}
+.nt{transition:fill .25s}.live .nt{fill:var(--now)}.hop{transition:transform .35s var(--ease)}
+.cb .rl h3{font-size:clamp(1.35rem,1.15rem + .7vw,1.75rem);line-height:1.1;margin:0 0 7px;text-wrap:balance;text-decoration:underline transparent;text-decoration-thickness:2px;text-underline-offset:5px;transition:text-decoration-color .25s;outline:0}
+.rl .or{font-weight:500}.cb .rl p+p{margin-top:1px}.cb .rl .wh{color:var(--soft)}.cb .rl.live .wh{color:var(--now)}
+.rl .bd{max-width:60ch}.rl .bd a{display:inline-block;padding:8px 0 4px;color:var(--ink);text-decoration-color:var(--teal);text-decoration-thickness:2px;text-underline-offset:4px}
+.rl figure img{width:min(100%,calc(100px*var(--r)));margin-left:auto}
+.rl:is(:hover,:focus-within) h3{text-decoration-color:var(--now)}.rl:is(:hover,:focus-within) .hop{transform:translateY(-60px)}
+@media (min-width:1100px){.cx .cx-top .x{grid-column:1/11}.cx .cx-top .cb-ph{grid-column:11/13}.cx-top .x{display:grid;grid-template-columns:minmax(0,1.2fr) minmax(0,1fr);column-gap:56px;grid-template-rows:auto 1fr}.cx-top .mx-now{grid-column:2;grid-row:1/3;margin-top:12px}.cx-top .mx-pro{grid-column:1;grid-row:2}}
+@media (max-width:1099px){.score{--sp:15px;--u:15;--pl:24px;--sw:112px;--gap:32px}.rl{grid-template-columns:minmax(0,1fr) 110px}.rl .bd{grid-column:1;margin-top:10px}.rl figure{grid-column:2;grid-row:1/3}}
+@media (min-width:761px) and (max-width:1099px){.cx .cx-top .x{grid-column:1/10}.cx .cx-top .cb-ph{grid-column:10/13}}
+@media (max-width:760px){
+ .cb.cx .cx-top .cb-ph,.cx .mx-now{display:none!important}
+ .score{--sp:10px;--u:10;--pl:6px;--sw:56px;--gap:16px}.stave::before,.stave::after{width:calc(var(--sp)*4 + 1.2px)}
+ .rl{display:block;padding-bottom:36px}.rl .bd{margin-top:8px}.rl figure{display:none}.mz svg{top:calc(19px - var(--sp)*.59)}
+ .notekey{display:block}.notekey p br{display:none}.notekey ul{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px 12px;margin-top:14px}.kn{height:15px}.notekey li:first-child .kn{height:11px}.notekey .live .kn{height:33px}
+}
+@media (prefers-reduced-motion:reduce){.hop{transition:none}.rl:is(:hover,:focus-within) .hop{transform:none}}
+/* ---------- About, Quiet Lines ----------
+   Each interest keeps its own colour, in its line and under its words. Three sizes of text and no more: a statement,
+   the story, and the detail under it. */
+.cb-a{font-size:clamp(1.0625rem,1rem + .22vw,1.1875rem);line-height:1.62}
+.cb-a .cb-th path:not(.sw){stroke-width:1.8;opacity:.9}.cb-a .cb-th path.up{stroke-width:3.4;opacity:1}.cb-a .cb-th.some path:not(.up):not(.sw){opacity:.45}
+.cb-a .st{font-size:clamp(1.375rem,1.05rem + 1.05vw,1.9rem);line-height:1.36}
+.cb-a .st+p:not(.st){margin-top:18px}.cb-a .x p:not(.st),.b8 .ed p{max-width:58ch;text-wrap:pretty}
+.b4 p{font-size:clamp(1.7rem,1.05rem + 1.95vw,2.7rem);line-height:1.16;letter-spacing:-.04em;text-wrap:pretty}
+.cb .cb-kl{line-height:1.1;letter-spacing:-.042em}.cb-kl span+span{margin-top:.42em}
+.b8 .tt{margin-top:14px;line-height:1.55}.b8 .lf .st{margin-top:4px}
+.nw{white-space:nowrap}
+@media (min-width:1100px){.b4 p{max-width:min(21.5em,62%)}.b4{margin-top:clamp(56px,5vw,80px)}.b5{margin-top:clamp(64px,5.8vw,92px)}.b7{margin-top:clamp(72px,6.6vw,108px)}.b8{margin-top:clamp(68px,6.2vw,100px)}.b8 .ed,.cb-a .b8 .to{margin-top:44px!important}}
+@media (min-width:1100px) and (max-width:1199px){.cb-a .b9 .x{margin-top:0}.b9 .btn{margin-top:14px}}
+/* each part of the story settles in as it arrives; nothing waits for a click or stays dim */
+@supports (animation-timeline:view()){@media (prefers-reduced-motion:no-preference){.cb-a section:not(.cb-hero) .op{animation:settle linear both;animation-timeline:view();animation-range:entry 0% entry 60px}@keyframes settle{from{opacity:.25}}}}
+/* the last step of a page always leads somewhere */
+.cx-end{margin-block:40px 0}

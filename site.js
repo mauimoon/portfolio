@@ -674,40 +674,8 @@ const KEYS=['perform','play','make','lead','measure'],COLOR=['#F3F5F4','#8cc0c6'
 const view=$('#about'),ab=$('.cb',view),exp=$('#experience'),xb=$('.cb',exp);
 let chosen=null,group=null; // one interest, or the several that a photograph belongs to
 
-// ----- sound: one short piece with five parts, on the site's own sound switch -----
-// Choosing an interest brings its part to the front and the parts chosen before it carry on quietly underneath, so any
-// order of choices stays in the same harmony. It rests at the end of a phrase. Touching a line bows one soft note of the same key.
-// The violin spells the name in letters turned into notes, counting round A to G: C A E E E E E, D A D E C D.
-const Music=(()=>{
- const PAN=[-.3,.22,.3,0,-.12],LEN=16*60/63,DIR='media/about/audio/';
- let ac=null,on=false,out,hall,part=[],buf={},loading=null,heard=[],front=null,next=0,idx=0,timer=0,stopAt=0,live=[],want=null,bows=0,lastBow=0;
- function init(){try{
-  if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
-   out=ac.createGain();out.gain.value=1.1;const comp=ac.createDynamicsCompressor();comp.threshold.value=-14;comp.ratio.value=2.5;out.connect(comp).connect(ac.destination);
-   const sr=ac.sampleRate,n=Math.floor(sr*2.6),ir=ac.createBuffer(2,n,sr); // a small hall
-   for(let c=0;c<2;c++){const d=ir.getChannelData(c);let lp=0;for(let i=0;i<n;i++){const t=i/sr,k=.5*Math.exp(-t*1.1)+.06;lp+=k*((Math.random()*2-1)-lp);d[i]=lp*Math.exp(-t*2.4)*Math.min(1,t/.014);}}
-   hall=ac.createConvolver();hall.buffer=ir;const wet=ac.createGain();wet.gain.value=.55;hall.connect(wet).connect(out);
-   part=PAN.map(p=>{const g=ac.createGain();g.gain.value=0;let o=g;if(ac.createStereoPanner){o=ac.createStereoPanner();o.pan.value=p;g.connect(o);}o.connect(out);o.connect(hall);return g;});}
-  if(ac.state==='suspended')ac.resume();return true;}catch(e){return false;}}
- const get=f=>buf[f]?Promise.resolve():fetch(DIR+f+'.mp3').then(r=>r.arrayBuffer()).then(b=>new Promise((y,n)=>ac.decodeAudioData(b,y,n))).then(b=>{buf[f]=b;});
- // nothing is downloaded until sound is on and About is open; the single notes come first
- const load=()=>loading=loading||Promise.all([get('bow'),get('notes'),...KEYS.flatMap(k=>[get(k+'-1'),get(k+'-2')])]).catch(e=>{loading=null;throw e;});
- const phrase=at=>{live=live.filter(s=>!s.done);KEYS.forEach((k,i)=>{const s=ac.createBufferSource();s.buffer=buf[k+'-'+(idx%2+1)];s.connect(part[i]);s.start(at);s.onended=()=>{s.done=1;};live.push(s);});idx++;next=at+LEN;};
- const level=(i,v,q)=>{const g=part[i].gain,t=ac.currentTime;g.cancelScheduledValues(t);g.setTargetAtTime(v,t,q);};
- const balance=q=>KEYS.forEach((k,i)=>level(i,k===front?.95:heard.includes(k)?.36:k==='lead'?.13:0,q||(k===front?.22:.5)));
- function tick(){const t=ac.currentTime;if(next-t<.4){if(next<stopAt)phrase(next);else if(t>next+4){clearInterval(timer);timer=0;heard=[];front=null;}}}
- function play(k){want=k;if(!on)return;if(!k){hush(.5);return;}
-  load().then(()=>{if(!on||want!==k)return;const t=ac.currentTime,idle=!timer||t>next-.05;
-   heard=timer?[...new Set([...heard,k])]:[k];front=k;
-   if(idle){balance(.03);if(idx%2)idx=0;phrase(t+.06);}else balance();
-   stopAt=Math.max(next,t+9);if(!timer)timer=setInterval(tick,120);}).catch(()=>{});}
- function hush(q=.12){if(!ac)return;KEYS.forEach((k,i)=>level(i,0,q));const L=live;live=[];setTimeout(()=>L.forEach(s=>{try{s.stop();}catch(e){}}),q*6000);clearInterval(timer);timer=0;heard=[];front=null;idx=0;next=0;}
- function one(f,at,len,g,p){const s=ac.createBufferSource(),v=ac.createGain();s.buffer=buf[f];v.gain.value=g;s.connect(v);let o=v;if(p&&ac.createStereoPanner){o=ac.createStereoPanner();o.pan.value=p;v.connect(o);}o.connect(out);o.connect(hall);s.start(0,at,len);return s;}
- return{play,hush,get on(){return on;},get state(){return ac&&{t:ac.currentTime,front,heard,playing:!!timer,gains:part.map(p=>p.gain.value),loaded:Object.keys(buf).length};},
-  set(v){v=v&&init();if(on&&!v)hush();on=v;if(on)load().catch(()=>{});},
-  note(i){if(on&&buf.notes)one('notes',i*2.6+.03,2.4,timer?.4:.7);},
-  bow(i,g,p){const now=performance.now();if(!on||!buf.bow||timer||bows>2||now-lastBow<130)return;lastBow=now;bows++;one('bow',i*3,2.75,g,p).onended=()=>{bows--;};}};
-})();
+// these two pages are silent for now; the hooks stay so that a sound can be added in one place
+const Music={play(){},note(){},bow(){},hush(){},set(){}};
 const snd=$('#snd'),hear=()=>Music.set(snd.getAttribute('aria-pressed')==='true'&&!(view.hidden&&exp.hidden));
 new MutationObserver(hear).observe(snd,{attributes:true,attributeFilter:['aria-pressed']});
 document.addEventListener('visibilitychange',()=>{if(document.hidden)Music.hush();});
