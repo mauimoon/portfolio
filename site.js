@@ -108,21 +108,24 @@ const PART={"impact":[0.0781,0.026],"body":[0.1101,0.0691],"ring":[0.1852,0.46],
 const RING=[698.46,830.61,1046.5,1244.51,1046.5,830.61,932.33, 783.99,1046.5,1318.51,1108.73,932.33,698.46]; // F minor, A flat, C, G diminished, home to F
 const EVEN=[1.389,1.392,1.39,1.216,1.387,1.372,1.212,1.428,1.402,1.171,1.279,1.209,1.377]; // brings every letter to the same perceived loudness
 const nameKeys=$$('.k-n'),seat=new Map(keys.map((k,i)=>[k,(i*37%100)/100]));
-let ac=null,bus=null,soundOn=false,files=null,keyBuf=null,nameBuf=null,recent=[];const last={};
+const VOLUME=.2; // the whole site's sound level: every sound passes through this one control
+let ac=null,bus=null,master=null,hits=[],soundOn=false,files=null,keyBuf=null,nameBuf=null,recent=[];const last={};
 const wav=n=>fetch('media/keys/'+n+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();});
 const fetchSound=()=>files=files||Promise.all([wav('marble-keys'),wav('marble-name')]).catch(()=>files=null);
 const near=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.155;
 function initAudio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
    const lim=ac.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=4;lim.ratio.value=12;lim.attack.value=.001;lim.release.value=.06;
-   bus=ac.createGain();bus.gain.value=1.61;bus.connect(lim).connect(ac.destination);}
+   bus=ac.createGain();bus.gain.value=1.61;master=ac.createGain();master.gain.value=0;bus.connect(lim).connect(master).connect(ac.destination);}
   if(ac.state==='suspended')ac.resume();return true;}catch(e){return false;}}
 async function loadSound(){if(keyBuf)return true;const f=await fetchSound();if(!f)return false;[keyBuf,nameBuf]=await Promise.all(f.map(b=>ac.decodeAudioData(b.slice(0))));return true;}
 function out(gain,pan){const g=ac.createGain();g.gain.value=gain;let n=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan||0;n=g.connect(p);}n.connect(bus);return g;}
+// keys pressed on top of each other share the level of one key, so a fast run never swells
+function share(){const t=ac.currentTime;hits=hits.filter(x=>t-x<.14);hits.push(t);return 1/(1+(hits.length-1)*.75);}
 const sizeOf=k=>{const c=k&&k.dataset.code||'';return c==='Space'?'space':c.startsWith('Shift')?'shift':c==='Backspace'?'back':k&&k===enter?'enter':'key';};
 // each key keeps its own fixed pitch; each press differs from the last by a hair
 function strike(k,up,gain){if(!soundOn||!keyBuf)return;const t=sizeOf(k),L=CLIPS[t][up?1:0],id=t+(up?1:0);let i=Math.floor(Math.random()*L.length);if(i===last[id])i=(i+1)%L.length;last[id]=i;
- const s=ac.createBufferSource();s.buffer=keyBuf;s.playbackRate.value=(.978+(k?seat.get(k):.5)*.044)*(1+near()*.004);s.connect(out(gain*(1+near()*.025),k?panOf(k)*.7:0));s.start(ac.currentTime+.003,...L[i]);}
-function ring(i,o={}){if(!soundOn||!nameBuf)return;const t=o.when||ac.currentTime,f=RING[i],to=out((o.gain??1)*EVEN[i]*(1+near()*.02),panOf(nameKeys[i])*.7);
+ const s=ac.createBufferSource();s.buffer=keyBuf;s.playbackRate.value=(.978+(k?seat.get(k):.5)*.044)*(1+near()*.004);s.connect(out(gain*share()*(1+near()*.025),k?panOf(k)*.7:0));s.start(ac.currentTime+.003,...L[i]);}
+function ring(i,o={}){if(!soundOn||!nameBuf)return;const t=o.when||ac.currentTime,f=RING[i],to=out((o.gain??1)*(o.when?1:share())*EVEN[i]*(1+near()*.02),panOf(nameKeys[i])*.7);
  const part=(name,rate,gain,when,tau)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=nameBuf;s.playbackRate.value=rate;g.gain.setValueAtTime(gain,when);
   if(tau)g.gain.setTargetAtTime(0,when+.004,1/Math.max(1,1/tau-rate/.07));s.connect(g).connect(to);s.start(when,...PART[name]);};
  if(o.up)return part('release',Math.pow(f/936.0,.25),.8,t);
@@ -137,7 +140,7 @@ const sHoverUp=k=>{const i=letter(k);i<0?strike(k,true,.2):ring(i,{up:true,gain:
 const sDown=(k,g=.85)=>{const i=letter(k);i<0?strike(k,false,g/.85):ring(i,{gain:g/.85});};
 const sUp=(k,g=.38)=>{const i=letter(k),v=Math.min(1,g/.36);i<0?strike(k,true,v):ring(i,{up:true,gain:v*.72});};
 const sndBtn=$('#snd');['pointerenter','focus','pointerdown'].forEach(e=>sndBtn.addEventListener(e,fetchSound,{once:true}));
-async function setSound(on){soundOn=on&&initAudio();sndBtn.setAttribute('aria-pressed',soundOn);sndBtn.querySelector('.t').textContent=soundOn?'Sound on':'Sound off';
+async function setSound(on){soundOn=on&&initAudio();if(master)master.gain.setTargetAtTime(soundOn?VOLUME:0,ac.currentTime,.012);sndBtn.setAttribute('aria-pressed',soundOn);sndBtn.querySelector('.t').textContent=soundOn?'Sound on':'Sound off';
  sndBtn.setAttribute('aria-label',soundOn?'Sound on. Turn key sound off':'Sound off. Turn key sound on');if(!soundOn)return;
  const ok=await loadSound().catch(()=>false);if(!ok&&soundOn)return setSound(false);if(soundOn){play('press',.6);setTimeout(()=>play('pressUp',.3),110);}}
 sndBtn.addEventListener('click',()=>setSound(!soundOn));
