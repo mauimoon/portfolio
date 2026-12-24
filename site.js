@@ -494,7 +494,7 @@ async function send(){
   const r=await call({method:'POST',keepalive:true},'?n='+sending);
   total=r.total;seenAt=Date.now();mine+=r.added;
   try{sessionStorage.setItem('xm-boos',mine);}catch(e){}
-  if(r.added<sending){waiting=0;note='Too many scares at once. Give me a second.';}
+  if(r.added<sending){waiting=0;note='Too many scares at once. Give me a minute.';}
  }catch(e){waiting=0;note='The counter is out of reach, so that one didn’t count.';}
  sending=0;show();say(note);send();
 }
