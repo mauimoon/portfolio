@@ -260,15 +260,6 @@ h1:focus,h2:focus{outline:none}
 .cs ul{margin:0 0 14px;padding:0}
 .list{margin:0;padding:0 0 0 1.1em;display:grid;gap:10px}
 .list li::marker{color:var(--teal)}
-.mine{padding:20px 22px;border-radius:var(--r-p);background:#18222c;max-width:62ch}
-.rp{display:flex;flex-wrap:wrap;align-items:center;gap:2px;margin:0 0 20px}
-.rp-pill{display:flex;flex-direction:column;gap:1px;padding:10px 16px;border-radius:12px;background:rgba(243,245,244,.05);border:1px solid rgba(243,245,244,.12)}
-.rp-pill b{font:700 14px/1.2 var(--disp);letter-spacing:-.005em;color:var(--ink)}
-.rp-pill span{font-size:12px;color:var(--soft)}
-.rp-pill.now{background:var(--hi);border-color:var(--hi)}
-.rp-pill.now b,.rp-pill.now span{color:#0c1211}
-.rp-ar{color:var(--soft);font-size:16px;padding:0 10px;opacity:.6}
-@media(max-width:560px){.rp-ar{padding:0 4px}}
 .note{padding:16px 20px;border-radius:var(--r-p);background:rgba(243,245,244,.045);color:var(--soft)}
 .brandmark{margin:8px 0 28px;padding:28px 26px;border-radius:14px;background:#0b1210}
 .bmk{font-family:'Orbitron',sans-serif;font-weight:700;font-size:clamp(26px,4vw,40px);letter-spacing:-.03em;color:#3DD5C6}
@@ -300,6 +291,7 @@ h1:focus,h2:focus{outline:none}
 .tgt{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 18px}
 .tgt li{color:var(--soft);font-size:14px;line-height:1.5}
 .imp+p{margin-top:24px}
+.imp+.fig{margin-top:28px}
 .bars{margin:28px 0 30px;max-width:760px}
 .bars dl{margin:0;display:grid;gap:12px}
 .bars dl div{display:grid;grid-template-columns:12.5em minmax(0,1fr);gap:18px;align-items:center}
@@ -1439,6 +1431,7 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 .cx-now{min-height:7.2em}.cx-now h2{font-size:clamp(1.6rem,1.2rem + 1.7vw,2.7rem);line-height:1.06}.cx-now p{margin-top:8px!important;color:var(--soft)}
 .cx a{color:var(--hi);font-weight:500;text-underline-offset:4px}.cx-now a{display:inline-block;padding:6px 0}
 .cx .cx-key{color:var(--soft);font-size:16px;max-width:34ch;justify-self:end}
+.cx .cx-key span{display:block;margin-top:4px;font-size:14px}
 .cx-staff{position:relative;height:350px;touch-action:pan-y;cursor:pointer}
 .cx-staff svg{position:absolute;inset:0;width:100%;height:100%;pointer-events:none;overflow:visible}.cx-staff path{fill:none;stroke:var(--ink);stroke-width:2.5}.cx-staff text{fill:var(--ink);font:500 15px var(--text)}
 .cx-k{position:absolute;appearance:none;border:0;background:none;padding:0;width:22px;margin-left:-11px;cursor:pointer;transition:opacity .3s}
