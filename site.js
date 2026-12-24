@@ -446,7 +446,7 @@ addEventListener('hashchange',()=>{if(dlg.open)dlg.close();});
  else qa('.mw-rv').forEach(el=>el.classList.add('in'));
 })();
 
-// Scream Counter: a silent recreation. The character hides at the edge; saying boo makes it jump, and adds one.
+// Scream Counter: one silent total shared by every visitor, kept by the worker in counter/. The character hides at the edge; saying boo makes it jump, and adds one.
 (function(){
 const stage=document.getElementById('xm-stage');if(!stage)return;
 // The TikTok player only loads when asked for, and waits for its own play button.
@@ -454,20 +454,65 @@ const pl=document.getElementById('xm-play');
 pl.addEventListener('click',e=>{if(e.ctrlKey||e.metaKey||e.shiftKey)return;e.preventDefault();
  const f=document.createElement('iframe');f.src='https://www.tiktok.com/player/v1/7048392478088793391?rel=0';f.title='TikTok video: a year of valorant in screams (loud)';f.allow='fullscreen; encrypted-media';f.allowFullscreen=true;pl.replaceWith(f);f.focus();});
 const boo=document.getElementById('xm-boo'),ch=document.getElementById('xm-char'),num=document.getElementById('xm-n'),img=ch.querySelector('img');
-const still=matchMedia('(prefers-reduced-motion: reduce)'),AH=['AH!','AAAH!','EEK!','AAAAH!','AH! AH!'];
-let n=0,jump=null,word=null;
+const you=document.getElementById('xm-you'),sr=document.getElementById('xm-total'),API=stage.dataset.counter;
+const still=matchMedia('(prefers-reduced-motion: reduce)'),AH=['AH!','AAAH!','EEK!','AAAAH!','AH! AH!'],fmt=n=>n.toLocaleString('en-US');
+// total: the last count from the worker. sending and waiting: clicks it hasn't answered for yet. mine: this visitor's, for this browser session.
+let total=null,waiting=0,sending=0,mine=0,seenAt=0,shown=null,roll=0,n=0,jump=null,word=null;
+try{mine=+sessionStorage.getItem('xm-boos')||0;}catch(e){}
 stage.classList.add('js-peek');
+function put(v){shown=v;const t=fmt(v);num.textContent=t;stage.style.setProperty('--len',t.length);}
+function show(){
+ if(total===null)return;
+ const to=total+sending+waiting,from=shown;
+ if(to===from)return;
+ sr.textContent=fmt(to)+' screams so far';
+ cancelAnimationFrame(roll);
+ if(still.matches||(from!==null&&Math.abs(to-from)<2)){put(to);return;}
+ const a=from||0,t0=performance.now(),d=from===null?900:450;
+ stage.style.setProperty('--len',fmt(to).length);
+ (function step(t){const k=Math.min(1,Math.max(0,(t-t0)/d));shown=Math.round(a+(to-a)*(1-Math.pow(1-k,4)));num.textContent=fmt(shown);if(k<1)roll=requestAnimationFrame(step);})(t0);
+}
+function say(t){you.textContent=t||(mine?'You’ve added '+fmt(mine)+'.':'');}
+async function call(o,q){
+ if(!API)throw new Error('no counter');
+ const r=await fetch(API+(q||''),{...o,credentials:'omit',referrerPolicy:'origin',signal:AbortSignal.timeout(8000)});
+ if(!r.ok&&r.status!==429)throw new Error('counter '+r.status);
+ return r.json();
+}
+async function load(){
+ if(sending||Date.now()-seenAt<15000)return;
+ seenAt=Date.now();
+ try{const r=await call();if(!sending){total=r.total;show();say();}}
+ catch(e){seenAt=0;if(total===null)say('The counter is out of reach right now.');}
+}
+// One call at a time. Clicks made while it is out travel together in the next one.
+async function send(){
+ if(sending||!waiting)return;
+ sending=Math.min(waiting,10);waiting-=sending;
+ let note='';
+ try{
+  const r=await call({method:'POST',keepalive:true},'?n='+sending);
+  total=r.total;seenAt=Date.now();mine+=r.added;
+  try{sessionStorage.setItem('xm-boos',mine);}catch(e){}
+  if(r.added<sending){waiting=0;note='Too many scares at once. Give me a second.';}
+ }catch(e){waiting=0;note='The counter is out of reach, so that one didn’t count.';}
+ sending=0;show();say(note);send();
+}
 function scream(){
- n++;num.textContent=n;
+ n++;waiting++;show();send();
  if(word)word.remove();
  const w=word=document.createElement('span');w.className='xm-ah';w.textContent=AH[(n-1)%AH.length];ch.appendChild(w);
  const r=n%2?-7:5,done=()=>{w.remove();if(word===w)word=null;};
  if(still.matches){w.animate([{opacity:1},{opacity:1,offset:.8},{opacity:0}],{duration:1200}).onfinish=done;return;}
  w.animate([{opacity:0,transform:'scale(.4) rotate('+r+'deg)'},{opacity:1,transform:'scale(1.08) rotate('+r+'deg)',offset:.14},{opacity:1,transform:'scale(1) rotate('+r+'deg)',offset:.7},{opacity:0,transform:'scale(1) rotate('+r+'deg)'}],{duration:1150,easing:'ease-out'}).onfinish=done;
+ // A second boo catches the character wherever it is, instead of dropping it back first.
+ const at=jump&&jump.playState==='running'?getComputedStyle(img).transform:'translateY(29%)';
  if(jump)jump.cancel();
- jump=img.animate([{transform:'translateY(29%)'},{transform:'translateY(0)',offset:.1,easing:'linear'},{transform:'translate(-5px,0)',offset:.16},{transform:'translate(5px,0)',offset:.22},{transform:'translate(-4px,0)',offset:.28},{transform:'translate(3px,0)',offset:.34},{transform:'translateY(0)',offset:.4},{transform:'translateY(0)',offset:.72,easing:'cubic-bezier(.4,0,.2,1)'},{transform:'translateY(29%)'}],{duration:1400,easing:'ease-out'});
+ jump=img.animate([{transform:at},{transform:'translateY(0)',offset:.1,easing:'linear'},{transform:'translate(-5px,0)',offset:.16},{transform:'translate(5px,0)',offset:.22},{transform:'translate(-4px,0)',offset:.28},{transform:'translate(3px,0)',offset:.34},{transform:'translateY(0)',offset:.4},{transform:'translateY(0)',offset:.72,easing:'cubic-bezier(.4,0,.2,1)'},{transform:'translateY(29%)'}],{duration:1400,easing:'ease-out'});
  num.animate([{transform:'none'},{transform:'scale(1.06)',offset:.3},{transform:'none'}],{duration:260,easing:'ease-out'});
 }
+// The total is only fetched once the counter is on screen, and again when someone comes back to it.
+new IntersectionObserver(es=>{if(es.some(e=>e.isIntersecting))load();},{threshold:.2}).observe(stage);
 boo.addEventListener('click',scream);ch.addEventListener('click',scream);
 })();
 

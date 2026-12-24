@@ -11,5 +11,6 @@ Jazelle Dayeck's portfolio, served by GitHub Pages at https://jazelledayeck.com.
 | `media/keys/` | Keycap and case pictures, key sounds and their credits |
 | `media/covers/` | Project covers, 1600 px and 800 px |
 | `decks/` | The slide viewer and every deck |
+| `counter/` | The Cloudflare Worker that keeps the shared Scream Counter total |
 
 To run it locally: `python3 -m http.server` in this folder, then open http://localhost:8000.

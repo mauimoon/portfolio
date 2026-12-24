@@ -1,0 +1,20 @@
+name = "scream-counter"
+main = "worker.js"
+compatibility_date = "2026-12-01"
+workers_dev = true
+
+[vars]
+ALLOWED_ORIGINS = "https://jazelledayeck.com,https://www.jazelledayeck.com"
+# Scares counted before launch, such as a real total from the Twitch streams. Added to every reply.
+STARTING_COUNT = "0"
+# Which count is live. Use another name to rehearse without touching the real one.
+COUNTER_NAME = "live"
+
+[[durable_objects.bindings]]
+name = "COUNTER"
+class_name = "ScreamCounter"
+
+# Never delete or rename this class: that would erase the count.
+[[migrations]]
+tag = "v1"
+new_sqlite_classes = ["ScreamCounter"]
