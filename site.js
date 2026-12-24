@@ -733,7 +733,7 @@ const pic=k=>rest($(`.ph-${k} .cb-im`,ab));
 // the score: at height y, where each thread is. P Y K L M are Perform, Play, Make, Lead, Measure
 function score(){
  const S=KEYS.map(()=>[]),n='PYKLM',at=(y,o)=>{for(const k in o)S[n.indexOf(k)].push([y,o[k]]);},mix=(a,b,f)=>a+(b-a)*f;
- const ly=lanes.map(l=>{const b=rest(l);return b.b;}),t1=words('.b1 .x'),t2=words('.b2 .x'),t3=words('.b3 .x'),t4=words('.b4 p'),t5=words('.b5 .x'),s1=words('.b5 .s1'),s2=words('.b5 .s2'),t6=words('.b6 .x'),t7=words('.cb-kl'),t8=words('.b8 .cb-g'),
+ const ly=lanes.map(l=>{const b=rest(l);return b.b;}),t1=words('.b1 .x'),t2=words('.b2 .x'),t3=words('.b3 .x'),tf=words('.bf .op'),t4=words('.b4 p'),t5=words('.b5 .x'),s1=words('.b5 .s1'),s2=words('.b5 .s2'),t6=words('.b6 .x'),t7=words('.cb-kl'),t8=words('.b8 .cb-g'),
   pi=pic('piano'),ba=pic('ballet'),sp=pic('speech'),rk=pic('rank'),st=pic('stream'),lx=pic('lux'),wo=pic('worlds'),mu=pic('mundo');
  const left=t8.l-0,pad=parseFloat(getComputedStyle($('.b1',ab)).paddingLeft)+$('.b1',ab).offsetLeft;let bend;
  if(W>=1100){
@@ -750,8 +750,8 @@ function score(){
   at(sp.t+sp.h*.12,{P:sp.l+sp.w*.5,L:sp.r-sp.w*.1,M:c3(.3),K:c3(.55),Y:c3(.8)});at(sp.t+sp.h*.4,{P:sp.l+sp.w*.46,L:sp.l+sp.w*.72,M:c3(.24),K:c3(.5),Y:c3(.76)});
   // and all five move together to gaming
   at(t3.b+34,{M:c3(.24),K:c3(.5),Y:c3(.76)});
-  const c4=c(t4.r,pad+t1.l-pad+W-2*t1.l),yy=mix(sp.b,t4.t,.5);
-  at(Math.max(t4.t-10,yy),{P:c4(.12),L:c4(.24),M:c4(.36),K:c4(.48),Y:c4(.6)});at(mix(t4.t,t4.b,.55),{P:c4(.2),L:c4(.31),M:c4(.42),K:c4(.53),Y:c4(.66)});
+  const cR=pad+t1.l-pad+W-2*t1.l,cf=c(tf.r,cR),c4=c(t4.r,cR),yy=mix(sp.b,tf.t,.5);
+  at(Math.max(tf.t-10,yy),{P:cf(.12),L:cf(.24),M:cf(.36),K:cf(.48),Y:cf(.6)});at(mix(tf.t,tf.b,.5),{P:cf(.26),L:cf(.38),M:cf(.5),K:cf(.62),Y:cf(.74)});at(tf.b,{P:cf(.14),L:cf(.26),M:cf(.38),K:cf(.5),Y:cf(.62)});at(mix(t4.t,t4.b,.55),{P:c4(.2),L:c4(.31),M:c4(.42),K:c4(.53),Y:c4(.66)});
   // where each part takes its own way again: Play to the rank, Perform and Make to the channel, Lead and Make to Lux
   const c5=c(t5.r,rk.l),c6=c(st.r,lx.l);
   at(rk.t+rk.h*.45,{P:c5(.18),L:c5(.36),M:c5(.52),K:c5(.68),Y:rk.l+rk.w*.3});
