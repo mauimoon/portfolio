@@ -241,11 +241,11 @@ addEventListener('hashchange',()=>render(false));
 // ----- Press Start: the name plays once, each letter pressing its own key, and the work comes forward -----
 // A phrase of seven, a small breath, a phrase of six (ms). It starts softest, and stays below an ordinary key press.
 const PHRASE=[0,178,352,520,692,868,1050, 1420,1592,1756,1930,2112,2330],TOUCH=[.42,.48,.54,.60,.58,.54,.56, .52,.56,.62,.60,.56,.52];
-const TEMPO=1.25; // how unhurried the name is: 1.25 is about three seconds
+const TEMPO=1; // 1 is the approved pace, about two and a half seconds; higher is slower
 let skip=null; // pressing Start again, Escape, or following any link goes straight on
 async function start(){if(mode!=='arrival')return;if(busy){if(skip)skip();return;}busy=true;
  $$('.k.hov').forEach(k=>k.classList.remove('hov'));
- body.classList.add('lit');
+ body.classList.add('lit','naming');
  const timers=[],later=(f,ms)=>timers.push(setTimeout(f,ms)),left=new Promise(r=>skip=r);let voice=null;
  if(choice!=='off'){if(!soundOn)setSound(true,true);
   // never hold the door for a slow connection: without the sound the letters simply ripple
@@ -259,7 +259,7 @@ async function start(){if(mode!=='arrival')return;if(busy){if(skip)skip();return
   await Promise.race([sleep(PHRASE[12]*pace+lag+hold+70),left]);}
  // leaving early fades what is left, so no note plays without its key
  timers.forEach(clearTimeout);nameKeys.forEach(k=>k.classList.remove('down'));if(voice){const v=voice;v.gain.setTargetAtTime(0,ac.currentTime+.05,.03);setTimeout(()=>v.disconnect(),600);}
- skip=null;busy=false;setTimeout(()=>{body.classList.remove('lit');nameKeys.forEach(k=>k.classList.remove('played'));},reduce?0:1200);
+ skip=null;busy=false;setTimeout(()=>{body.classList.remove('lit','naming');nameKeys.forEach(k=>k.classList.remove('played'));},reduce?0:1200);
  if(mode!=='arrival')return;
  if(!reduce){body.classList.add('entering');setTimeout(()=>body.classList.remove('entering'),1800);}
  st.workY=0;save();location.hash='work';}
