@@ -255,7 +255,7 @@ async function start(){if(mode!=='arrival')return;if(busy){if(skip)skip();return
   if(heard){voice=ac.createGain();voice.connect(bus);t0=ac.currentTime+.03;lag=30+Math.min(200,(ac.outputLatency||0)*1000);}
   nameKeys.forEach((k,i)=>{const at=PHRASE[i]*pace;
    if(heard){ring(i,{when:t0+at/1000,gain:TOUCH[i],to:voice});ring(i,{when:t0+(at+hold)/1000,up:true,gain:TOUCH[i]*.4,to:voice});}
-   later(()=>{k.classList.add('played',...(reduce?[]:['down']));},at+lag);later(()=>k.classList.remove('down'),at+lag+hold);});
+   later(()=>{k.classList.add('played','down');},at+lag);later(()=>k.classList.remove('down'),at+lag+hold);});
   await Promise.race([sleep(PHRASE[12]*pace+lag+hold+70),left]);}
  // leaving early fades what is left, so no note plays without its key
  timers.forEach(clearTimeout);nameKeys.forEach(k=>k.classList.remove('down'));if(voice){const v=voice;v.gain.setTargetAtTime(0,ac.currentTime+.05,.03);setTimeout(()=>v.disconnect(),600);}
