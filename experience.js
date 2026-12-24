@@ -45,7 +45,6 @@ const small=(type,held)=>`<svg class="kn" viewBox="-150 -20 ${type==='whole'?300
 const PRO='Creative strategy, brand and experiential marketing, live experiences, gaming, esports and analytics.';
 $('#exp-h').insertAdjacentHTML('afterend',`<p class="mx-pro">${PRO}</p>`);
 $('.cx-top .x',exp).insertAdjacentHTML('beforeend',`<div class="mx-now"><h2>Now</h2><ul>${R.filter(r=>r.live&&+r.year>today.getFullYear()-4).map(r=>`<li>${r.role}, <span>${r.org}</span></li>`).join('')}</ul></div>`);
-$('#about-h').insertAdjacentHTML('afterend',`<p class="mx-pro">${PRO}</p>`);
 $('.cx-top',exp).insertAdjacentHTML('afterend',`<div class="score wrap"><div class="notekey"><p>The longer the role, <br>the longer the note.</p><ul>${KIND.map(k=>`<li>${small(k[1])}<span>${k[2]}</span></li>`).join('')}<li class="live">${small('half',true)}<span>Still going</span></li></ul></div><div class="stave"><svg class="clef" aria-hidden="true"><path class="turn" d="${GLYPH.gClef}"/></svg>
 ${years.map((y,i)=>{const S=R.filter(r=>r.year===y);return`<section class="sys${i===years.length-1?' fin':''}${S[0].early?' early':''}" aria-labelledby="y-${i}"><h2 id="y-${i}">${S.length===1&&S[0].open&&!S[0].when.includes('–')?'Since ':''}${y}</h2>${S.map(entry).join('')}${S[0].early?MORE:''}</section>`;}).join('')}</div><p class="cb-credit">Music symbols from <a href="https://github.com/steinbergmedia/bravura" rel="noopener">Bravura</a> by Steinberg, SIL Open Font License.</p></div>`);
 

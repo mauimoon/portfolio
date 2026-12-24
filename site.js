@@ -733,7 +733,7 @@ const pic=k=>rest($(`.ph-${k} .cb-im`,ab));
 // the score: at height y, where each thread is. P Y K L M are Perform, Play, Make, Lead, Measure
 function score(){
  const S=KEYS.map(()=>[]),n='PYKLM',at=(y,o)=>{for(const k in o)S[n.indexOf(k)].push([y,o[k]]);},mix=(a,b,f)=>a+(b-a)*f;
- const ly=lanes.map(l=>{const b=rest(l);return b.b;}),t1=words('.b1 .x'),t2=words('.b2 .x'),t3=words('.b3 .x'),tf=words('.bf .op'),t4=words('.b4 p'),t5=words('.b5 .x'),s1=words('.b5 .s1'),s2=words('.b5 .s2'),t6=words('.b6 .x'),t7=words('.cb-kl'),t8=words('.b8 .cb-g'),
+ const ly=lanes.map(l=>{const b=rest(l);return b.b;}),t1=words('.b1 .x'),t2=words('.b2 .x'),t3=words('.b3 .x'),tf=words('.bf .op'),t5=words('.b5 .x'),s1=words('.b5 .s1'),s2=words('.b5 .s2'),t8=words('.b8 .cb-g'),
   pi=pic('piano'),ba=pic('ballet'),sp=pic('speech'),rk=pic('rank'),st=pic('stream'),lx=pic('lux'),wo=pic('worlds'),mu=pic('mundo');
  const left=t8.l-0,pad=parseFloat(getComputedStyle($('.b1',ab)).paddingLeft)+$('.b1',ab).offsetLeft;let bend;
  if(W>=1100){
@@ -749,19 +749,17 @@ function score(){
   // Lead leaves the others to join Perform at the podium
   at(sp.t+sp.h*.12,{P:sp.l+sp.w*.5,L:sp.r-sp.w*.1,M:c3(.3),K:c3(.55),Y:c3(.8)});at(sp.t+sp.h*.4,{P:sp.l+sp.w*.46,L:sp.l+sp.w*.72,M:c3(.24),K:c3(.5),Y:c3(.76)});
   // and all five move together to gaming
-  at(t3.b+34,{M:c3(.24),K:c3(.5),Y:c3(.76)});
-  const cR=pad+t1.l-pad+W-2*t1.l,cf=c(tf.r,cR),c4=c(t4.r,cR),yy=mix(sp.b,tf.t,.5);
-  at(Math.max(tf.t-10,yy),{P:cf(.12),L:cf(.24),M:cf(.36),K:cf(.48),Y:cf(.6)});at(mix(tf.t,tf.b,.5),{P:cf(.26),L:cf(.38),M:cf(.5),K:cf(.62),Y:cf(.74)});at(tf.b,{P:cf(.14),L:cf(.26),M:cf(.38),K:cf(.5),Y:cf(.62)});at(mix(t4.t,t4.b,.55),{P:c4(.2),L:c4(.31),M:c4(.42),K:c4(.53),Y:c4(.66)});
+  at(t3.b+34,{M:c3(.24),K:c3(.5),Y:c3(.76)});if(t3.b>sp.t+sp.h*.6)at(t3.b+14,{P:sp.l+sp.w*.8,L:Math.min(sp.r,c3(.06))});
+  const cR=pad+t1.l-pad+W-2*t1.l,cf=c(tf.r,cR),yy=mix(sp.b,tf.t,.5);
+  at(Math.max(tf.t-10,yy),{P:cf(.12),L:cf(.24),M:cf(.36),K:cf(.48),Y:cf(.6)});at(mix(tf.t,tf.b,.5),{P:cf(.26),L:cf(.38),M:cf(.5),K:cf(.62),Y:cf(.74)});at(tf.b,{P:cf(.14),L:cf(.26),M:cf(.38),K:cf(.5),Y:cf(.62)});
   // where each part takes its own way again: Play to the rank, Perform and Make to the channel, Lead and Make to Lux
   const c5=c(t5.r,rk.l),c6=c(st.r,lx.l);
   at(rk.t+rk.h*.45,{P:c5(.18),L:c5(.36),M:c5(.52),K:c5(.68),Y:rk.l+rk.w*.3});
   at(t5.b+12,{P:c5(.16),L:c5(.5),M:c5(.4),K:c5(.3)});at(rk.b-rk.h*.06,{Y:rk.l+4});
   at(st.t+st.h*.6,{P:st.l+st.w*.78,K:st.l+st.w*.92,M:c6(.45)});at(lx.t+lx.h*.5,{L:lx.l+lx.w*.12,Y:lx.l+lx.w*.26});
   at(st.b+16,{P:Math.max(s1.r+44,st.l+st.w*.78),K:Math.max(s1.r+94,st.l+st.w*.92),M:c6(.4)});at(s1.b-20,{P:s1.r+40,K:s1.r+90,M:c6(.2)});at(lx.b+4,{L:lx.l-lx.w*.06,Y:lx.l+lx.w*.05});
-  // using data: Measure comes alongside the words, then the five are braided and settle into one staff
-  const c7=c(pad,t6.l),c8=c(pad,left),c9=c(wo.l,wo.r);
-  at(mix(t6.t,t6.b,.3),{P:c7(.2),K:c7(.36),M:c7(.86),L:c7(.7),Y:c7(.54)});at(t6.b,{P:c7(.24),K:c7(.4),M:c7(.82),L:c7(.68),Y:c7(.54)});
-  at(mix(t7.t,t7.b,.62),{P:c8(.5),Y:c8(.62),K:c8(.42),L:c8(.56),M:c8(.34)});
+  // the five come back together and settle into one staff
+  const c8=c(pad,left),c9=c(wo.l,wo.r);
   at(t8.t+30,{P:c8(.74),Y:c8(.6),K:c8(.46),L:c8(.32),M:c8(.18)});at(t8.b-30,{P:c8(.7),Y:c8(.57),K:c8(.44),L:c8(.31),M:c8(.18)});
   at(wo.t+wo.h*.1,{P:c9(.78),Y:c9(.62),K:c9(.46),L:c9(.3),M:c9(.14)});
  }else{
@@ -774,9 +772,8 @@ function score(){
   at(rk.t+rk.h*.5,{P:R(0),Y:rk.l+rk.w*.6,K:R(2),L:R(3),M:R(4)});at(st.t+st.h*.5,{L:R(3),M:R(4)});
   go(st,'P',.76);go(st,'K',.84);go(st,'Y',.92);home(st.b+44);home(s1.b);home(lx.t-8);
   // they change sides behind Lux
-  alll(lx.b+6,Lf);alll(t6.b,Lf);
-  // a slow breath beside the keyboard sentence
-  const e=clamp(gw*.05,1,9);at(mix(t7.t,t7.b,.5),{M:Lf(0)+e*2,L:Lf(1)+e,K:Lf(2),Y:Lf(3)-e,P:Lf(4)-2*e});alll(t8.t,Lf);alll(t8.b,Lf);
+  alll(lx.b+6,Lf);
+  alll(t8.t,Lf);alll(t8.b,Lf);
   const c9=f=>wo.l+wo.w*f;at(wo.t+wo.h*.12,{P:c9(.5),Y:c9(.4),K:c9(.3),L:c9(.2),M:c9(.1)});
  }
  S.forEach(s=>s.sort((a,b)=>a[0]-b[0]));
