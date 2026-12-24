@@ -1,7 +1,9 @@
 Fonts served from this folder
 =============================
 adventor-700      TeX Gyre Adventor Bold (GUST e-foundry), GUST Font License. Subset.
-switzer-*         Switzer (Indian Type Foundry), from Fontshare under the ITF Free Font License.
+general-sans-*    General Sans (Indian Type Foundry), from Fontshare under the ITF Free Font License.
+newsreader-400    Newsreader (Production Type), SIL Open Font License 1.1, from @fontsource-variable/newsreader. One weight and size.
+                  Copyright 2020 The Newsreader Project Authors (http://github.com/productiontype/Newsreader)
 dm-sans-*, space-mono-*, orbitron-700, inter-400
                   SIL Open Font License 1.1, from the @fontsource packages. Used only inside project recreations.
                   Copyright notices, as shipped:
