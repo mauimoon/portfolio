@@ -58,34 +58,40 @@ a{color:inherit}
 .well{position:absolute;left:calc(var(--u)*.36);top:calc(var(--u)*.38);width:calc(16*var(--u) + var(--u)*.08);height:calc(5*var(--u) + var(--u)*.06);margin:calc(var(--u)*-.04);border-radius:calc(var(--u)*.14);background:radial-gradient(33% 44% at 38% 40%,rgba(143,151,255,.95),rgba(120,128,255,.55) 45%,rgba(126,134,255,0)),radial-gradient(22% 44% at 89% 40%,rgba(122,205,210,.42),rgba(122,205,210,0)),#10182a;box-shadow:inset 0 2px 6px rgba(0,0,0,.8),inset 0 0 0 1px rgba(0,0,0,.6),0 1px 0 rgba(255,255,255,.07)}
 .plate{position:absolute;left:calc(var(--u)*.36);top:calc(var(--u)*.38)}
 
-/* ---------- a jelly keycap ----------
-   Every key is one of the sprites in media/keys/jelly.webp: path-traced from a model of my own
+/* ---------- a smoky pearl keycap ----------
+   Every key is one of the sprites in media/keys/smoky-pearl.webp: path-traced from a model of my own
    keyboard, once at rest and once with its light up. Lighting a key fades the second over the
    first; pressing it slides the cap down behind the edge of its own cell. Legends are live text. */
 /*sprites*/
-:root{--aw:14.6;--ah:9.56}
-.k-a{--s0x:2.28;--s0y:8.2;--s1x:3.42;--s1y:8.2}
-.k-m,.k-sp{--s0x:4.56;--s0y:8.2;--s1x:5.7;--s1y:8.2}
-.k-n{--s0x:0;--s0y:8.2;--s1x:1.14;--s1y:8.2}
-.k-esc{--s0x:6.84;--s0y:8.2;--s1x:7.98;--s1y:8.2}
-.k-enter{--s0x:0;--s0y:0;--s1x:3.64;--s1y:0}
-.k-m.w0_75{--s0x:9.12;--s0y:8.2;--s1x:10.01;--s1y:8.2}
-.k-m.w1_25{--s0x:10.84;--s0y:6.82;--s1x:12.23;--s1y:6.82}
-.k-m.w1_5{--s0x:7.56;--s0y:6.82;--s1x:9.2;--s1y:6.82}
-.k-m.w1_75{--s0x:0;--s0y:6.82;--s1x:1.89;--s1y:6.82}
-.k-m.w2{--s0x:8.92;--s0y:5.44;--s1x:11.06;--s1y:5.44}
-.k-m.w2_25{--s0x:4.14;--s0y:5.44;--s1x:6.53;--s1y:5.44}
-.k-sp{--s0x:7.14;--s0y:2.38;--s1x:0;--s1y:4.06}
-.m .k-enter{--s0x:7.28;--s0y:0;--s1x:0;--s1y:2.38}
-.m .k-m.mw1_5{--s0x:7.56;--s0y:6.82;--s1x:9.2;--s1y:6.82}
-.m .k-sp{--s0x:6.39;--s0y:4.06;--s1x:0;--s1y:5.44}
-.kc{--s0x:0;--s0y:6.82;--s1x:1.89;--s1y:6.82}
-.kc.on{--s0x:3.78;--s0y:6.82;--s1x:5.67;--s1y:6.82}
+:root{--aw:14.6667;--ah:12.2400}
+.k-a{--s0x:4.7467;--s0y:9.1333;--s1x:8.3067;--s1y:9.1333}
+.k-a.w1.at-l{--s0x:5.9333;--s0y:9.1333;--s1x:8.3067;--s1y:9.1333}
+.k-a.w1.at-r{--s0x:7.1200;--s0y:9.1333;--s1x:8.3067;--s1y:9.1333}
+.k-m{--s0x:9.4933;--s0y:9.1333;--s1x:11.8667;--s1y:9.1333}
+.k-m.w1.at-r{--s0x:10.6800;--s0y:9.1333;--s1x:11.8667;--s1y:9.1333}
+.k-n{--s0x:0.0000;--s0y:9.1333;--s1x:3.5600;--s1y:9.1333}
+.k-n.w1.at-l{--s0x:1.1867;--s0y:9.1333;--s1x:3.5600;--s1y:9.1333}
+.k-n.w1.at-r{--s0x:2.3733;--s0y:9.1333;--s1x:3.5600;--s1y:9.1333}
+.k-esc{--s0x:13.0533;--s0y:9.1333;--s1x:0.0000;--s1y:10.7000}
+.k-enter{--s0x:0.0000;--s0y:0.0000;--s1x:3.6867;--s1y:0.0000}
+.k-m.w0_75{--s0x:1.1867;--s0y:10.7000;--s1x:2.1200;--s1y:10.7000}
+.k-m.w1_25{--s0x:11.1067;--s0y:7.5667;--s1x:12.5467;--s1y:7.5667}
+.k-m.w1_5{--s0x:7.7333;--s0y:7.5667;--s1x:9.4200;--s1y:7.5667}
+.k-m.w1_75{--s0x:0.0000;--s0y:7.5667;--s1x:1.9333;--s1y:7.5667}
+.k-m.w2{--s0x:9.0667;--s0y:6.0000;--s1x:11.2533;--s1y:6.0000}
+.k-m.w2_25{--s0x:4.1867;--s0y:6.0000;--s1x:6.6267;--s1y:6.0000}
+.k-sp{--s0x:7.1867;--s0y:2.5667;--s1x:0.0000;--s1y:4.4333}
+.m .k-m.mob{--s0x:9.4933;--s0y:9.1333;--s1x:11.8667;--s1y:9.1333}
+.m .k-m.mw1_5{--s0x:7.7333;--s0y:7.5667;--s1x:9.4200;--s1y:7.5667}
+.m .k-enter{--s0x:7.3733;--s0y:0.0000;--s1x:0.0000;--s1y:2.5667}
+.m .k-sp{--s0x:6.4400;--s0y:4.4333;--s1x:0.0000;--s1y:6.0000}
+.kc{--s0x:0.0000;--s0y:7.5667;--s1x:1.9333;--s1y:7.5667}
+.kc.on{--s0x:3.8667;--s0y:7.5667;--s1x:5.8000;--s1y:7.5667}
 /*end sprites*/
 .k{--dep:calc(var(--u)*.075);--mt:0;position:absolute;left:calc(var(--x)*var(--u));top:calc(var(--y)*var(--u));width:calc(var(--w)*var(--u));height:calc(var(--h)*var(--u));
  padding:0;margin:0;border:0;background:none;font:inherit;color:inherit;text-align:center;-webkit-tap-highlight-color:transparent;touch-action:manipulation}
 .jk{position:absolute;inset:calc(var(--u)*-.3) calc(var(--u)*-.06) calc(var(--u)*-.06);clip-path:inset(0 0 calc(var(--u)*.1) 0);pointer-events:none}
-.cap,.cap::after{position:absolute;inset:0;background:url(media/keys/jelly.webp) no-repeat;background-size:calc(var(--aw)*var(--u)) calc(var(--ah)*var(--u))}
+.cap,.cap::after{position:absolute;inset:0;background:url(media/keys/smoky-pearl.webp) no-repeat;background-size:calc(var(--aw)*var(--u)) calc(var(--ah)*var(--u))}
 .cap{background-position:calc(var(--s0x)*var(--u)*-1) calc(var(--s0y)*var(--u)*-1);transition:transform .26s var(--spring)}
 .cap::after{content:"";background-position:calc(var(--s1x)*var(--u)*-1) calc(var(--s1y)*var(--u)*-1);opacity:0;transition:opacity .42s ease-out}
 .lg,.fl{position:absolute;z-index:1;left:0;right:0}
@@ -887,7 +893,7 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
  .mw-devices{grid-template-columns:1fr}.mw-dev-m{max-width:300px}
  .mw-roll li{grid-template-columns:2.4em minmax(0,1fr);row-gap:6px}.mw-rs{grid-column:2}
 }
-/* ---------- keycap dial: the same jelly caps, 1.75 units wide ---------- */
+/* ---------- keycap dial: the same caps, 1.75 units wide ---------- */
 .kr{overflow-x:clip;--kw:166px;--u:calc(var(--kw)/1.75);--dep:calc(var(--u)*.075);position:relative;height:calc(var(--u) + 58px);max-width:900px;margin-inline:auto;
  -webkit-user-select:none;user-select:none;touch-action:pan-y}
 .kr-stage{position:absolute;inset:0;perspective:1100px;perspective-origin:50% 30%;transform-style:preserve-3d;cursor:grab;
@@ -917,6 +923,40 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 .kr.flat .kc{position:relative;left:auto;top:auto;flex:0 0 var(--kw)}
 .kr.flat .kr-arrow{display:none}
 @media (prefers-reduced-motion:reduce){.cap,.cap::after,.k::before{transition:none!important}}
+
+/* ---------- Smoky Pearl: the slim dark case, taller caps, and a short firm travel ---------- */
+:root{--top:.40}
+:root .jk{inset:calc(var(--u)*-.46) calc(var(--u)*-.08) calc(var(--u)*-.08);clip-path:inset(0 0 calc(var(--u)*.05) 0)}
+:root .cap{transform-origin:50% 90%;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+:root .cap::after{transition:opacity .5s ease-out}
+:root .case::after{inset:calc(var(--u)*-.15) calc(var(--u)*-.1) calc(var(--u)*-.55);border-radius:0;background:url(media/keys/case-desktop.webp) 0 0/100% 100% no-repeat}
+:root .m .case::after{background-image:url(media/keys/case-phone.webp)}
+/* legends: letters sit in the middle of the top face, words align left on it, like a real cap set */
+:root .k .fl{z-index:3;left:0;right:0;top:calc(var(--u)*.545);text-align:center;font:600 calc(var(--u)*.20)/1 var(--text);letter-spacing:0;color:#e4e8f2;opacity:.92;text-shadow:0 0 calc(var(--u)*.05) rgba(4,8,20,.55);transition:transform .2s cubic-bezier(.22,1,.36,1)}
+:root :is(.k-m,.k-sp) .fl{left:calc(var(--u)*.30);right:auto;top:calc(var(--u)*.60);text-align:left;font-size:calc(var(--u)*.135);font-weight:550;color:#e4e8f2}
+:root .k-m.w1 .fl{left:0;right:0;text-align:center}
+:root .k .lg{z-index:3;transition:transform .2s cubic-bezier(.22,1,.36,1)}
+:root .k-n .lg{top:calc(var(--u)*.475);font:700 calc(var(--u)*.35)/1 var(--disp);letter-spacing:-.02em;color:#20253a}
+:root .k-esc .lg{top:calc(var(--u)*.45)}
+:root .k-esc .bird{width:calc(var(--u)*.44)}
+:root .k-enter .lg{inset:calc(var(--u)*.52) calc(var(--u)*.48) calc(var(--u)*.98);color:#eef6fa}
+:root .m .k-enter .lg{inset:calc(var(--u)*.40) calc(var(--u)*.52) calc(var(--u)*.66)}
+:root .kc-name{top:calc(var(--u)*.28);color:#e4e8f2}
+:root .kc-meta{top:calc(var(--u)*1.13)}
+:root .kc.on :is(.kc-name,.kc-meta){color:#eef6fa;text-shadow:none}
+:root .case{background:none;box-shadow:none;border-radius:0}
+:root .case::before{content:"";position:absolute;left:3%;right:3%;bottom:calc(var(--u)*-.8);height:calc(var(--u)*1.25);border-radius:50%;background:radial-gradient(closest-side,rgba(0,0,0,.8),rgba(0,0,0,0))}
+:root .well{background:none;box-shadow:none}
+/* where each key meets the tray: a tight contact shadow that closes as the key goes down */
+:root .k::before{inset:calc(var(--u)*.02) calc(var(--u)*-.05) calc(var(--u)*-.09);border-radius:calc(var(--u)*.2);background:rgba(0,0,0,.42);filter:blur(calc(var(--u)*.05));opacity:1;transition:opacity .25s}
+:root .k:is(.hov,.down)::before{opacity:.7}
+/* stone, pearl and glassy caps: a firm 3.5 mm style travel, straight down, no wobble */
+:root:root .k.hov .cap{transform:translateY(calc(var(--u)*.03));transition:transform .09s cubic-bezier(.3,.7,.4,1)}
+:root:root :is(.k,.kc).down .cap{transform:translateY(calc(var(--u)*.085));transition:transform .055s cubic-bezier(.3,.6,.3,1)}
+:root:root .kc.on .cap{transform:translateY(calc(var(--u)*.03))}
+:root:root :is(.k,.kc).down .cap{filter:brightness(1.05)}
+:root .k:not(.k-n).down .fl{text-shadow:0 0 3px #10131c}
+@media (prefers-reduced-motion:reduce){:root :is(.cap,.fl,.lg){transition:none!important}}
 
 .wt .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.wt .tags span{font-size:12.5px;line-height:1.2;color:var(--soft);padding:5px 9px;border-radius:8px;background:rgba(243,245,244,.06)}.wm .wt .tags{margin-top:10px;gap:5px}.wm .wt .tags span{font-size:11.5px;padding:4px 8px}@media (max-width:560px){.wm .wt .tags{gap:4px}.wm .wt .tags span{font-size:10.5px;padding:3px 6px}.wm .wt .tags span:nth-child(n+3){display:none}}
 /* ---------- xmauimoon: the channel's dark blue and teal, with the character peeking over the edge ---------- */

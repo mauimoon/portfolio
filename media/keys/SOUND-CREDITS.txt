@@ -1,10 +1,8 @@
-Keyboard laboratory sounds
+Key sounds
 
-"Recorded" and "Blend" versions start from switch recordings in kbsim
-(https://github.com/tplai/kbsim), MIT License, Copyright (c) Thomas Lai:
-Gateron Black Ink, Gateron Red Ink, Cherry MX Black, Holy Panda and Alpaca.
-They were trimmed, retuned, filtered and layered for this project.
-"Modelled" versions are synthesized from scratch.
+marble-keys.wav and marble-name.wav blend a synthesized key with a recording of a Gateron Red Ink switch from kbsim
+(https://github.com/tplai/kbsim), Copyright (c) Thomas Lai. The recording was trimmed, retuned, filtered and layered.
+marble-name.wav is one of those keystrokes split into its hit, body and ring. The name is played by changing the pitch of the ring.
 
 MIT License
 

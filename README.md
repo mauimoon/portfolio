@@ -8,7 +8,7 @@ Jazelle Dayeck's portfolio, served by GitHub Pages at https://jazelledayeck.com.
 | `site.css` | Styles. Colours, radii and motion are the custom properties at the top |
 | `site.js` | Page changes, keyboard, sound, Work dial and the interactive parts of case studies |
 | `fonts/` | Self-hosted fonts and their licences |
-| `media/keys/jelly.webp` | Keycap pictures, resting and lit |
+| `media/keys/` | Keycap and case pictures, key sounds and their credits |
 | `media/covers/` | Project covers, 1600 px and 800 px |
 | `decks/` | The slide viewer and every deck |
 

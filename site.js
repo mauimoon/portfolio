@@ -94,67 +94,53 @@ const reduce=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));
 const body=document.body,root=document.documentElement,kb=$('#kb'),enter=$('#enter'),keys=$$('.k');
 let mode='arrival',busy=false;
+// the light under the board falls off towards its ends, so one-unit keys come in three pictures
+keys.forEach(k=>{const x=parseFloat(k.style.getPropertyValue('--x'));if(k.classList.contains('w1'))k.classList.add(x<5.2?'at-l':x>9.8?'at-r':'at-c');});
 
 // the board is sized by the short script at the top of index.html, before first paint
 
-// ----- key sound: a synthesized linear switch, off until the visitor turns it on -----
-// Reference: Meletrix Zoom75 TIGA, Arowana linear (HMX), ~45 gf actuation, 2 mm pre-travel, 4 mm total travel.
-// Gasket mount with soft poron foam: a deep, muted "thock" rather than a bright click.
-// Hover travels to the actuation point (2/4 of the visual travel); a click bottoms out.
-const PRE=2/4;
-let ac=null,bus=null,tone=null,soundOn=false,bank=null,recent=[],voices=0;const last={};
-function rng(a){return()=>{a|=0;a=a+0x6D2B79F5|0;let t=Math.imul(a^a>>>15,1|a);t=t+Math.imul(t^t>>>7,61|t)^t;return((t^t>>>14)>>>0)/4294967296;};}
-function synth(kind,seed){const sr=ac.sampleRate,r=rng(seed),up=kind.endsWith('Up'),stab=kind.startsWith('stab');
- const n=Math.floor(sr*(stab?.17:.12)),buf=ac.createBuffer(1,n,sr),d=buf.getChannelData(0);
- const fPlate=(up?1300:820)*(stab?.82:1)*(1+(r()-.5)*.16),fCase=(stab?140:190)*(1+(r()-.5)*.18),fSpring=4200+r()*900;
- const tPlate=(up?.008:.016)*(1+(r()-.5)*.35),tCase=(stab?.05:.034)*(1+(r()-.5)*.35);
- const aClick=up?.22:.62,aPlate=up?.42:.66,aCase=up?.14:(stab?.95:.72),aSpring=(up?.012:.018)*(.5+r()*.8);
- let hp=0,prev=0;
- for(let i=0;i<n;i++){const t=i/sr,nz=r()*2-1;hp=.86*(hp+nz-prev);prev=nz;
-  let v=aClick*hp*Math.exp(-t/.0011);
-  v+=aPlate*Math.sin(6.2832*fPlate*t)*Math.exp(-t/tPlate);
-  v+=aCase*Math.min(1,t/.0007)*Math.sin(6.2832*fCase*t*(1-.07*Math.min(1,t/.03)))*Math.exp(-t/tCase);
-  v+=aSpring*Math.sin(6.2832*fSpring*t)*Math.exp(-t/.05);
-  d[i]=v;}
- if(stab&&!up){const off=Math.floor(sr*(.006+r()*.004));for(let i=off;i<n;i++){const t=(i-off)/sr;d[i]+=.24*(r()*2-1)*Math.exp(-t/.0016)+.16*Math.sin(6.2832*fPlate*1.32*t)*Math.exp(-t/.009);}}
- let pk=0;for(let i=0;i<n;i++)pk=Math.max(pk,Math.abs(d[i]));const fade=Math.floor(sr*.004);for(let i=0;i<n;i++){d[i]/=pk||1;if(i>n-fade)d[i]*=(n-i)/fade;}
- return buf;}
-// ----- the name, as a tune: thirteen keys, thirteen notes -----
-// F minor, up through A flat, across C, down G diminished and home to F. Each note belongs to
-// one key and sounds only when that key goes down, folded into the same soft bottom-out.
-const TUNE=[349.23,415.30,523.25,622.25,523.25,415.30,466.16, 392.00,523.25,659.25,554.37,466.16,349.23];
-const nameKeys=$$('.k-n');nameKeys.forEach((k,i)=>{k.note=TUNE[i];});
-function hum(f,gain,pan,delay){if(!soundOn||!ac||!tone)return;const t=ac.currentTime+(delay||0),out=ac.createGain(),lp=ac.createBiquadFilter();
- lp.type='lowpass';lp.Q.value=.3;lp.frequency.setValueAtTime(f*5,t);lp.frequency.exponentialRampToValueAtTime(f*1.7,t+.22);
- out.gain.setValueAtTime(.0001,t);out.gain.exponentialRampToValueAtTime(gain,t+.007);out.gain.exponentialRampToValueAtTime(gain*.42,t+.16);out.gain.exponentialRampToValueAtTime(.0001,t+.85);
- [[1,'triangle',.62,0],[1,'sine',.5,3],[.5,'sine',.34,0]].forEach(([m,type,g,cents])=>{const o=ac.createOscillator(),a=ac.createGain();o.type=type;o.frequency.value=f*m;o.detune.value=cents;a.gain.value=g;o.connect(a).connect(lp);o.start(t);o.stop(t+.9);});
- let n=lp.connect(out);if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan||0;n=n.connect(p);}n.connect(tone);}
-function initAudio(){try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();
-  if(!bank){let s=7;const mk=(k,c)=>Array.from({length:c},()=>synth(k,s+=101));bank={press:mk('press',8),pressUp:mk('pressUp',6),stab:mk('stab',4),stabUp:mk('stabUp',3)};
-   const lp=ac.createBiquadFilter();lp.type='lowpass';lp.frequency.value=4400;lp.Q.value=.5;
-   const comp=ac.createDynamicsCompressor();comp.threshold.value=-20;comp.knee.value=8;comp.ratio.value=6;comp.attack.value=.002;comp.release.value=.09;
-   bus=ac.createGain();bus.gain.value=.5;bus.connect(lp).connect(comp).connect(ac.destination);
-   tone=ac.createGain();tone.gain.value=.3;tone.connect(ac.destination);}
+// ----- key sound: Marble, off until the visitor turns it on -----
+// marble-keys.wav holds a few presses and releases for each size of key. Credits: media/keys/SOUND-CREDITS.txt
+// The name has its own file: one Marble keystroke, split into hit, body and ring. The hit is the same on
+// all thirteen letters; only the ring changes pitch, so the keyboard itself carries the tune.
+const CLIPS={"key":[[[0.0,0.0734],[0.0784,0.0765],[0.1599,0.0766],[0.2415,0.0768],[0.3233,0.0762],[0.4045,0.0798],[0.4893,0.0777],[0.572,0.0781]],[[0.6551,0.0545],[0.7145,0.0549],[0.7744,0.0554],[0.8349,0.0554],[0.8953,0.0558]]],"space":[[[0.9561,0.0886],[1.0496,0.0878],[1.1424,0.085]],[[1.2323,0.0653],[1.3027,0.0653]]],"shift":[[[1.373,0.0771],[1.455,0.0739]],[[1.5339,0.0655],[1.6044,0.0771]]],"back":[[[1.6865,0.0739],[1.7653,0.0736]],[[1.8439,0.0608],[1.9097,0.0611]]],"enter":[[[1.9758,0.0838],[2.0646,0.0796]],[[2.1492,0.0783],[2.2324,0.0771]]]};
+const PART={"impact":[0.0781,0.026],"body":[0.1101,0.0691],"ring":[0.1852,0.46],"release":[0.6512,0.0511]};
+const RING=[698.46,830.61,1046.5,1244.51,1046.5,830.61,932.33, 783.99,1046.5,1318.51,1108.73,932.33,698.46]; // F minor, A flat, C, G diminished, home to F
+const EVEN=[1.389,1.392,1.39,1.216,1.387,1.372,1.212,1.428,1.402,1.171,1.279,1.209,1.377]; // brings every letter to the same perceived loudness
+const nameKeys=$$('.k-n'),seat=new Map(keys.map((k,i)=>[k,(i*37%100)/100]));
+let ac=null,bus=null,soundOn=false,files=null,keyBuf=null,nameBuf=null,recent=[];const last={};
+const wav=n=>fetch('media/keys/'+n+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();});
+const fetchSound=()=>files=files||Promise.all([wav('marble-keys'),wav('marble-name')]).catch(()=>files=null);
+const near=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.155;
+function initAudio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
+   const lim=ac.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=4;lim.ratio.value=12;lim.attack.value=.001;lim.release.value=.06;
+   bus=ac.createGain();bus.gain.value=1.61;bus.connect(lim).connect(ac.destination);}
   if(ac.state==='suspended')ac.resume();return true;}catch(e){return false;}}
-function play(kind,gain,pan,delay,soft){if(!soundOn||!ac||!bank)return;const now=ac.currentTime;
- recent=recent.filter(x=>now-x<.12);
- if(soft&&(voices>=4||recent.length>=5))return;
- const density=recent.length;recent.push(now);
- const list=bank[kind];let i=Math.floor(Math.random()*list.length);if(i===last[kind])i=(i+1)%list.length;last[kind]=i;
- const src=ac.createBufferSource();src.buffer=list[i];src.playbackRate.value=.97+Math.random()*.06;
- const g=ac.createGain();g.gain.value=gain*(.9+Math.random()*.2)/Math.sqrt(1+density*.75);
- let node=src.connect(g);if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan||0;node=node.connect(p);}node.connect(bus);
- voices++;src.onended=()=>{voices--;};src.start(now+(delay||0));}
-const big=k=>k.classList.contains('k-sp')||k.classList.contains('k-enter');
+async function loadSound(){if(keyBuf)return true;const f=await fetchSound();if(!f)return false;[keyBuf,nameBuf]=await Promise.all(f.map(b=>ac.decodeAudioData(b.slice(0))));return true;}
+function out(gain,pan){const g=ac.createGain();g.gain.value=gain;let n=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan||0;n=g.connect(p);}n.connect(bus);return g;}
+const sizeOf=k=>{const c=k&&k.dataset.code||'';return c==='Space'?'space':c.startsWith('Shift')?'shift':c==='Backspace'?'back':k&&k===enter?'enter':'key';};
+// each key keeps its own fixed pitch; each press differs from the last by a hair
+function strike(k,up,gain){if(!soundOn||!keyBuf)return;const t=sizeOf(k),L=CLIPS[t][up?1:0],id=t+(up?1:0);let i=Math.floor(Math.random()*L.length);if(i===last[id])i=(i+1)%L.length;last[id]=i;
+ const s=ac.createBufferSource();s.buffer=keyBuf;s.playbackRate.value=(.978+(k?seat.get(k):.5)*.044)*(1+near()*.004);s.connect(out(gain*(1+near()*.025),k?panOf(k)*.7:0));s.start(ac.currentTime+.003,...L[i]);}
+function ring(i,o={}){if(!soundOn||!nameBuf)return;const t=o.when||ac.currentTime,f=RING[i],to=out((o.gain??1)*EVEN[i]*(1+near()*.02),panOf(nameKeys[i])*.7);
+ const part=(name,rate,gain,when,tau)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=nameBuf;s.playbackRate.value=rate;g.gain.setValueAtTime(gain,when);
+  if(tau)g.gain.setTargetAtTime(0,when+.004,1/Math.max(1,1/tau-rate/.07));s.connect(g).connect(to);s.start(when,...PART[name]);};
+ if(o.up)return part('release',Math.pow(f/936.0,.25),.8,t);
+ part('impact',1+(Math.random()-.5)*.008,o.soft?.52:.95,t);part('body',f/936.0,.62,t+0.00299);part('ring',f/880.0,.4,t,.023);}
+// the same call the Work dial and the small switches on other pages use
+function play(kind,gain,pan,delay,soft){if(!soundOn)return;const now=ac.currentTime;recent=recent.filter(x=>now-x<.12);if(soft&&recent.length>=5)return;recent.push(now);strike(kind.startsWith('stab')?enter:null,kind.endsWith('Up'),Math.min(1,gain*1.1));}
 const panOf=k=>{const x=parseFloat(k.style.getPropertyValue('--x'))||8,w=parseFloat(k.style.getPropertyValue('--w'))||1;return Math.max(-.4,Math.min(.4,((x+w/2)/16-.5)*.7));};
-// timed to the animation: hover reaches actuation in ~70 ms, a click bottoms out in ~50 ms, the spring tops out at ~70 ms
-const sHover=k=>{play(big(k)?'stab':'press',.34,panOf(k),.065,true);if(k.note)hum(k.note,.3,panOf(k),.05);};
-const sHoverUp=k=>play(big(k)?'stabUp':'pressUp',.18,panOf(k),.06,true);
-const sDown=(k,g)=>{play(big(k)?'stab':'press',g||.85,panOf(k),.045,false);if(k.note)hum(k.note,.62,panOf(k),.03);};
-const sUp=(k,g)=>play(big(k)?'stabUp':'pressUp',g||.38,panOf(k),.07,false);
-function setSound(on){soundOn=on&&initAudio();const b=$('#snd');b.setAttribute('aria-pressed',soundOn);b.querySelector('.t').textContent=soundOn?'Sound on':'Sound off';
- b.setAttribute('aria-label',soundOn?'Sound on. Turn key sound off':'Sound off. Turn key sound on');if(soundOn){play('press',.6,0,.02,false);play('pressUp',.3,0,.11,false);}}
-$('#snd').addEventListener('click',()=>setSound(!soundOn));
+const letter=k=>nameKeys.indexOf(k);
+// resting the cursor on a key takes up only the first part of its travel, so it is a much quieter touch
+const sHover=k=>{const i=letter(k);i<0?strike(k,true,.34):ring(i,{soft:true,gain:.42});};
+const sHoverUp=k=>{const i=letter(k);i<0?strike(k,true,.2):ring(i,{up:true,gain:.16});};
+const sDown=(k,g=.85)=>{const i=letter(k);i<0?strike(k,false,g/.85):ring(i,{gain:g/.85});};
+const sUp=(k,g=.38)=>{const i=letter(k),v=Math.min(1,g/.36);i<0?strike(k,true,v):ring(i,{up:true,gain:v*.72});};
+const sndBtn=$('#snd');['pointerenter','focus','pointerdown'].forEach(e=>sndBtn.addEventListener(e,fetchSound,{once:true}));
+async function setSound(on){soundOn=on&&initAudio();sndBtn.setAttribute('aria-pressed',soundOn);sndBtn.querySelector('.t').textContent=soundOn?'Sound on':'Sound off';
+ sndBtn.setAttribute('aria-label',soundOn?'Sound on. Turn key sound off':'Sound off. Turn key sound on');if(!soundOn)return;
+ const ok=await loadSound().catch(()=>false);if(!ok&&soundOn)return setSound(false);if(soundOn){play('press',.6);setTimeout(()=>play('pressUp',.3),110);}}
+sndBtn.addEventListener('click',()=>setSound(!soundOn));
 
 // ----- the real cursor presses keys -----
 const plate=$('#plate');
@@ -169,7 +155,11 @@ enter.addEventListener('click',()=>start());
 const free=()=>{const a=document.activeElement;return !a||a===document.body||a===enter;};
 const byKey={},byCode={},byCh={};
 keys.forEach(k=>{if(k.dataset.key)byKey[k.dataset.key]=k;if(k.dataset.code)byCode[k.dataset.code]=k;if(k.dataset.ch)(byCh[k.dataset.ch]=byCh[k.dataset.ch]||[]).push(k);});
-const targets=e=>{const L=(e.key||'').toUpperCase();if(byCh[L])return byCh[L];const t=byKey[(e.key||'').toLowerCase()]||byCode[e.code];return t?[t]:[];};
+const matches=e=>{const L=(e.key||'').toUpperCase();if(byCh[L])return byCh[L];const t=byKey[(e.key||'').toLowerCase()]||byCode[e.code];return t?[t]:[];};
+// a letter that appears more than once in the name presses the next one in order, so typing the name plays the whole phrase
+let spot=-1;const heldName={};
+const targets=e=>{const L=matches(e),at=L.map(letter).filter(i=>i>=0).sort((a,b)=>a-b);if(!at.length)return L;
+ if(e.type!=='keydown')return heldName[e.code]?[heldName[e.code]]:[];if(spot>=12)spot=-1;spot=at.find(i=>i>spot)??at[0];return[heldName[e.code]=nameKeys[spot]];};
 addEventListener('keydown',e=>{if(mode!=='arrival'||e.metaKey||e.ctrlKey||e.altKey)return;
  if(e.key==='Enter'){if(!free())return;e.preventDefault();if(!e.repeat){enter.classList.add('down');sDown(enter);}return;}
  if(!free()||e.repeat)return;const ts=targets(e);if(ts.length){ts.forEach((k,i)=>{k.classList.add('down');if(i===0)sDown(k,.8);});}});
@@ -241,9 +231,10 @@ async function start(){if(busy||mode!=='arrival')return;busy=true;
  $$('.k.hov').forEach(k=>k.classList.remove('hov'));
  body.classList.add('lit');
  // with sound on the name is played at the pace of a phrase; without it, it only ripples
- if(!reduce){const step=soundOn?98:46,hold=soundOn?150:110;
-  nameKeys.forEach((k,i)=>setTimeout(()=>{k.classList.add('down','played');play('press',.34,panOf(k),.045,false);if(k.note)hum(k.note,.62,panOf(k),.03);setTimeout(()=>{k.classList.remove('down');play('pressUp',.12,panOf(k),.07,true);},hold);},i*step));
-  await sleep(nameKeys.length*step+(soundOn?260:60));}
+ if(!reduce){const loud=soundOn&&nameBuf,step=loud?98:46,hold=loud?150:110,rest=loud?130:0,t0=loud?ac.currentTime+.03:0;
+  nameKeys.forEach((k,i)=>{const at=i*step+(i>6?rest:0);if(loud){ring(i,{when:t0+at/1000});ring(i,{when:t0+(at+hold)/1000,up:true,gain:.45});}
+   setTimeout(()=>{k.classList.add('down','played');setTimeout(()=>k.classList.remove('down'),hold);},at+(loud?18:0));});
+  await sleep(nameKeys.length*step+rest+(loud?260:60));}
  if(!reduce){body.classList.add('entering');setTimeout(()=>body.classList.remove('entering'),1800);}
  st.workY=0;save();location.hash='work';
  setTimeout(()=>{body.classList.remove('lit');nameKeys.forEach(k=>k.classList.remove('played'));},1200);busy=false;}
@@ -251,7 +242,7 @@ function goHome(){location.hash='';}
 $('#home').addEventListener('click',e=>{e.preventDefault();if(location.hash&&location.hash!=='#')location.hash='';});
 
 // ----- work: keycap dial filter -----
-window.KeySound={play:(...a)=>play(...a)}; // the dial uses the same switch sound, and stays silent until sound is on
+window.KeySound={play:(...a)=>play(...a),letter:(i,o)=>ring(i,o)}; // the dial uses the same switch sound, and stays silent until sound is on
 const CATS=[{"d": "all", "name": "All work", "n": 20, "glyph": "<svg aria-hidden=\"true\" class=\"gl\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" viewbox=\"0 0 24 24\"><rect height=\"7\" rx=\"1\" width=\"7\" x=\"3.5\" y=\"3.5\"></rect><rect height=\"7\" rx=\"1\" width=\"7\" x=\"13.5\" y=\"3.5\"></rect><rect height=\"7\" rx=\"1\" width=\"7\" x=\"3.5\" y=\"13.5\"></rect><rect height=\"7\" rx=\"1\" width=\"7\" x=\"13.5\" y=\"13.5\"></rect></svg>"}, {"d": "brand", "name": "Branding & Campaigns", "n": 14, "glyph": "<svg aria-hidden=\"true\" class=\"gl\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" viewbox=\"0 0 24 24\"><path d=\"M12 2.5l2.4 7.1 7.1 2.4-7.1 2.4L12 21.5l-2.4-7.1L2.5 12l7.1-2.4z\"></path></svg>"}, {"d": "strategy", "name": "Strategy & Research", "n": 10, "glyph": "<svg aria-hidden=\"true\" class=\"gl\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" viewbox=\"0 0 24 24\"><circle cx=\"12\" cy=\"12\" r=\"9\"></circle><circle cx=\"12\" cy=\"12\" r=\"4.5\"></circle><path d=\"M12 1.5v5M12 17.5v5M1.5 12h5M17.5 12h5\"></path></svg>"}, {"d": "events", "name": "Events & Experiences", "n": 9, "glyph": "<svg aria-hidden=\"true\" class=\"gl\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" viewbox=\"0 0 24 24\"><path d=\"M3 6.5h18v3.2a2.3 2.3 0 0 0 0 4.6v3.2H3v-3.2a2.3 2.3 0 0 0 0-4.6z\"></path><path d=\"M9.5 7v10\" stroke-dasharray=\"1.6 2\"></path></svg>"}, {"d": "content", "name": "Content & Video", "n": 4, "glyph": "<svg aria-hidden=\"true\" class=\"gl\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" viewbox=\"0 0 24 24\"><rect height=\"14\" rx=\"3\" width=\"19\" x=\"2.5\" y=\"5\"></rect><path d=\"M10 9.2v5.6l4.6-2.8z\"></path></svg>"}, {"d": "community", "name": "Community & Leadership", "n": 8, "glyph": "<svg aria-hidden=\"true\" class=\"gl\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" viewbox=\"0 0 24 24\"><circle cx=\"8.8\" cy=\"9.6\" r=\"5\"></circle><circle cx=\"15.2\" cy=\"9.6\" r=\"5\"></circle><circle cx=\"12\" cy=\"15.2\" r=\"5\"></circle></svg>"}, {"d": "esports", "name": "Esports & Gaming", "n": 10, "glyph": "<svg aria-hidden=\"true\" class=\"gl\" fill=\"none\" stroke=\"currentColor\" stroke-linecap=\"round\" stroke-linejoin=\"round\" stroke-width=\"1.6\" viewbox=\"0 0 24 24\"><rect height=\"9\" rx=\"4.5\" width=\"19\" x=\"2.5\" y=\"8\"></rect><path d=\"M7.5 10.5v4M5.5 12.5h4\"></path><circle cx=\"16\" cy=\"11\" fill=\"currentColor\" r=\"1.1\" stroke=\"none\"></circle><circle cx=\"18.2\" cy=\"13.2\" fill=\"currentColor\" r=\"1.1\" stroke=\"none\"></circle></svg>"}];
 const items=$$('.ws li, .wm li'),secs=[$('#feat'),$('#more')];
 let car=null,applied=null;
