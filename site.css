@@ -958,6 +958,14 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 :root:root :is(.k,.kc).down .cap{filter:brightness(1.05)}
 :root .k:not(.k-n).down .fl{text-shadow:0 0 3px #10131c}
 @media (prefers-reduced-motion:reduce){:root :is(.cap,.fl,.lg){transition:none!important}}
+/* the entrance: the letters rest dim, then each one is struck to the bottom and its light comes on and spills between the keys */
+.naming .k-n .cap{filter:brightness(.84);transition:transform .2s cubic-bezier(.2,.9,.3,1.25),filter .3s ease-out}
+:root .naming .k-n.played .cap{filter:brightness(1.02)}
+:root .naming .k-n.played::before{inset:calc(var(--u)*.0) calc(var(--u)*.02) calc(var(--u)*.04);background:#8f97ff;box-shadow:0 0 calc(var(--u)*.2) calc(var(--u)*.06) rgba(134,142,255,.8),0 0 calc(var(--u)*.5) calc(var(--u)*.1) rgba(122,132,255,.45);filter:blur(calc(var(--u)*.05));opacity:.4;transition:opacity .5s ease-out}
+:root:root .naming .k-n.down .cap{transform:translateY(calc(var(--u)*.15));filter:brightness(1.1);transition:transform .045s cubic-bezier(.3,.6,.3,1),filter .045s linear}
+:root .naming .k-n.down::before{opacity:1;transition-duration:.045s}
+/* the short press of a key stays under reduced motion, as it does when a key is clicked; the page transition around it does not */
+@media (prefers-reduced-motion:reduce){:root .naming .k-n .cap{transition:transform .14s ease-out,filter .3s ease-out!important}:root .naming .k-n.down .cap{transition:transform .045s ease-out,filter .045s linear!important}:root .naming .k-n.played::before{transition:opacity .5s ease-out!important}}
 
 .wt .tags{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}.wt .tags span{font-size:12.5px;line-height:1.2;color:var(--soft);padding:5px 9px;border-radius:8px;background:rgba(243,245,244,.06)}.wm .wt .tags{margin-top:10px;gap:5px}.wm .wt .tags span{font-size:11.5px;padding:4px 8px}@media (max-width:560px){.wm .wt .tags{gap:4px}.wm .wt .tags span{font-size:10.5px;padding:3px 6px}.wm .wt .tags span:nth-child(n+3){display:none}}
 /* ---------- xmauimoon: the channel's dark blue and teal, with the character peeking over the edge ---------- */

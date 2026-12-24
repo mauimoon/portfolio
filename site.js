@@ -108,24 +108,26 @@ const PART={"impact":[0.0781,0.026],"body":[0.1101,0.0691],"ring":[0.1852,0.46],
 const RING=[698.46,830.61,1046.5,1244.51,1046.5,830.61,932.33, 783.99,1046.5,1318.51,1108.73,932.33,698.46]; // F minor, A flat, C, G diminished, home to F
 const EVEN=[1.389,1.392,1.39,1.216,1.387,1.372,1.212,1.428,1.402,1.171,1.279,1.209,1.377]; // brings every letter to the same perceived loudness
 const nameKeys=$$('.k-n'),seat=new Map(keys.map((k,i)=>[k,(i*37%100)/100]));
-const VOLUME=.2; // the whole site's sound level: every sound passes through this one control
-let ac=null,bus=null,master=null,hits=[],soundOn=false,files=null,keyBuf=null,nameBuf=null,recent=[];const last={};
-const wav=n=>fetch('media/keys/'+n+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();});
-const fetchSound=()=>files=files||Promise.all([wav('marble-keys'),wav('marble-name')]).catch(()=>files=null);
+const VOLUME=.25; // the whole site's sound level: every sound passes through this one control
+let ac=null,bus=null,master=null,hits=[],soundOn=false,files={},keyBuf=null,nameBuf=null,recent=[];const last={};
+const wav=n=>files[n]=files[n]||fetch('media/keys/'+n+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(()=>{delete files[n];return null;});
+const fetchSound=()=>{wav('marble-name');wav('marble-keys');};
+const decode=async n=>{const f=await wav(n);return f&&ac.decodeAudioData(f.slice(0));};
 const near=()=>(Math.random()+Math.random()+Math.random()-1.5)*1.155;
 function initAudio(){try{if(!ac){ac=new (window.AudioContext||window.webkitAudioContext)();
    const lim=ac.createDynamicsCompressor();lim.threshold.value=-4;lim.knee.value=4;lim.ratio.value=12;lim.attack.value=.001;lim.release.value=.06;
    bus=ac.createGain();bus.gain.value=1.61;master=ac.createGain();master.gain.value=0;bus.connect(lim).connect(master).connect(ac.destination);}
   if(ac.state==='suspended')ac.resume();return true;}catch(e){return false;}}
-async function loadSound(){if(keyBuf)return true;const f=await fetchSound();if(!f)return false;[keyBuf,nameBuf]=await Promise.all(f.map(b=>ac.decodeAudioData(b.slice(0))));return true;}
-function out(gain,pan){const g=ac.createGain();g.gain.value=gain;let n=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan||0;n=g.connect(p);}n.connect(bus);return g;}
+async function loadName(){return nameBuf=nameBuf||await decode('marble-name');}
+async function loadSound(){await Promise.all([loadName(),keyBuf||decode('marble-keys').then(b=>keyBuf=b)]);return!!(keyBuf&&nameBuf);}
+function out(gain,pan,to){const g=ac.createGain();g.gain.value=gain;let n=g;if(ac.createStereoPanner){const p=ac.createStereoPanner();p.pan.value=pan||0;n=g.connect(p);}n.connect(to||bus);return g;}
 // keys pressed on top of each other share the level of one key, so a fast run never swells
 function share(){const t=ac.currentTime;hits=hits.filter(x=>t-x<.14);hits.push(t);return 1/(1+(hits.length-1)*.75);}
 const sizeOf=k=>{const c=k&&k.dataset.code||'';return c==='Space'?'space':c.startsWith('Shift')?'shift':c==='Backspace'?'back':k&&k===enter?'enter':'key';};
 // each key keeps its own fixed pitch; each press differs from the last by a hair
 function strike(k,up,gain){if(!soundOn||!keyBuf)return;const t=sizeOf(k),L=CLIPS[t][up?1:0],id=t+(up?1:0);let i=Math.floor(Math.random()*L.length);if(i===last[id])i=(i+1)%L.length;last[id]=i;
  const s=ac.createBufferSource();s.buffer=keyBuf;s.playbackRate.value=(.978+(k?seat.get(k):.5)*.044)*(1+near()*.004);s.connect(out(gain*share()*(1+near()*.025),k?panOf(k)*.7:0));s.start(ac.currentTime+.003,...L[i]);}
-function ring(i,o={}){if(!soundOn||!nameBuf)return;const t=o.when||ac.currentTime,f=RING[i],to=out((o.gain??1)*(o.when?1:share())*EVEN[i]*(1+near()*.02),panOf(nameKeys[i])*.7);
+function ring(i,o={}){if(!soundOn||!nameBuf)return;const t=o.when||ac.currentTime,f=RING[i],to=out((o.gain??1)*(o.when?1:share())*EVEN[i]*(1+near()*.02),panOf(nameKeys[i])*.7,o.to);
  const part=(name,rate,gain,when,tau)=>{const s=ac.createBufferSource(),g=ac.createGain();s.buffer=nameBuf;s.playbackRate.value=rate;g.gain.setValueAtTime(gain,when);
   if(tau)g.gain.setTargetAtTime(0,when+.004,1/Math.max(1,1/tau-rate/.07));s.connect(g).connect(to);s.start(when,...PART[name]);};
  if(o.up)return part('release',Math.pow(f/936.0,.25),.8,t);
@@ -140,10 +142,16 @@ const sHoverUp=k=>{const i=letter(k);i<0?strike(k,true,.2):ring(i,{up:true,gain:
 const sDown=(k,g=.85)=>{const i=letter(k);i<0?strike(k,false,g/.85):ring(i,{gain:g/.85});};
 const sUp=(k,g=.38)=>{const i=letter(k),v=Math.min(1,g/.36);i<0?strike(k,true,v):ring(i,{up:true,gain:v*.72});};
 const sndBtn=$('#snd');['pointerenter','focus','pointerdown'].forEach(e=>sndBtn.addEventListener(e,fetchSound,{once:true}));
-async function setSound(on){soundOn=on&&initAudio();if(master)master.gain.setTargetAtTime(soundOn?VOLUME:0,ac.currentTime,.012);sndBtn.setAttribute('aria-pressed',soundOn);sndBtn.querySelector('.t').textContent=soundOn?'Sound on':'Sound off';
- sndBtn.setAttribute('aria-label',soundOn?'Sound on. Turn key sound off':'Sound off. Turn key sound on');if(!soundOn)return;
- const ok=await loadSound().catch(()=>false);if(!ok&&soundOn)return setSound(false);if(soundOn){play('press',.6);setTimeout(()=>play('pressUp',.3),110);}}
-sndBtn.addEventListener('click',()=>setSound(!soundOn));
+// Sound is off until someone turns it on or presses Start. A choice made with the switch is remembered.
+let want=false,choice=null;try{choice=localStorage.getItem('jd-sound');}catch(_){}
+function showSound(on){sndBtn.setAttribute('aria-pressed',on);sndBtn.querySelector('.t').textContent=on?'Sound on':'Sound off';sndBtn.setAttribute('aria-label',on?'Sound on. Turn key sound off':'Sound off. Turn key sound on');}
+async function setSound(on,quiet){want=on;soundOn=on&&initAudio();if(master)master.gain.setTargetAtTime(soundOn?VOLUME:0,ac.currentTime,.012);showSound(soundOn);if(!soundOn)return;
+ const ok=await loadSound().catch(()=>false);if(!ok&&soundOn)return setSound(false);if(soundOn&&!quiet){play('press',.6);setTimeout(()=>play('pressUp',.3),110);}}
+sndBtn.addEventListener('click',()=>{choice=want?'off':'on';try{localStorage.setItem('jd-sound',choice);}catch(_){}setSound(!want);});
+// browsers only allow sound after a click or a key, so a remembered "on" waits for the first one
+if(choice==='on'){want=true;showSound(true);const wake=e=>{if(e.target.closest&&e.target.closest('#snd'))return;['click','keydown'].forEach(t=>removeEventListener(t,wake,true));if(want&&!soundOn)setSound(true,true);};['click','keydown'].forEach(t=>addEventListener(t,wake,true));}
+// the name is fetched once the page has settled, so it is ready when Start is pressed
+if(choice!=='off'&&(!location.hash||location.hash==='#start')&&!(navigator.connection&&navigator.connection.saveData))addEventListener('load',()=>setTimeout(()=>wav('marble-name'),600));
 
 // ----- the real cursor presses keys -----
 const plate=$('#plate');
@@ -230,18 +238,32 @@ function render(first){const r=parse(),from=cur,saved=visit();here=location.hash
 addEventListener('scroll',()=>{if(cur==='work'&&location.hash==='#work')st.workY=Math.round(scrollY);},{passive:true});
 addEventListener('hashchange',()=>render(false));
 
-// ----- Press Start: name lights up, board recedes, the work comes forward -----
-async function start(){if(busy||mode!=='arrival')return;busy=true;
+// ----- Press Start: the name plays once, each letter pressing its own key, and the work comes forward -----
+// A phrase of seven, a small breath, a phrase of six (ms). It starts softest, and stays below an ordinary key press.
+const PHRASE=[0,178,352,520,692,868,1050, 1420,1592,1756,1930,2112,2330],TOUCH=[.42,.48,.54,.60,.58,.54,.56, .52,.56,.62,.60,.56,.52];
+const TEMPO=1; // 1 is the approved pace, about two and a half seconds; higher is slower
+let skip=null; // pressing Start again, Escape, or following any link goes straight on
+async function start(){if(mode!=='arrival')return;if(busy){if(skip)skip();return;}busy=true;
  $$('.k.hov').forEach(k=>k.classList.remove('hov'));
- body.classList.add('lit');
- // with sound on the name is played at the pace of a phrase; without it, it only ripples
- if(!reduce){const loud=soundOn&&nameBuf,step=loud?98:46,hold=loud?150:110,rest=loud?130:0,t0=loud?ac.currentTime+.03:0;
-  nameKeys.forEach((k,i)=>{const at=i*step+(i>6?rest:0);if(loud){ring(i,{when:t0+at/1000});ring(i,{when:t0+(at+hold)/1000,up:true,gain:.45});}
-   setTimeout(()=>{k.classList.add('down','played');setTimeout(()=>k.classList.remove('down'),hold);},at+(loud?18:0));});
-  await sleep(nameKeys.length*step+rest+(loud?260:60));}
+ body.classList.add('lit','naming');
+ const timers=[],later=(f,ms)=>timers.push(setTimeout(f,ms)),left=new Promise(r=>skip=r);let voice=null;
+ if(choice!=='off'){if(!soundOn)setSound(true,true);
+  // never hold the door for a slow connection: without the sound the letters simply ripple
+  if(soundOn)await Promise.race([Promise.all([loadName(),ac.resume()]).catch(()=>{}),sleep(250),left]);}
+ const heard=soundOn&&nameBuf&&ac.state==='running';
+ if(mode==='arrival'&&(heard||!reduce)){const pace=heard?TEMPO:.28,hold=heard?100+56*TEMPO:100;let lag=0,t0=0;
+  if(heard){voice=ac.createGain();voice.connect(bus);t0=ac.currentTime+.03;lag=30+Math.min(200,(ac.outputLatency||0)*1000);}
+  nameKeys.forEach((k,i)=>{const at=PHRASE[i]*pace;
+   if(heard){ring(i,{when:t0+at/1000,gain:TOUCH[i],to:voice});ring(i,{when:t0+(at+hold)/1000,up:true,gain:TOUCH[i]*.4,to:voice});}
+   later(()=>{k.classList.add('played','down');},at+lag);later(()=>k.classList.remove('down'),at+lag+hold);});
+  await Promise.race([sleep(PHRASE[12]*pace+lag+hold+70),left]);}
+ // leaving early fades what is left, so no note plays without its key
+ timers.forEach(clearTimeout);nameKeys.forEach(k=>k.classList.remove('down'));if(voice){const v=voice;v.gain.setTargetAtTime(0,ac.currentTime+.05,.03);setTimeout(()=>v.disconnect(),600);}
+ skip=null;busy=false;setTimeout(()=>{body.classList.remove('lit','naming');nameKeys.forEach(k=>k.classList.remove('played'));},reduce?0:1200);
+ if(mode!=='arrival')return;
  if(!reduce){body.classList.add('entering');setTimeout(()=>body.classList.remove('entering'),1800);}
- st.workY=0;save();location.hash='work';
- setTimeout(()=>{body.classList.remove('lit');nameKeys.forEach(k=>k.classList.remove('played'));},1200);busy=false;}
+ st.workY=0;save();location.hash='work';}
+addEventListener('hashchange',()=>{if(skip)skip();});addEventListener('keydown',e=>{if(e.key==='Escape'&&skip)skip();});
 function goHome(){location.hash='';}
 $('#home').addEventListener('click',e=>{e.preventDefault();if(location.hash&&location.hash!=='#')location.hash='';});
 
