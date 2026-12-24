@@ -108,7 +108,7 @@ const PART={"impact":[0.0781,0.026],"body":[0.1101,0.0691],"ring":[0.1852,0.46],
 const RING=[698.46,830.61,1046.5,1244.51,1046.5,830.61,932.33, 783.99,1046.5,1318.51,1108.73,932.33,698.46]; // F minor, A flat, C, G diminished, home to F
 const EVEN=[1.389,1.392,1.39,1.216,1.387,1.372,1.212,1.428,1.402,1.171,1.279,1.209,1.377]; // brings every letter to the same perceived loudness
 const nameKeys=$$('.k-n'),seat=new Map(keys.map((k,i)=>[k,(i*37%100)/100]));
-const VOLUME=.2; // the whole site's sound level: every sound passes through this one control
+const VOLUME=.25; // the whole site's sound level: every sound passes through this one control
 let ac=null,bus=null,master=null,hits=[],soundOn=false,files={},keyBuf=null,nameBuf=null,recent=[];const last={};
 const wav=n=>files[n]=files[n]||fetch('media/keys/'+n+'.wav').then(r=>{if(!r.ok)throw 0;return r.arrayBuffer();}).catch(()=>{delete files[n];return null;});
 const fetchSound=()=>{wav('marble-name');wav('marble-keys');};
@@ -240,7 +240,8 @@ addEventListener('hashchange',()=>render(false));
 
 // ----- Press Start: the name plays once, each letter pressing its own key, and the work comes forward -----
 // A phrase of seven, a small breath, a phrase of six (ms). It starts softest, and stays below an ordinary key press.
-const PHRASE=[0,112,220,328,436,546,660, 880,990,1096,1206,1320,1450],TOUCH=[.42,.48,.54,.60,.58,.54,.56, .52,.56,.62,.60,.56,.52];
+const PHRASE=[0,178,352,520,692,868,1050, 1420,1592,1756,1930,2112,2330],TOUCH=[.42,.48,.54,.60,.58,.54,.56, .52,.56,.62,.60,.56,.52];
+const TEMPO=1.25; // how unhurried the name is: 1.25 is about three seconds
 let skip=null; // pressing Start again, Escape, or following any link goes straight on
 async function start(){if(mode!=='arrival')return;if(busy){if(skip)skip();return;}busy=true;
  $$('.k.hov').forEach(k=>k.classList.remove('hov'));
@@ -250,7 +251,7 @@ async function start(){if(mode!=='arrival')return;if(busy){if(skip)skip();return
   // never hold the door for a slow connection: without the sound the letters simply ripple
   if(soundOn)await Promise.race([Promise.all([loadName(),ac.resume()]).catch(()=>{}),sleep(250),left]);}
  const heard=soundOn&&nameBuf&&ac.state==='running';
- if(mode==='arrival'&&(heard||!reduce)){const pace=heard?1:.45,hold=heard?120:100;let lag=0,t0=0;
+ if(mode==='arrival'&&(heard||!reduce)){const pace=heard?TEMPO:.28,hold=heard?100+56*TEMPO:100;let lag=0,t0=0;
   if(heard){voice=ac.createGain();voice.connect(bus);t0=ac.currentTime+.03;lag=30+Math.min(200,(ac.outputLatency||0)*1000);}
   nameKeys.forEach((k,i)=>{const at=PHRASE[i]*pace;
    if(heard){ring(i,{when:t0+at/1000,gain:TOUCH[i],to:voice});ring(i,{when:t0+(at+hold)/1000,up:true,gain:TOUCH[i]*.4,to:voice});}
