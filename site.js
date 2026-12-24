@@ -220,7 +220,8 @@ function render(first){const r=parse(),from=cur,saved=visit();here=location.hash
   scrollTo({top:y,behavior:'instant'});if(r.v==='project')spyNow();
   if(im&&!first&&!im.complete)await Promise.race([im.decode().catch(()=>{}),sleep(260)]);};
  const vt=!first&&!reduce&&from!=='home'&&r.v!=='home'&&document.startViewTransition;
- if(vt){try{const t=document.startViewTransition(apply);t.ready.catch(()=>{});t.finished.catch(()=>{});}catch(_){apply();}}else apply();
+ if(!first&&!reduce&&window.Staff&&Staff.carry&&Staff.carry(from,r.v,apply)){}
+ else if(vt){try{const t=document.startViewTransition(apply);t.ready.catch(()=>{});t.finished.catch(()=>{});}catch(_){apply();}}else apply();
  if(!first){const h=headingFor(r);if(h)setTimeout(()=>h.focus({preventScroll:true}),vt?60:0);}
  cur=r.v;}
 addEventListener('scroll',()=>{if(cur==='work'&&location.hash==='#work')st.workY=Math.round(scrollY);},{passive:true});
@@ -734,7 +735,7 @@ const pic=k=>rest($(`.ph-${k} .cb-im`,ab));
 function score(){
  const S=KEYS.map(()=>[]),n='PYKLM',at=(y,o)=>{for(const k in o)S[n.indexOf(k)].push([y,o[k]]);},mix=(a,b,f)=>a+(b-a)*f;
  const ly=lanes.map(l=>{const b=rest(l);return b.b;}),t1=words('.b1 .x'),t2=words('.b2 .x'),t3=words('.b3 .x'),tf=words('.bf .op'),t5=words('.b5 .x'),s1=words('.b5 .s1'),s2=words('.b5 .s2'),t8=words('.b8 .cb-g'),
-  pi=pic('piano'),ba=pic('ballet'),sp=pic('speech'),rk=pic('rank'),st=pic('stream'),lx=pic('lux'),wo=pic('worlds'),mu=pic('mundo');
+  pi=pic('piano'),ba=pic('ballet'),sp=pic('speech'),rk=pic('rank'),st=pic('stream'),lx=pic('lux'),wo=pic('worlds'),mu=pic('mundo'),cl=pic('class');
  const left=t8.l-0,pad=parseFloat(getComputedStyle($('.b1',ab)).paddingLeft)+$('.b1',ab).offsetLeft;let bend;
  if(W>=1100){
   const c=(a,b)=>f=>mix(a,b,f),c1=c(t1.r,pi.l),y0=ly[4]+Math.max(70,(ly[1]-ly[0])*1.1);
@@ -751,7 +752,10 @@ function score(){
   // and all five move together to gaming
   at(t3.b+34,{M:c3(.24),K:c3(.5),Y:c3(.76)});if(t3.b>sp.t+sp.h*.6)at(t3.b+14,{P:sp.l+sp.w*.8,L:Math.min(sp.r,c3(.06))});
   const cR=pad+t1.l-pad+W-2*t1.l,cf=c(tf.r,cR),yy=mix(sp.b,tf.t,.5);
-  at(Math.max(tf.t-10,yy),{P:cf(.12),L:cf(.24),M:cf(.36),K:cf(.48),Y:cf(.6)});at(mix(tf.t,tf.b,.5),{P:cf(.26),L:cf(.38),M:cf(.5),K:cf(.62),Y:cf(.74)});at(tf.b,{P:cf(.14),L:cf(.26),M:cf(.38),K:cf(.5),Y:cf(.62)});
+  at(Math.max(tf.t-10,yy),{P:cf(.12),L:cf(.24),M:cf(.36),K:cf(.48),Y:cf(.6)});
+  // beside the speech: Perform and Lead pass behind the photograph taken from among the graduates, the others keep to the space before it
+  {const g=c(Math.min(tf.r,cl.l-60),cl.l);at(cl.t-90,{M:cf(.3),K:cf(.42),Y:cf(.54),P:cf(.66),L:cf(.78)});for(const f of[.12,.88])at(cl.t+cl.h*f,{M:g(.3),K:g(.52),Y:g(.74),P:cl.l+cl.w*.3,L:cl.l+cl.w*.6});at(cl.b+70,{M:cf(.24),K:cf(.36),Y:cf(.48),P:cf(.6),L:cf(.72)});}
+  at(Math.max(tf.b,cl.b+190),{P:cf(.14),L:cf(.26),M:cf(.38),K:cf(.5),Y:cf(.62)});
   // where each part takes its own way again: Play to the rank, Perform and Make to the channel, Lead and Make to Lux
   const c5=c(t5.r,rk.l),c6=c(st.r,lx.l);
   at(rk.t+rk.h*.45,{P:c5(.18),L:c5(.36),M:c5(.52),K:c5(.68),Y:rk.l+rk.w*.3});
@@ -930,5 +934,5 @@ const arrive=()=>{const m=location.hash.match(/^#experience-(\w+)$/);if(m&&row(m
 // ----- open and close with the page -----
 function visit(){const a=A.visit(),x=X.visit();if(!a&&!x)return;hear();if(view.hidden&&exp.hidden)Music.hush();
  if(A.shown)setTimeout(()=>$$('.cb-ph img',ab).forEach(i=>{i.loading='eager';}),1200);}
-[view,exp].forEach(v=>new MutationObserver(visit).observe(v,{attributes:true,attributeFilter:['hidden']}));choose(null,true);visit();arrive();
+[view,exp].forEach(v=>new MutationObserver(visit).observe(v,{attributes:true,attributeFilter:['hidden']}));window.Staff={runs:()=>A.runs,sync:visit,color:COLOR};choose(null,true);visit();arrive();
 }
