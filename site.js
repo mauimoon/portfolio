@@ -275,7 +275,8 @@ let car=null,applied=null;
 function applyFilter(d,animate){st.filter=d;save();if(car)car.set(d);if(applied===d)return;applied=d;
  const before=new Set(items.filter(x=>!x.hidden));
  items.forEach(x=>{x.hidden=!(d==='all'||x.dataset.c.split(' ').includes(d));});
- secs.forEach(sc=>{sc.hidden=!sc.querySelector('li:not([hidden])');});const n=items.filter(x=>!x.hidden).length;$('#wk-n').textContent=n;
+ const shown=items.filter(x=>!x.hidden&&x.closest('.ws'));shown.forEach((x,i)=>x.dataset.r=i);$('.ws').dataset.n=shown.length;
+ secs.forEach(sc=>{sc.hidden=!sc.querySelector('li:not([hidden])');});const n=items.filter(x=>!x.hidden).length;const count=k=>k+' project'+(k===1?'':'s');$('#wk-n').textContent=count(shown.length);$('#wk-m').textContent=count(n-shown.length);
  $('#lens').textContent=(d==='all'?'':n+' project'+(n===1?'':'s')+'. ')+CAT_LINE[d];
  if(animate&&!reduce)items.filter(x=>!x.hidden&&!before.has(x)).forEach((x,i)=>x.animate([{opacity:0,transform:'translateY(14px)'},{opacity:1,transform:'none'}],{duration:420,delay:Math.min(i,10)*30,easing:'cubic-bezier(.2,.8,.16,1)',fill:'backwards'}));}
 car=KeyCarousel($('#wkf'),{items:CATS,value:st.filter||'all',label:'Filter projects by discipline',onChange:(d,initial)=>{if(!initial)applyFilter(d,true);}});

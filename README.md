@@ -6,6 +6,7 @@ Jazelle Dayeck's portfolio, served by GitHub Pages at https://jazelledayeck.com.
 |---|---|
 | `index.html` | All pages and case studies, plus the short script that sizes the keyboard before first paint |
 | `site.css` | Styles. Colours, radii and motion are the custom properties at the top |
+| `projects.js` | The order of the projects: Work page, filters and next-project links |
 | `site.js` | Page changes, keyboard, sound, Work dial and the interactive parts of case studies |
 | `fonts/` | Self-hosted fonts and their licences |
 | `media/keys/` | Keycap and case pictures, key sounds and their credits |
