@@ -970,11 +970,13 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 .xm-nums{display:grid;grid-template-columns:auto auto minmax(0,1fr);gap:clamp(28px,5vw,80px);margin:30px 0 0}
 .xm-nums dt{font:700 clamp(2.8rem,1.2rem + 4vw,5.2rem)/.95 var(--disp);letter-spacing:-.05em}
 .xm-nums dd{margin:12px 0 0;color:var(--soft);font-size:clamp(1rem,.95rem + .2vw,1.125rem);line-height:1.45;max-width:24ch}
-.xm-fig{margin:36px 0 32px}.xm-fig.mf-w>figcaption{margin-top:10px;padding:0;font-size:14px;color:var(--mut)}
+.xm-fig{container-type:inline-size;margin:36px 0 32px}.xm-fig.mf-w>figcaption{margin-top:10px;padding:0;font-size:14px;color:var(--mut)}
 .xm-stage{position:relative;display:flex;justify-content:space-between;gap:24px;min-height:420px;background:radial-gradient(75% 110% at 78% 100%,#508991,rgba(80,137,145,0) 100%),#132a3a;color:var(--ink);border-radius:18px;overflow:hidden}
 .xm-count{padding:clamp(28px,4vw,52px);display:flex;flex-direction:column;align-items:flex-start;justify-content:space-between;gap:20px}
 .xm-lab{font:700 clamp(1.3rem,1rem + 1vw,1.9rem)/1 var(--disp);letter-spacing:-.03em}
-.xm-n{display:block;font:700 clamp(6.5rem,3rem + 11vw,13rem)/.8 var(--disp);letter-spacing:-.05em;transform-origin:0 100%}
+.xm-n{display:block;font:700 min(clamp(6.5rem,3rem + 11vw,13rem),calc(var(--fit,58cqi)/var(--len,1)*1.6))/.8 var(--disp);letter-spacing:-.05em;transform-origin:0 100%}
+.xm-do{display:flex;align-items:center;gap:18px}.xm-do .xm-boo{flex:none}
+.xm-do .xm-you{margin:0;max-width:26ch;font-size:15px;line-height:1.45;color:var(--soft)}
 .xm-char{position:relative;flex:none;align-self:flex-end;width:360px;height:330px;margin-right:clamp(0px,3vw,40px);cursor:pointer;-webkit-tap-highlight-color:transparent;touch-action:manipulation;user-select:none}
 .xm-char img{position:absolute;left:0;bottom:0;width:100%;height:auto;display:block;pointer-events:none}
 .js-peek .xm-char img{transform:translateY(29%)}
@@ -997,7 +999,7 @@ figcaption .sl{color:inherit}figcaption .sl:hover{color:var(--hi)}
 .xm-plat dt a:hover{color:var(--hi)}
 .xm-plat dd{margin:16px 0 0;font-size:clamp(1.0625rem,1rem + .2vw,1.1875rem);line-height:1.6;color:var(--soft);max-width:44ch}.xm-plat dd strong{color:var(--ink);font-weight:600}
 @media (max-width:1000px){.xm-nums.mf-w,.xm-fig.mf-w,.xm-plat.mf-w,.xm-two.mf-w{margin-inline:0}}
-@media (max-width:760px){.xm-stage{flex-direction:column;gap:0}.xm-count{padding:24px 24px 0;width:100%;display:grid;grid-template-columns:1fr auto;align-items:end;gap:18px}.xm-lab{grid-column:1/-1}.xm-char{width:min(300px,88%);height:auto;aspect-ratio:360/330;margin:44px 0 0}.xm-ah{right:auto;left:0;top:-12%;transform-origin:0 100%}.xm-plat,.xm-two{grid-template-columns:1fr}.xm-vid{max-width:280px}}
+@media (max-width:760px){.xm-stage{flex-direction:column;gap:0}.xm-count{--fit:86cqi;padding:24px 24px 0;width:100%}.xm-char{width:min(300px,88%);height:auto;aspect-ratio:360/330;margin:44px 0 0}.xm-ah{right:auto;left:0;top:-12%;transform-origin:0 100%}.xm-plat,.xm-two{grid-template-columns:1fr}.xm-vid{max-width:280px}}
 @media (max-width:640px){.xm-nums{grid-template-columns:1fr 1fr}.xm-nums div:first-child{grid-column:1/-1}.xm-led li{grid-template-columns:1fr}}
 
 /* ---- Resident Assistant case study ---- */
